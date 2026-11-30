@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A DEVELOPING banner over the headline: a reported Anthropic paper targets the lattices behind post-quantum crypto.">
 <meta property="article:published_time" content="2026-11-30T13:30:00-07:00">
-<meta property="article:modified_time" content="2026-11-30T13:30:00-07:00">
+<meta property="article:modified_time" content="2026-11-30T13:39:00-07:00">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Cpath d='M16 4 29 27H3z' fill='none' stroke='%23f6e94b' stroke-width='2.5'/%3E%3Cpath d='M16 12v8M16 23v1' stroke='%23ff2e88' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preload" href="../../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +33,7 @@
     <h1 class="article-title">A reported Anthropic paper targets the lattices behind post-quantum crypto</h1>
     <div class="status-banner" data-status="DEVELOPING">
       <span class="bn-chip" data-status="DEVELOPING">DEVELOPING</span>
-      <p>This story is still moving. Last updated <time datetime="2026-11-30T13:30:00-07:00">30 Nov 2026, 13:30 MST</time> · first published <time datetime="2026-11-30T13:30:00-07:00">30 Nov 2026, 13:30 MST</time> · <a href="#updates">update log</a></p>
+      <p>This story is still moving. Last updated <time datetime="2026-11-30T13:39:00-07:00">30 Nov 2026, 13:39 MST</time> · first published <time datetime="2026-11-30T13:30:00-07:00">30 Nov 2026, 13:30 MST</time> · <a href="#updates">update log</a></p>
     </div>
     <p class="lede">No paper is public yet. Reports say Anthropic will announce a result about post-quantum encryption, and a paper title that two people hashed in advance points to a <em>quantum</em> algorithm for the kind of lattices under ML-KEM, ML-DSA and Falcon. Here's what's verified, what's only claimed, what the title would mean, and what to do. Short version: don't panic, don't rip anything out, keep your hybrids.</p>
   </div>
@@ -70,7 +70,7 @@
       <ul class="rules">
         <li><b>Nothing is published.</b> No paper, no Anthropic statement, no review findings, as of this update.</li>
         <li><b>The title is real, as far as hashes go.</b> We recomputed both pre-published hashes and they match the circulating title exactly.</li>
-        <li><b>It's about lattices, not RSA.</b> The title names <em>quantum</em> algorithms for "module lattices of small rank over power-of-two cyclotomic rings": the family ML-KEM, ML-DSA and Falcon are built on.</li>
+        <li><b>It's about lattices, not RSA.</b> The title names <em>quantum</em> algorithms for "module lattices of small rank over power-of-two cyclotomic rings": the family ML-KEM, ML-DSA and Falcon are built on. Reuters' sources say the announcement isn't tied to RSA-2048.</li>
         <li><b>It would need a quantum computer nobody has.</b> Even if the result holds, nothing you run becomes breakable by anyone today. A US government source told New Scientist it's "a significant quantum theoretical result, that doesn't have any practical attack on the algorithms".</li>
         <li><b>Do:</b> keep hybrid key exchange, know where your post-quantum crypto runs, make it swappable, and wait for review. <b>Don't:</b> turn post-quantum off, or buy anything sold on this headline.</li>
       </ul>
@@ -92,7 +92,7 @@ $ printf %s "…same title…" | openssl dgst -sha3-256
         </li>
         <li><b>What a match proves, and what it doesn't.</b> It proves both people hashed exactly this text. It doesn't prove what the paper says, who wrote it, or that it's correct.</li>
         <li><b>The review group exists.</b> The <a href="https://cirg.org/">Cryptography Incident Review Group (CIRG)</a> lists 21 cryptographers, among them Dan Boneh, Matthew Green, Nadia Heninger, Yael Tauman Kalai, Vadim Lyubashevsky, Daniele Micciancio, Chris Peikert, Noah Stephens-Davidowitz, Vinod Vaikuntanathan and Ryan Williams. It says it aims "to review and help navigate cryptanalytic advances" and advises "on how to disclose a break, communicate with those affected, and plan for cryptographic resilience". Members serve "in a personal capacity". Its only statement is listed as <b>"Forthcoming statement"</b>: nothing published.</li>
-        <li><b>It isn't Anthropic's group.</b> Anthropic engineer Steve Weis shared the CIRG site, then clarified: "This is an independent review group for cryptography work, not an Anthropic group" (as quoted by The Block). CIRG hasn't said whether its statement concerns this result. It's the same group already reviewing the RSA-2048 rumour covered in <a href="../../2026-11-the-day-the-air-stood-still/#rsa-rumour">this month's episode</a>.</li>
+        <li><b>It isn't Anthropic's group, though an Anthropic engineer announced it.</b> Reuters describes Steve Weis as an "Anthropic engineer" whose brief post on X on Sunday announced the group's existence. Weis also clarified: "This is an independent review group for cryptography work, not an Anthropic group" (as quoted by The Block). Both are true: an Anthropic employee pointed to a group that isn't Anthropic's. CIRG hasn't said whether its statement concerns this result. It's the same group already reviewing the RSA-2048 rumour covered in <a href="../../2026-11-the-day-the-air-stood-still/#rsa-rumour">this month's episode</a>.</li>
         <li><b>Anthropic hasn't announced anything.</b> As of this update, no paper and no public comment; The Block asked and reported no reply.</li>
         <li><b>Anthropic has published lattice cryptanalysis before.</b> On 28 July 2026 its Frontier Red Team posted <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">"Discovering cryptographic weaknesses with Claude"</a>: an improved key-recovery attack on <b>HAWK</b>, then the only lattice-based scheme in the third round of NIST's additional-signatures process, found "semi-autonomously" by Claude Mythos Preview in "about 60 hours in total" for "approximately $100,000 in API cost" (Anthropic's figures). The same day, Anthropic's Steve Weis announced it on NIST's pqc-forum: key recovery for HAWK-n "reduces to SVP in dimension n/2 + 1", roughly halving the lattice-reduction block size. That took HAWK-512 from 2<sup>150</sup> to 2<sup>108</sup> and HAWK-1024 from 2<sup>288</sup> to 2<sup>182</sup> (gate-count estimates), and recovered a key for the HAWK-256 challenge size "in a few hours on a single server". Weis thanked "the HAWK team for their help verifying this result"; cryptographer Daniel Apon replied "It checks out independently for me". <b>On 29 July 2026 the HAWK team withdrew HAWK</b>; NIST's round-3 page now says so, and HAWK's site says "Hawk is insecure and should not be used". The attack is classical and exponential-time, and both Anthropic and Weis said it doesn't affect Falcon, ML-DSA or other lattice schemes. That's why a lattice result from the same team is taken seriously, and also why it shouldn't be over-read: the July result was real, decisive for one scheme, and classical.</li>
       </ul>
@@ -104,7 +104,10 @@ $ printf %s "…same title…" | openssl dgst -sha3-256
     <aside class="callout" data-kind="reported">
       <p class="callout-label">Reported: attributed, not confirmed</p>
       <ul class="rules">
-        <li><b>Reuters</b>, citing anonymous sources, reports that Anthropic plans an announcement about the security of post-quantum encryption. <b>The Guardian</b>'s headline: "Anthropic to announce it has cracked encryption designed to protect against quantum computers". (We couldn't read either article directly; their accounts here come from the headlines and other outlets' summaries.)</li>
+        <li><b>Reuters</b> (Raphael Satter, exclusive, 30 Nov): Anthropic "plans an announcement connected to the security of post-quantum encryption", according to three people familiar with the matter, "potentially as soon as later on Monday". They said "much hinged on whether Anthropic's discovery was reproducible and whether it pointed to a security issue that was merely theoretical or whether it could be easily adapted for practical use"; Reuters "was not able to determine the exact nature" of it. Anthropic, the White House cyber office (ONCD), CISA, the NSA and NIST didn't immediately reply.</li>
+        <li><b>Not RSA-2048, per Reuters' sources.</b> The sources said the announcement "was not tied to the security of RSA-2048, although one said that separate cryptography-related findings could also be in the works". (Reuters' summary box says two of the three; its article text says all three.)</li>
+        <li><b>The Guardian</b> ("Anthropic to announce it has cracked advanced data protection encryption") says it "understands" the algorithm affects <b>ML-KEM</b>, and that it is "a quantum algorithm – and therefore requires a quantum computer to execute". It expects "time and cost" for ML-KEM users such as Signal, Amazon and the NSA. The Guardian adds, in its own words, that RSA is "so far ... untouched". The ML-KEM claim is the Guardian's reporting, not something we can verify.</li>
+        <li><b>Scott Aaronson</b> told the Guardian he had been aware of the breakthrough "for some time", and that more revelations were very plausible: "We don't know what else might come. If there's a classical algorithm to break RSA, then I think it's almost certain that AI will be the thing that discovers it." That's a view about the future, not a claim that RSA is broken.</li>
         <li><b>Nadim Kobeissi</b> says he has a copy of the result: "Yes, there is a result", "very significant", and it "seems to have been entirely discovered by prompting Claude". He says it isn't about RSA, and he doesn't believe it affects Bitcoin or Ethereum as deployed today. He expects publication this week (via The Block).</li>
         <li><b>A US government source</b> told New Scientist it's "a significant quantum theoretical result, that doesn't have any practical attack on the algorithms" (as quoted by OfficeChai and Cyber Kendra).</li>
         <li><b>The result was reportedly presented</b> at the invitation-only Lattice Frontier Workshop at MIT CSAIL on 17 November, where a panel listed as "Understanding the Anthropic results" was later renamed "Discussion" (OfficeChai, Cyber Kendra).</li>
@@ -221,7 +224,7 @@ $ printf %s "…same title…" | openssl dgst -sha3-256
           </tbody>
         </table>
         </div>
-        <p class="muted-note">Context for the tree: the government source's "no practical attack on the algorithms" (via New Scientist) and Kobeissi's "very significant" are both consistent with A or B. One secondary report attributes to Scott Aaronson a summary that the result shows Ring-LWE and Module-LWE "are not quantumly hard"; we couldn't find his primary statement, so we don't weigh it.</p>
+        <p class="muted-note">Context for the tree: the government source's "no practical attack on the algorithms" (via New Scientist) and Kobeissi's "very significant" are both consistent with A or B. The Guardian's report that it affects ML-KEM and needs a quantum computer fits B or C; it gives no approximation factor. Aaronson told the Guardian he'd known of the result "for some time" but, as quoted, didn't describe it. A separate secondary report attributes to him a summary that Ring-LWE and Module-LWE "are not quantumly hard"; we couldn't find that statement, so we don't weigh it.</p>
 
         <h3 id="x-check">7. What to check in the paper</h3>
         <ul class="rules">
@@ -393,7 +396,7 @@ printf %s "$nonce$message" | sha256sum</code></pre>
       <li><time datetime="2026-11-17">17 Nov</time> The result is reportedly presented at the invitation-only Lattice Frontier Workshop, MIT CSAIL. <span class="kind" data-kind="reported">reported</span></li>
       <li><time datetime="2026-11-29">29 Nov</time> Steve Weis shares cirg.org (about 03:30 ET), then says it's an independent group, "not an Anthropic group". <span class="kind" data-kind="reported">reported</span></li>
       <li><time datetime="2026-11-30">30 Nov</time> Hoskinson posts a SHA-256 hash and Kobeissi a SHA3-256 hash of the title; Debono (@_mixy1) proposes the title; both hashes match. <span class="kind" data-kind="verified">verified</span></li>
-      <li><time datetime="2026-11-30">30 Nov</time> Reuters, citing sources, reports a planned Anthropic announcement on post-quantum encryption; Kobeissi says publication is expected this week. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time> Reuters, citing three sources, reports a planned Anthropic announcement on post-quantum encryption, not tied to RSA-2048; the Guardian reports it affects ML-KEM; Kobeissi says publication is expected this week. <span class="kind" data-kind="reported">reported</span></li>
     </ol>
   </section>
 
@@ -401,6 +404,7 @@ printf %s "$nonce$message" | sha256sum</code></pre>
     <h2 id="updates-h">Update log</h2>
     <p class="muted-note">Newest first. Every update also appears in the <a href="../../../feed.xml">RSS feed</a>.</p>
     <ol class="update-log">
+      <li id="u-2026-11-30-1339"><time datetime="2026-11-30T13:39:00-07:00">30 Nov 2026, 13:39 MST</time> Read Reuters' and the Guardian's reports in full. Reuters' sources say the announcement isn't tied to RSA-2048 and that much depends on whether the finding is reproducible and practical; the Guardian reports that it affects ML-KEM and needs a quantum computer. Added Scott Aaronson's comments to the Guardian, and clarified that Steve Weis is an Anthropic engineer who announced CIRG, which says it isn't an Anthropic group. Still no paper or Anthropic statement.</li>
       <li id="u-2026-11-30-1330"><time datetime="2026-11-30T13:30:00-07:00">30 Nov 2026, 13:30 MST</time> First published. No paper or Anthropic statement yet; CIRG's statement still listed as forthcoming. Both title hashes verified.</li>
     </ol>
   </section>
@@ -409,8 +413,8 @@ printf %s "$nonce$message" | sha256sum</code></pre>
     <h2 id="sources-h">Sources</h2>
     <h3>The story</h3>
     <ul class="sources">
-      <li>Reuters, 30 Nov: <a href="https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/">"Anthropic plans announcement around security, post-quantum encryption, sources say"</a> (couldn't be read directly)</li>
-      <li>The Guardian, 30 Nov: <a href="https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers">"Anthropic to announce it has cracked encryption designed to protect against quantum computers"</a> (couldn't be read directly)</li>
+      <li>Reuters, 30 Nov: <a href="https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/">"Exclusive: Anthropic plans announcement around the security of post-quantum encryption, sources say"</a> (Raphael Satter)</li>
+      <li>The Guardian, 30 Nov: <a href="https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers">"Anthropic to announce it has cracked advanced data protection encryption"</a></li>
       <li>The Block, 30 Nov 09:18 EST: <a href="https://www.theblock.co/news/ecosystems/2026-11-30-cryptographer-says-forthcoming-anthropic-result-does-not-appear-to-affect-bitcoin-or-ethereum-448079">"Cryptographer says forthcoming Anthropic result does not appear to affect Bitcoin or Ethereum"</a></li>
       <li>OfficeChai, 30 Nov: <a href="https://officechai.com/ai/anthropics-upcoming-cryptanalysis-paper-targets-lattices-not-rsa-hashes-from-nadim-kobeissi-and-charles-hoskinson-point-to-quantum-algorithm-result/">hashes from Kobeissi and Hoskinson point to a quantum algorithm result</a></li>
       <li>Cyber Kendra, 30 Nov: <a href="https://www.cyberkendra.com/2026/11/anthropic-lattice-paper-not-rsa-quantum-cryptanalysis.html">"Anthropic paper hashes point to lattices, not RSA break"</a></li>
