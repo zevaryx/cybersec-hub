@@ -57,7 +57,17 @@ Start with **Crypto 101**: every track builds on it. Then pick the track that fi
 
 | Episode | Length | Link |
 | --- | --- | --- |
+| **November 2026: The Day the Air Stood Still** | about 60 minutes | [Slides](https://zevaryx.github.io/cybersec-hub/news/2026-11-the-day-the-air-stood-still/) |
 | **October 2026: Black October** | about 75 minutes | [Slides](https://zevaryx.github.io/cybersec-hub/news/2026-10-black-october/) |
+
+### Cyber in the News · The Day the Air Stood Still (November 2026)
+
+Four parts:
+
+1. **Hot and cold** (25 min): hacked supermarket freezers; Optimizely and Polymarket, borrowed scripts; government systems breached with an AI tool in the frame; 60,000 GitHub pull requests from stolen accounts; Nvidia's CEO leaves and returns, and a partner breach; a hospital and a university offline; Microsoft 365 email stops; US flights held on the ground
+2. **The patch list** (9 min): Apache, nginx and Drupal; Java, Node.js and PHP; SignDrop, a Windows zero-day with no patch yet
+3. **Machines that find things** (11 min): 948 kernel bugs for $1.2M; AI agents find a zero-day, and the patch rush; did AI break RSA-2048? A rumour, and what would break if it were true
+4. **Wrap-up** (11 min): a lightning round (PHP2Shell, vCenter, 1Password, NvRoot, November updates), what to do for each track, and questions
 
 ### Cyber in the News · Black October (October 2026)
 
