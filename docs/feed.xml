@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>zevaryx · cybersec hub</title>
+  <link>https://zevaryx.github.io/cybersec-hub/</link>
+  <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
+  <language>en</language>
+  <lastBuildDate>Mon, 30 Nov 2026 13:30:00 -0700</lastBuildDate>
+  <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1330</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1330</guid>
+    <pubDate>Mon, 30 Nov 2026 13:30:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>First published. No paper or Anthropic statement yet; CIRG's statement still listed as forthcoming. Both title hashes verified. No paper is public yet. A title hashed in advance points to a quantum algorithm for the lattices under ML-KEM and ML-DSA. What we know, what's claimed, and what to do (mostly: don't panic, keep hybrids).</description>
+  </item>
+  <item>
+    <title>Cyber in the News: The Day the Air Stood Still</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/2026-11-the-day-the-air-stood-still/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/2026-11-the-day-the-air-stood-still/</guid>
+    <pubDate>Mon, 30 Nov 2026 09:56:36 -0700</pubDate>
+    <category>News</category>
+    <description>Hacked supermarket freezers, a hijacked Optimizely script on 178 websites, FBI, Treasury and Air Force breaches with an AI tool in the frame, 60,000 GitHub pull requests from stolen accounts, a hospital and a university offline, a day-long Microsoft 365 outage, the day US flights stopped, critical Apache, nginx, Drupal, Java and PHP bugs, the unpatched SignDrop zero-day, AI agents that find zero-days, and the RSA-2048 rumour.</description>
+  </item>
+  <item>
+    <title>Threat Modeling in Practice</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/threat-modeling/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/threat-modeling/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Draw the system, ask what can go wrong, rank it and leave with tickets that have owners. A three-exercise workshop with a data-flow diagram builder, STRIDE cards and an attack tree.</description>
+  </item>
+  <item>
+    <title>Security in Your Development Process</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/secure-sdlc/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/secure-sdlc/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>The capstone: security champions, paved roads, a vulnerability disclosure policy with a working security.txt builder, report clocks, metrics that help and metrics that get gamed, and a map of the whole Developer track.</description>
+  </item>
+  <item>
+    <title>Security Testing in Your Workflow</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/security-testing/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/security-testing/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Scanners find what they were built to look for. Map which tool catches which bug, run authorization and input tests only you can write, place checks in the pipeline, and triage findings in a game.</description>
+  </item>
+  <item>
+    <title>Securing Dependencies and CI/CD</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/dependencies-and-ci/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/dependencies-and-ci/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Most of the code you ship isn't yours, and your build server holds the keys to production. Spot look-alike packages, read a lock file against a cooldown, review an update, pin an action and check provenance.</description>
+  </item>
+  <item>
+    <title>Securing AI and LLM Applications</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/ai-application-security/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/ai-application-security/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>An LLM treats everything it reads as possible instructions. Design so a tricked model cannot do much damage: least privilege, approvals, separation, output handling and tests. All demos are simulations, with no model anywhere.</description>
+  </item>
+  <item>
+    <title>Secure Code Review Workshop</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/secure-code-review/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/secure-code-review/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Most security bugs are visible in a diff, if you know where to look. A repeatable method, ten invented pull requests with decoys and a clean one, and a one-page checklist.</description>
+  </item>
+  <item>
+    <title>Secrets Management</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/secrets-management/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/secrets-management/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Keys leak through images, Git history, logs and CI. Hunt a secret in eight places, try a scanner, envelope encryption, a 3-of-5 key ceremony, short-lived credentials and a no-downtime rotation, then run a tabletop.</description>
+  </item>
+  <item>
+    <title>Privacy Engineering</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/privacy-engineering/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/privacy-engineering/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Collect less, protect what you keep, and make deletion real. Re-identify an 'anonymised' dataset, minimise fields, shred keys per person, redact logs and plan deletion across every copy, with invented data throughout.</description>
+  </item>
+  <item>
+    <title>Post-Quantum Migration</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/post-quantum-migration/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/post-quantum-migration/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Security</category>
+    <description>Nobody knows when a quantum computer will arrive, so plan around a range. See what breaks and what doesn't, run a hybrid handshake in your browser, size the signature problem, and build a roadmap you can finish.</description>
+  </item>
+  <item>
+    <title>Memory Safety</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/memory-safety/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/memory-safety/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Out-of-bounds writes, use after free and friends: watch memory go wrong in a toy heap, see what mitigations really do, read a real sanitizer report, and plan a realistic move to memory-safe code.</description>
+  </item>
+  <item>
+    <title>Logging, Monitoring and Incident Response</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/logging-and-incident-response/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/logging-and-incident-response/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Security</category>
+    <description>Intrusions are often found late, and not always by you. What to log, what to alert on, and how to run the first hours of an incident: find an attack in a small log, tune an alert, and play a tabletop.</description>
+  </item>
+  <item>
+    <title>Hashing Beyond Passwords</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/hashing-beyond-passwords/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/hashing-beyond-passwords/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Git, Merkle trees and signed releases all run on hashes. Build a mini Git, prove an entry is in a log of eight, see why a checksum next to a download is not a signature, and read a keyless signing flow.</description>
+  </item>
+  <item>
+    <title>Fuzzing for Developers</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/fuzzing/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/fuzzing/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Why feeding a program unexpected input finds bugs humans miss. Race random, mutation and coverage-guided fuzzers in your browser, write and fix a harness, shrink a crash, and keep fuzzing running after the talk.</description>
+  </item>
+  <item>
+    <title>Elliptic Curves, Properly</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/elliptic-curves/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/elliptic-curves/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Group order, cofactors and encodings on toy curves, then the real thing: ECDSA nonce reuse and key recovery, RFC 6979, Ed25519 checked against Web Crypto, strict verification, and what constant-time code actually means.</description>
+  </item>
+  <item>
+    <title>Detection Engineering</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/detection-engineering/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/detection-engineering/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Security</category>
+    <description>A rule is a hypothesis about attacker behaviour. Read a threat report for behaviours, write and tune a real Sigma rule in your browser, test it against variants, and run it through a CI pipeline that says no.</description>
+  </item>
+  <item>
+    <title>Container and Kubernetes Security</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/containers/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/containers/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Containers share a kernel, so what runs inside matters. Grade a Dockerfile, explore image layers, triage a scan, sign and admit an image, and review a Kubernetes manifest for the settings that end isolation.</description>
+  </item>
+  <item>
+    <title>Case Studies in Cryptographic Failures</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/cryptographic-failures/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/cryptographic-failures/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Security</category>
+    <description>The algorithms were usually fine. Twelve famous breaks, told from the defender's side: what failed, how it was found and what fixed it, with toy demos of a weak key, a padding oracle, a downgrade and a compression leak.</description>
+  </item>
+  <item>
+    <title>Building Secure APIs</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/secure-apis/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/secure-apis/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>Most API breaches are a missing ownership check, not a clever exploit. Check object-level and function-level authorization, validate real tokens, tame scopes, schemas and rate limits, and try a JWT inspector that signs real ES256 tokens.</description>
+  </item>
+  <item>
+    <title>Building Login and Accounts Safely</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/building-login/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/building-login/</guid>
+    <pubDate>Wed, 11 Nov 2026 22:12:48 -0700</pubDate>
+    <category>Developer</category>
+    <description>The developer's side of passwords and accounts: real Argon2id rehash on login, sessions and refresh-token rotation, TOTP, passkeys, reset links, recovery codes and enumeration, each a demo you can poke at.</description>
+  </item>
+  <item>
+    <title>Zero-Knowledge Proofs</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/zero-knowledge-proofs/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/zero-knowledge-proofs/</guid>
+    <pubDate>Mon, 09 Nov 2026 20:27:08 -0700</pubDate>
+    <category>General</category>
+    <description>How do you prove you know a secret, or that a statement is true, without revealing anything else? Walk the cave, run a real Schnorr proof, watch Fiat-Shamir go wrong, and try an over-18 check that never shows your birthday.</description>
+  </item>
+  <item>
+    <title>Securing Your Home Network</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/home-network/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/home-network/</guid>
+    <pubDate>Mon, 09 Nov 2026 20:27:08 -0700</pubDate>
+    <category>General</category>
+    <description>Your router, smart TV and doorbell camera are part of your security. Fix a mock router, sort your devices onto guest and smart networks, see what your provider can see, and leave with a 30-minute checklist.</description>
+  </item>
+  <item>
+    <title>Privacy Tools Explained</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/privacy-tools/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/privacy-tools/</guid>
+    <pubDate>Mon, 09 Nov 2026 20:27:08 -0700</pubDate>
+    <category>General</category>
+    <description>VPNs, Tor, encrypted messages and encrypted backups all "protect your privacy". See who each one hides you from, who you trust instead, and where a backup quietly undoes it.</description>
+  </item>
+  <item>
+    <title>Modern Messaging Protocols</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/modern-messaging/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/modern-messaging/</guid>
+    <pubDate>Mon, 09 Nov 2026 20:27:08 -0700</pubDate>
+    <category>General</category>
+    <description>How Signal-style apps start a private chat when your friend is offline, survive a stolen key, and cope with groups and quantum computers. Real X25519 and a live Double Ratchet you can attack, in your browser.</description>
+  </item>
+  <item>
+    <title>Backups and Ransomware</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/backups-and-ransomware/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/backups-and-ransomware/</guid>
+    <pubDate>Mon, 09 Nov 2026 20:27:08 -0700</pubDate>
+    <category>General</category>
+    <description>Ransomware locks your files and asks for money; dead disks and slips of the finger do the same damage for free. Sync is not backup: build a 3-2-1 plan, see how far back you can go, and rehearse the first hour.</description>
+  </item>
+  <item>
+    <title>Your Phone, Safely</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/mobile-safety/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/mobile-safety/</guid>
+    <pubDate>Mon, 09 Nov 2026 06:52:38 -0700</pubDate>
+    <category>General</category>
+    <description>Your phone holds your bank, your email and your two-factor codes. What your passcode and face unlock each protect, what apps can see, fake apps and updates, SIM swaps, and what to do the moment it's lost, with a checklist to tick on your own phone.</description>
+  </item>
+  <item>
+    <title>Web Application Security Essentials</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/web-app-security/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/web-app-security/</guid>
+    <pubDate>Mon, 09 Nov 2026 06:52:38 -0700</pubDate>
+    <category>Developer</category>
+    <description>The bug classes behind most web breaches (injection, XSS, broken access control, CSRF, SSRF) and the framework features that prevent them, with an SQL toy, a sandboxed XSS demo, a mock API, a header grader and the OWASP Top 10:2025 as a map.</description>
+  </item>
+  <item>
+    <title>Vulnerability and Patch Management</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/vulnerability-management/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/vulnerability-management/</guid>
+    <pubDate>Mon, 09 Nov 2026 06:52:38 -0700</pubDate>
+    <category>Security</category>
+    <description>More vulnerabilities than anyone can patch. Know what you run with inventories and SBOMs, decide what matters first with KEV, EPSS and exposure rather than CVSS alone, walk Log4Shell from report to fixed, and patch fast without breaking things.</description>
+  </item>
+  <item>
+    <title>Using Crypto Correctly in Code</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/crypto-in-code/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/crypto-in-code/</guid>
+    <pubDate>Sun, 08 Nov 2026 22:32:27 -0700</pubDate>
+    <category>Developer</category>
+    <description>You shouldn't write crypto, but you'll certainly call it. Pick the right tool, use authenticated encryption with nonces and associated data, store passwords and compare secrets properly, and spot the misuse patterns code reviews keep finding, with live demos.</description>
+  </item>
+  <item>
+    <title>Public Key Infrastructure in Depth</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/pki-in-depth/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/pki-in-depth/</guid>
+    <pubDate>Sun, 08 Nov 2026 22:32:27 -0700</pubDate>
+    <category>Security</category>
+    <description>Who gets to vouch for websites, and what happens when they get it wrong. Trust stores, chains and cross-signing, a real Certificate Transparency log to cheat, two CA failures fifteen years apart, why certificates are shrinking to 47 days, ACME, and running your own CA.</description>
+  </item>
+  <item>
+    <title>Phishing and Scams in the Age of AI</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/phishing-and-scams/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/phishing-and-scams/</guid>
+    <pubDate>Sun, 08 Nov 2026 21:44:23 -0700</pubDate>
+    <category>General</category>
+    <description>Scams no longer have bad spelling. The five pressure tricks every scam uses, how to read a link without clicking it, why voice clones and deepfakes call for a call-back rule, and what to do in the first hour if you're caught.</description>
+  </item>
+  <item>
+    <title>Cloud Security Fundamentals</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/cloud-security/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/cloud-security/</guid>
+    <pubDate>Sat, 31 Oct 2026 16:47:34 -0600</pubDate>
+    <category>Security</category>
+    <description>Cloud breaches are rarely clever. Shared responsibility, a policy simulator where explicit deny wins, roles instead of leaked keys, public buckets, open ports, the metadata service, a misconfiguration hunt, billing alerts and a first-week checklist.</description>
+  </item>
+  <item>
+    <title>Identity and Access Management</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/identity-and-access/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/identity-and-access/</guid>
+    <pubDate>Fri, 30 Oct 2026 21:03:43 -0600</pubDate>
+    <category>Security</category>
+    <description>Attackers don't break in, they log in. Single sign-on, a real signed ID token you can tamper with, phishing-resistant MFA and push fatigue, conditional access, admin access, joiners and movers, help-desk resets, and a 90-day plan.</description>
+  </item>
+  <item>
+    <title>Git and GitHub Security</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/git-github-security/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/git-github-security/</guid>
+    <pubDate>Fri, 30 Oct 2026 20:22:20 -0600</pubDate>
+    <category>Developer</category>
+    <description>Commits worth reading and undoing mistakes without fear, then signed commits and what "Verified" proves, branch rules, good pull requests, secret scanning, safer GitHub Actions, and what to do when a token leaks.</description>
+  </item>
+  <item>
+    <title>Security Habits for New Developers</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/security-habits/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/security-habits/</guid>
+    <pubDate>Fri, 30 Oct 2026 19:44:53 -0600</pubDate>
+    <category>Developer</category>
+    <description>Trust boundaries, ten habits that prevent most of the bugs in the news, and the everyday ones that make them easy: readable code, testing the unhappy path, tools, docs. With demos you can break.</description>
+  </item>
+  <item>
+    <title>Cyber in the News: Black October</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/2026-10-black-october/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/2026-10-black-october/</guid>
+    <pubDate>Fri, 30 Oct 2026 09:18:36 -0600</pubDate>
+    <category>News</category>
+    <description>The $6.3 billion Binance heist, eMudhra's weak certificate keys, PHP2Shell, a poisoned LiteLLM release, a malicious Claude Code extension in Cursor's marketplace, GitLab's regex bug, the Railway and Zeabur breaches, and one Brotli bug in every runtime. With a bingo card.</description>
+  </item>
+  <item>
+    <title>How HTTPS Really Works</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/how-https-works/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/how-https-works/</guid>
+    <pubDate>Fri, 30 Oct 2026 06:46:25 -0600</pubDate>
+    <category>General</category>
+    <description>Follow one web request from the address bar to the padlock: DNS, what café Wi-Fi can see, a real TLS 1.3 handshake you can step through, certificates and their warnings, and what still leaks. The natural sequel to Crypto 101.</description>
+  </item>
+  <item>
+    <title>Passwords and Accounts, done properly</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/passwords-and-accounts/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/passwords-and-accounts/</guid>
+    <pubDate>Thu, 29 Oct 2026 22:49:29 -0600</pubDate>
+    <category>General</category>
+    <description>How accounts actually get broken into, and the few habits that stop almost all of it: unique passwords, password managers, two-factor codes (scan a live one with your phone), passkeys and recovery. Ends with a checklist you can do tonight.</description>
+  </item>
+  <item>
+    <title>Crypto 101: Intro to Cryptography</title>
+    <link>https://zevaryx.github.io/cybersec-hub/talks/crypto-101/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/talks/crypto-101/</guid>
+    <pubDate>Thu, 29 Oct 2026 22:00:55 -0600</pubDate>
+    <category>General</category>
+    <description>Hashing, encryption, keys and signatures: the ideas every other talk assumes. No background needed.</description>
+  </item>
+</channel>
+</rss>
