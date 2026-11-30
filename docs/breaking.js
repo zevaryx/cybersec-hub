@@ -19,7 +19,7 @@ const BREAKING = /*DATA*/[
     "status": "DEVELOPING",
     "title": "A reported Anthropic paper targets the lattices behind post-quantum crypto",
     "url": "news/breaking/pqc-break/",
-    "updated": "2026-11-30 13:51 MST",
+    "updated": "2026-11-30 14:06 MST",
     "summary": "No paper is public yet. A title hashed in advance points to a quantum algorithm for the lattices under ML-KEM and ML-DSA. What we know, what's claimed, and what to do (mostly: don't panic, keep hybrids)."
   }
 ]/*END*/;

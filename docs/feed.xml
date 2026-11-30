@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 13:51:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 14:06:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1406</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1406</guid>
+    <pubDate>Mon, 30 Nov 2026 14:06:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added Scott Aaronson's post "Now It Can Be Told" (read in full): assuming the claimed result is correct, Ring- and Module-LWE "can no longer be considered quantumly hard", via a quasi-polynomial quantum algorithm with currently impractical constants; "not an imminent danger"; generic LWE "apparently still standing". He hasn't seen the paper. Revised the prediction table and reading tree: a direct quantum attack on ML-KEM/ML-DSA is now "likely, as reported" (was unclear). Added the fallback to larger-key schemes to what to do, and his 25 Nov post, in which he was sure of cryptography "bombshells" but not their nature. Added one hedged line on this month's other AI-found maths claims (a Lean-certified Riemann Hypothesis proof without a human-readable version, and OpenAI's unreviewed matrix-multiplication and Fourier bounds), none of which concerns encryption. Still no paper or Anthropic statement.</description>
+  </item>
   <item>
     <title>UPDATE · DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1351</link>
