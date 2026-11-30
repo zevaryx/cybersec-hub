@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 13:39:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 13:51:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1351</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1351</guid>
+    <pubDate>Mon, 30 Nov 2026 13:51:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added context: Anthropic's separate "VP ≠ VNP over every field" paper (an AI-found circuit lower bound for the permanent, formalised in Lean, not yet checked by a human mathematician). It has no bearing on lattice cryptography. Still no paper or Anthropic statement on this story.</description>
+  </item>
   <item>
     <title>UPDATE · DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1339</link>
