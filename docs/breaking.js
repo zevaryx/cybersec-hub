@@ -5,6 +5,7 @@
 //   id       the article folder name under news/breaking/
 //   status   "BREAKING" | "DEVELOPING" | "UPDATED" show in the ticker and the cards;
 //            "RETIRED" hides an item from both but keeps it in the news page's archive
+//            (shown as "ARCHIVED"); add "feedStatus" to keep the status its earlier feed items had
 //   title    headline (plain text)
 //   url      relative to the site root (this file's folder), e.g. "news/breaking/pqc-break/"
 //   updated  "YYYY-MM-DD HH:MM TZ", TZ one of UTC GMT EST EDT CST CDT MST MDT PST PDT
@@ -16,11 +17,12 @@
 const BREAKING = /*DATA*/[
   {
     "id": "pqc-break",
-    "status": "DEVELOPING",
+    "status": "RETIRED",
+    "feedStatus": "DEVELOPING",
     "title": "Anthropic's lattice papers: a galactic quantum attack, not a practical break",
     "url": "news/breaking/pqc-break/",
-    "updated": "2026-11-30 19:22 MST",
-    "summary": "The papers are out: a quantum attack on the structured lattices under ML-KEM and ML-DSA that only works at sizes far beyond the standards. No classical speed-up. What to do: keep migrating, keep hybrids."
+    "updated": "2026-11-30 19:35 MST",
+    "summary": "Archived live coverage from 30 November. The full story: Anthropic's lattice papers, a quantum attack that only works at sizes far beyond ML-KEM and ML-DSA."
   }
 ]/*END*/;
 
@@ -38,7 +40,7 @@ const BREAKING = /*DATA*/[
     const off = TZ[m[6]] ?? 0, sign = off < 0 ? '-' : '+', hh = String(Math.abs(off)).padStart(2, '0');
     return { iso: `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}${sign}${hh}:00`, text: `${+m[3]} ${MONTHS[m[2] - 1]} ${m[1]}, ${m[4]}:${m[5]} ${m[6]}` };
   }
-  const chip = s => `<span class="bn-chip" data-status="${esc(s)}">${esc(s)}</span>`;
+  const chip = s => `<span class="bn-chip" data-status="${esc(s)}">${esc(s === 'RETIRED' ? 'ARCHIVED' : s)}</span>`;
   const live = BREAKING.filter(i => i.status !== 'RETIRED');
 
   // ---------------------------------------------------------------- ticker + cards

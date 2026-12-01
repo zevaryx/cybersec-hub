@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cyber in the News · zevaryx</title>
-<meta name="description" content="Cyber in the News: a monthly roundup of security stories, the idea behind each one, and what you should actually do. Every episode is a live slide deck with sources.">
+<meta name="description" content="Cyber in the News: security news, reported. A round-up every month, plus standalone stories when something needs more room: what happened, the idea behind it, and what you should actually do. Round-ups can also be presented as slides.">
 <meta name="theme-color" content="#07060f">
 <link rel="canonical" href="https://zevaryx.github.io/cybersec-hub/news/">
 <link rel="alternate" type="application/rss+xml" title="zevaryx · cybersec hub" href="https://zevaryx.github.io/cybersec-hub/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="zevaryx · cybersec hub">
 <meta property="og:title" content="Cyber in the News">
-<meta property="og:description" content="A monthly roundup of security stories: what broke, the idea behind it, and what to do. With sources.">
+<meta property="og:description" content="Security news, reported: a round-up every month, plus standalone stories. What broke, the idea behind it, and what to do. With sources.">
 <meta property="og:url" content="https://zevaryx.github.io/cybersec-hub/news/">
-<meta property="og:image" content="https://zevaryx.github.io/cybersec-hub/news/2026-11-the-day-the-air-stood-still/og-image.png">
+<meta property="og:image" content="https://zevaryx.github.io/cybersec-hub/news/2026-11-anthropic-lattice-papers/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The latest episode's title slide.">
+<meta property="og:image:alt" content="The latest article's headline.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Crect x='5' y='7' width='22' height='18' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Cpath d='M9 13h14M9 18h9' stroke='%23ff2e88' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preload" href="../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../shared/deck.css">
-<link rel="stylesheet" href="../hub.css?v=2026-11-30">
+<link rel="stylesheet" href="../hub.css?v=2026-11-30b">
 </head>
 <body class="hub">
 
@@ -29,7 +29,7 @@
   <div class="hub-wrap">
     <p class="eyebrow"><a href="../" class="hub-crumb">// ZEVARYX · CYBERSEC HUB</a> · NEWS</p>
     <h1><span class="glitch" data-text="Cyber in the News">Cyber in the News</span></h1>
-    <p class="lede">A monthly roundup for every track: the month's security stories, the idea behind each one, and what you should actually do. Every story slide lists its sources.</p>
+    <p class="lede">Security news for every track, reported: what happened, the idea behind it, and what you should actually do, with sources. A round-up every month, plus standalone stories when something needs more room. Presenting? Every round-up is also a slide deck.</p>
   </div>
 </header>
 
@@ -45,38 +45,58 @@
   </section>
   <script src="../breaking.js?v=2026-11-30"></script>
 
-  <section aria-labelledby="episodes-h">
+  <section aria-labelledby="posts-h">
     <div class="list-head">
-      <h2 id="episodes-h" class="hub-h2">Episodes</h2>
-      <div class="sort-nav" id="sort-nav" role="group" aria-label="Sort episodes" hidden>
+      <h2 id="posts-h" class="hub-h2">Articles</h2>
+      <div class="sort-nav" id="kind-nav" role="group" aria-label="Show" hidden>
+        <span>Show:</span>
+        <button type="button" data-kind="all" aria-pressed="true">All</button>
+        <button type="button" data-kind="roundup" aria-pressed="false">Round-ups</button>
+        <button type="button" data-kind="story" aria-pressed="false">Stories</button>
+      </div>
+      <div class="sort-nav" id="sort-nav" role="group" aria-label="Sort articles" hidden>
         <span>Sort:</span>
         <button type="button" data-sort="latest" aria-pressed="true">Latest</button>
         <button type="button" data-sort="oldest" aria-pressed="false">Oldest</button>
       </div>
     </div>
-    <!-- One <li class="talk"> per episode, with data-date="YYYY-MM". The order here doesn't matter: news.js sorts by date. -->
+    <!-- One <li class="talk"> per article: data-date="YYYY-MM-DD" (sorting), data-published (ISO time, used by the RSS feed)
+         and data-kind="roundup" (a monthly round-up, which has slides/) or "story" (a standalone article).
+         The order here doesn't matter: news.js sorts by date. -->
     <ol class="talk-list" id="episodes">
-      <li class="talk" data-date="2026-11">
-        <a class="talk-shot" href="2026-11-the-day-the-air-stood-still/" tabindex="-1" aria-hidden="true"><img src="2026-11-the-day-the-air-stood-still/og-image.png" alt="" width="1200" height="630" loading="lazy"></a>
+      <li class="talk" data-date="2026-11-30" data-published="2026-11-30T19:45:00-07:00" data-kind="story">
+        <a class="talk-shot" href="2026-11-anthropic-lattice-papers/" tabindex="-1" aria-hidden="true"><img src="2026-11-anthropic-lattice-papers/og-image.png" alt="" width="1200" height="630" loading="lazy"></a>
         <div class="talk-body">
-          <p class="talk-tags"><span class="tag tag-c">November 2026</span><span class="tag tag-ok">Every track</span><span class="tag">About 60 minutes</span><span class="tag">19 slides</span><span class="tag tag-y">Live demo</span></p>
-          <h3><a href="2026-11-the-day-the-air-stood-still/">The Day the Air Stood Still</a></h3>
-          <p>Hacked supermarket freezers, a hijacked Optimizely script on 178 websites, FBI, Treasury and Air Force breaches with an AI tool in the frame, 60,000 GitHub pull requests from stolen accounts, a hospital and a university offline, a day-long Microsoft 365 outage, the day US flights stopped, critical Apache, nginx, Drupal, Java and PHP bugs, the unpatched SignDrop zero-day, AI agents that find zero-days, and the RSA-2048 rumour.</p>
+          <p class="talk-tags"><span class="tag tag-c">Story</span><span class="tag">30 November 2026</span><span class="tag tag-ok">Every track</span><span class="tag">About 15 minutes</span></p>
+          <h3><a href="2026-11-anthropic-lattice-papers/">Anthropic's lattice papers: a galactic quantum attack, not a practical break</a></h3>
+          <p>Anthropic's four lattice papers, with a quantum attack on the structure behind ML-KEM and ML-DSA that only works at sizes far beyond the standards. What the papers and the review group say, explained at three levels, with the timeline and what to do.</p>
           <p class="talk-actions">
-            <a class="btn" href="2026-11-the-day-the-air-stood-still/">Open the slides</a>
-            <a class="btn btn-ghost btn-sm" href="2026-11-the-day-the-air-stood-still/?view=scroll">Read as one page</a>
+            <a class="btn" href="2026-11-anthropic-lattice-papers/">Read</a>
+            <a class="btn btn-ghost btn-sm" href="breaking/pqc-break/">Live coverage, archived</a>
           </p>
         </div>
       </li>
-      <li class="talk" data-date="2026-10">
+      <li class="talk" data-date="2026-11-30" data-published="2026-11-30T09:56:36-07:00" data-kind="roundup">
+        <a class="talk-shot" href="2026-11-the-day-the-air-stood-still/" tabindex="-1" aria-hidden="true"><img src="2026-11-the-day-the-air-stood-still/og-image.png" alt="" width="1200" height="630" loading="lazy"></a>
+        <div class="talk-body">
+          <p class="talk-tags"><span class="tag tag-y">Monthly round-up</span><span class="tag">November 2026</span><span class="tag tag-ok">Every track</span><span class="tag">About 32 minutes</span></p>
+          <h3><a href="2026-11-the-day-the-air-stood-still/">The Day the Air Stood Still</a></h3>
+          <p>Hacked supermarket freezers, a hijacked Optimizely script on 178 websites, FBI, Treasury and Air Force breaches with an AI tool in the frame, 60,000 GitHub pull requests from stolen accounts, a hospital and a university offline, a day-long Microsoft 365 outage, the day US flights stopped, critical Apache, nginx, Drupal, Java and PHP bugs, the unpatched SignDrop zero-day, AI agents that find zero-days, and the RSA-2048 rumour.</p>
+          <p class="talk-actions">
+            <a class="btn" href="2026-11-the-day-the-air-stood-still/">Read</a>
+            <a class="btn btn-ghost btn-sm" href="2026-11-the-day-the-air-stood-still/slides/">Present as slides</a>
+          </p>
+        </div>
+      </li>
+      <li class="talk" data-date="2026-10-30" data-published="2026-10-30T09:18:36-06:00" data-kind="roundup">
         <a class="talk-shot" href="2026-10-black-october/" tabindex="-1" aria-hidden="true"><img src="2026-10-black-october/og-image.png" alt="" width="1200" height="630" loading="lazy"></a>
         <div class="talk-body">
-          <p class="talk-tags"><span class="tag tag-c">October 2026</span><span class="tag tag-ok">Every track</span><span class="tag">About 75 minutes</span><span class="tag">23 slides</span><span class="tag tag-y">Live demos</span></p>
+          <p class="talk-tags"><span class="tag tag-y">Monthly round-up</span><span class="tag">October 2026</span><span class="tag tag-ok">Every track</span><span class="tag">About 20 minutes</span></p>
           <h3><a href="2026-10-black-october/">Black October</a></h3>
           <p>The $6.3 billion Binance heist, eMudhra's weak certificate keys, PHP2Shell, a poisoned LiteLLM release, a malicious Claude Code extension in Cursor's marketplace, GitLab's regex bug, the Railway and Zeabur breaches, and one Brotli bug in every runtime. With a bingo card.</p>
           <p class="talk-actions">
-            <a class="btn" href="2026-10-black-october/">Open the slides</a>
-            <a class="btn btn-ghost btn-sm" href="2026-10-black-october/?view=scroll">Read as one page</a>
+            <a class="btn" href="2026-10-black-october/">Read</a>
+            <a class="btn btn-ghost btn-sm" href="2026-10-black-october/slides/">Present as slides</a>
           </p>
         </div>
       </li>
@@ -87,7 +107,7 @@
     <div>
       <h2 id="send-h" class="hub-h2">Send a story</h2>
       <ul class="rules">
-        <li>Seen something that belongs in next month's episode? Post it in <a href="https://github.com/zevaryx/cybersec-hub/discussions">GitHub Discussions</a> or email <a href="mailto:zevaryx@protonmail.com">zevaryx@protonmail.com</a>.</li>
+        <li>Seen something that belongs in next month's round-up? Post it in <a href="https://github.com/zevaryx/cybersec-hub/discussions">GitHub Discussions</a> or email <a href="mailto:zevaryx@protonmail.com">zevaryx@protonmail.com</a>.</li>
         <li>A link to the vendor's or project's own advisory helps most.</li>
       </ul>
     </div>
@@ -103,12 +123,12 @@
 
 <footer class="hub-foot">
   <div class="hub-wrap">
-    <p>Made by <a href="https://github.com/zevaryx">zevaryx</a>. Stories are checked against official sources on the date each episode lists; they can change after that.</p>
+    <p>Made by <a href="https://github.com/zevaryx">zevaryx</a>. Stories are checked against official sources on the date each article gives; they can change after that.</p>
     <p><a href="../feed.xml">RSS feed</a> · Fonts: Chakra Petch and JetBrains Mono (SIL Open Font License).</p>
   </div>
 </footer>
 
-<script src="news.js?v=2026-10-30"></script>
+<script src="news.js?v=2026-11-30"></script>
 
 </body>
 </html>

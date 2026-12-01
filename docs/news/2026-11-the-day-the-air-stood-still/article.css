@@ -1,0 +1,30 @@
+/* article.css: page styles for the November 2026 round-up article. Loaded after hub.css; everything is scoped to .article-page. */
+
+/* who each story is for */
+.article-page .story-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
+.article-page .story-tags .tag { font-size: .7rem; }
+.article-page .short-box .tag { font-size: .7rem; }
+
+/* part labels in the table of contents and above each part */
+.article-page .toc .part { color: var(--muted); font: 600 .78rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.article-page .part-label { margin: clamp(40px, 6vw, 64px) 0 0; font: 700 .78rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
+.article-page .part-label + .article-sec { margin-top: 10px; }
+
+/* the "Go deeper" line at the end of a story */
+.article-page .deeper { color: var(--muted); font-size: .95rem; }
+.article-page .deeper b { color: var(--fg); }
+
+/* the freezer controller */
+.article-page .try-box { margin: 18px 0; max-width: 34em; }
+.article-page .try-box > p { margin: 0 0 8px; color: var(--muted); font-size: .95rem; }
+.article-page .try-box .hero-term { font-size: .95rem; padding: 16px 18px; }
+.article-page .try-box .prompt { gap: 0 4px; }
+.article-page .try-box #hero-in { max-width: 100%; min-width: 4ch; }
+.article-page .try-box #hero-in:focus-visible { border-bottom: 2px solid var(--yellow); }
+
+/* small stat row inside a story */
+.article-page .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+.article-page .stat-row li { padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--cyan); color: var(--muted); font-size: .9rem; min-width: 0; }
+.article-page .stat-row b { display: block; font: 700 1.25rem/1.2 var(--mono); color: var(--cyan); margin-bottom: 4px; }
+
+.article-page code { overflow-wrap: anywhere; }

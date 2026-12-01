@@ -53,16 +53,19 @@ Start with **Crypto 101**: every track builds on it. Then pick the track that fi
 | Developer 19 | **Security in Your Development Process** | Advanced | about 90 minutes | [Slides](https://zevaryx.github.io/cybersec-hub/talks/secure-sdlc/) |
 
 
-**Cyber in the News** is a monthly roundup for every track, outside the sequence: the month's security stories, the idea behind each, and what to do. Every story slide lists its sources. All episodes are listed at <https://zevaryx.github.io/cybersec-hub/news/>, sortable by latest or oldest; the front page shows the latest one.
+**Cyber in the News** is security news for every track, outside the sequence, written as reporting: what happened, the idea behind it, and what to do, with sources. There's a **round-up every month**, and **standalone stories** when something needs more room. **Every monthly round-up gets both versions: an article and a slide deck** (under `slides/`, with speaker notes and a presenter view) for presenting it; stories are articles only unless a deck is made for one. Everything is listed at <https://zevaryx.github.io/cybersec-hub/news/>, filterable by kind and sortable by date; the front page features the latest article of either kind.
 
-| Episode | Length | Link |
-| --- | --- | --- |
-| **November 2026: The Day the Air Stood Still** | about 60 minutes | [Slides](https://zevaryx.github.io/cybersec-hub/news/2026-11-the-day-the-air-stood-still/) |
-| **October 2026: Black October** | about 75 minutes | [Slides](https://zevaryx.github.io/cybersec-hub/news/2026-10-black-october/) |
+| Article | Kind | Read | Present |
+| --- | --- | --- | --- |
+| **Anthropic's lattice papers: a galactic quantum attack, not a practical break** (30 November 2026) | Story | [Article](https://zevaryx.github.io/cybersec-hub/news/2026-11-anthropic-lattice-papers/) | — |
+| **November 2026: The Day the Air Stood Still** | Round-up | [Article](https://zevaryx.github.io/cybersec-hub/news/2026-11-the-day-the-air-stood-still/) | [Slides](https://zevaryx.github.io/cybersec-hub/news/2026-11-the-day-the-air-stood-still/slides/), about 60 minutes |
+| **October 2026: Black October** | Round-up | [Article](https://zevaryx.github.io/cybersec-hub/news/2026-10-black-october/) | [Slides](https://zevaryx.github.io/cybersec-hub/news/2026-10-black-october/slides/), about 75 minutes |
+
+**Adding an article.** Each lives in `docs/news/YYYY-MM-slug/`: `index.html` (the article, in the house style of the existing ones: byline with kind and date, lede, short box, table of contents, one section per story with its sources, what to do, go deeper), `app.js` for its interactions and easter eggs (every news article has some), optional `article.css`, and `og-image.png`. A round-up also gets `slides/` (the deck: `index.html`, `app.js`, `talk.css`) and a "Present as slides" bar under its lede. Then add an `<li class="talk">` to `docs/news/index.html` with `data-date="YYYY-MM-DD"`, `data-published` (ISO time, used by the feed) and `data-kind="roundup"` or `"story"`, update the front page's featured news card, and rebuild the feed.
 
 ### Cyber in the News · The Day the Air Stood Still (November 2026)
 
-Four parts:
+The slides, in four parts:
 
 1. **Hot and cold** (25 min): hacked supermarket freezers; Optimizely and Polymarket, borrowed scripts; government systems breached with an AI tool in the frame; 60,000 GitHub pull requests from stolen accounts; Nvidia's CEO leaves and returns, and a partner breach; a hospital and a university offline; Microsoft 365 email stops; US flights held on the ground
 2. **The patch list** (9 min): Apache, nginx and Drupal; Java, Node.js and PHP; SignDrop, a Windows zero-day with no patch yet
@@ -71,7 +74,7 @@ Four parts:
 
 ### Cyber in the News · Black October (October 2026)
 
-Four parts, with a checkpoint after part 2:
+The slides, in four parts, with a checkpoint after part 2:
 
 1. **Keys and trust** (17 min): the $6.3 billion Binance heist and a live demo of why a signature proves the key said yes, not that anyone meant it; eMudhra's CA keys "generated with insufficient randomness", with a randomness-to-guesses slider
 2. **Patch season** (24 min): PHP2Shell and why scans miss things; GitLab and Ruby's regex bugs (a regex is code); Brotli, one bug with three names in every runtime
@@ -480,18 +483,18 @@ Crypto 101 used to live at `zevaryx.github.io/crypto-101`; that address now redi
 
 ## Breaking and developing news
 
-Emerging critical stories go to the top of the hub and the news page, as a scrolling ticker and a "Breaking / developing" card, with a full article under `docs/news/breaking/<slug>/`. Current: [Anthropic's lattice papers: a galactic quantum attack, not a practical break](https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/) (developing).
+Emerging critical stories go to the top of the hub and the news page, as a scrolling ticker and a "Breaking / developing" card, with a full article under `docs/news/breaking/<slug>/`. Nothing is breaking right now. Archived: [our live coverage of Anthropic's lattice papers](https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/), now written up as [a story](https://zevaryx.github.io/cybersec-hub/news/2026-11-anthropic-lattice-papers/).
 
 `docs/breaking.js` is the single list. Each entry: `id`, `status` (`BREAKING`, `DEVELOPING`, `UPDATED` or `RETIRED`), `title`, `url` (from the site root), `updated` (`YYYY-MM-DD HH:MM TZ`) and a one-line `summary`. Keep it strict JSON between the `/*DATA*/` and `/*END*/` markers.
 
 - **Add:** copy an existing article folder in `docs/news/breaking/`, write it (what we know / what's claimed / what it would mean / what to do, an update log and sources), add its entry to the top of `breaking.js`, and make its og-image with `/opt/claude-tooling/page-probe/make-og.sh docs docs/news/breaking/<slug>/og-image.png "Headline" "Breaking · 30 Nov 2026" DEVELOPING "Subtitle"`.
 - **Update:** add a new entry at the top of the article's `<ol class="update-log">` (`<li id="u-YYYY-MM-DD-HHMM"><time datetime="ISO">…</time> what changed</li>`), change the "last updated" time in its status banner and `article:modified_time`, and change `updated` (and `status`, if it moved) in `breaking.js`.
-- **Retire:** set `status` to `RETIRED`. It leaves the ticker and the front page but stays listed on the news page. Change the article's banner to say it's no longer being updated.
+- **Retire:** once the facts are settled, write the story up as a standalone news article (see Cyber in the News above), then set `status` to `RETIRED` and add `"feedStatus"` with its old status (so earlier feed items keep their titles). It leaves the ticker and the front page but stays listed on the news page as ARCHIVED. Change the live page's banner to `data-status="RETIRED"`, labelled ARCHIVED, linking to the new article, and add a final "Archived" update-log entry. Keep the live page otherwise as it stood.
 - **Then rebuild the RSS feed** (below), and bump `?v=` on `breaking.js` where the pages load it.
 
 ### RSS feed
 
-`docs/feed.xml` lists breaking updates, news episodes and talks, newest first. Don't edit it by hand: run
+`docs/feed.xml` lists breaking updates, news articles (round-ups titled "Cyber in the News: …", stories by their headline, dated by `data-published`) and talks, newest first. Don't edit it by hand: run
 
 ```sh
 scripts/make-feed.py docs          # rebuild from the pages, breaking.js and git dates

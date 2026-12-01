@@ -1,0 +1,171 @@
+/* article.css: page styles for the Black October round-up article. Loaded after hub.css; everything is scoped to .article-page.
+   The deck keeps its own styles in slides/talk.css. */
+
+/* ------------------------------------------------------------ top: the month in one minute, beside the bingo card */
+.article-page .article > .month-top { max-width: none; display: grid; gap: 20px; align-items: start; }
+@media (min-width: 900px) {
+  .article-page .article > .month-top { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); }
+}
+.article-page .month-lesson { margin: 14px 0 0; color: var(--muted); }
+.article-page .month-lesson b { color: var(--yellow); }
+
+/* ------------------------------------------------------------ bingo */
+.article-page .bingo-card {
+  display: grid; gap: 8px; padding: 16px 18px; background: var(--void); border: 1px solid var(--pink);
+  clip-path: var(--cutpath); box-shadow: 0 0 40px rgba(255, 46, 136, .08); font: .82rem var(--mono);
+}
+.article-page .bingo-card .term-bar { align-items: center; gap: 10px; font-size: .7rem; }
+.article-page .bingo-tools { display: flex; align-items: center; gap: 10px; }
+.article-page .bingo-dock {
+  font: 600 .62rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); background: var(--panel-2);
+  border: 1px solid var(--cyan); padding: 4px 8px; cursor: pointer;
+}
+.article-page .bingo-dock:hover { background: var(--cyan); color: var(--void); }
+.article-page .bingo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 4px 0; }
+.article-page .bingo button {
+  min-height: 58px; padding: 4px; border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+  font: 600 .6rem/1.25 var(--mono); letter-spacing: .02em; text-transform: uppercase; cursor: pointer; overflow-wrap: anywhere;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.article-page .bingo button:hover { border-color: var(--cyan); color: var(--fg); }
+.article-page .bingo button[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: var(--void); box-shadow: 0 0 14px var(--pink-glow); }
+.article-page .bingo.won { animation: bo-bingo-won .9s steps(2) 3; }
+@keyframes bo-bingo-won { 50% { filter: hue-rotate(160deg) brightness(1.3); } }
+.article-page #bingo-note { margin: 0; font-size: .78rem; }
+
+/* docked: the card floats in the corner so it keeps working while you read */
+.article-page .bingo-card.docked {
+  position: fixed; z-index: 40; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  width: min(340px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto;
+  box-shadow: 0 0 0 1px var(--pink), 0 12px 48px rgba(0, 0, 0, .7);
+}
+.article-page .bingo-card.docked .bingo button { min-height: 48px; font-size: .56rem; }
+.article-page .bingo-fab {
+  position: fixed; z-index: 39; right: max(12px, env(safe-area-inset-right, 0px)); bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  font: 700 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+  color: var(--void); background: #ff66a8; border: 0; padding: 10px 14px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+}
+.article-page .bingo-fab:hover { background: var(--cyan); }
+.article-page .bingo-fab span { margin-left: 6px; }
+
+/* ------------------------------------------------------------ story furniture */
+.article-page .story-kicker { margin: 0 0 8px; font: 500 .75rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--pink); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.article-page .story-kicker .tag { font-size: .68rem; }
+.article-page .go-deeper { margin-top: 12px; color: var(--muted); }
+.article-page .go-deeper b { color: var(--yellow); }
+.article-page .article-sec code { font: .9em var(--mono); color: var(--yellow); overflow-wrap: anywhere; }
+.article-page .callout[data-kind="note"] { --k: var(--yellow); }
+.article-page .callout[data-kind="good"] { --k: var(--ok); }
+.article-page .callout[data-kind="unknown"] { --k: var(--muted); }
+.article-page .callout > p:last-child { margin-bottom: 0; }
+.article-page .timeline .when { display: inline-block; margin-right: 8px; font: 600 .8rem var(--mono); color: var(--yellow); }
+.article-page .two-up { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 0 0 16px; align-items: start; }
+
+/* stats */
+.article-page .stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4px 0 18px; gap: 10px; }
+.article-page .stat { min-width: 0; padding: 12px 14px; }
+.article-page .stat b { font-size: 1.6rem; }
+.article-page .stat span { font-size: .85rem; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .article-page .stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .article-page .stats-4 { grid-template-columns: minmax(0, 1fr); } }
+
+/* quotes and the source ladder */
+.article-page .quote { margin: 0 0 16px; padding: 16px 20px; border-left: 3px solid var(--pink); background: var(--panel); font-size: 1.15rem; line-height: 1.4; max-width: 46em; }
+.article-page .quote-sm { margin: 0 0 12px; padding: 10px 14px; border-left: 3px solid var(--cyan); background: var(--panel); max-width: 46em; }
+.article-page .quote-sm.bad { border-left-color: var(--bad); }
+.article-page .quote cite, .article-page .quote-sm cite { display: block; margin-top: 8px; font: normal .72rem var(--mono); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.article-page .ladder-src { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; counter-reset: src; }
+.article-page .ladder-src li { display: grid; gap: 2px; padding: 10px 14px 10px 48px; position: relative; border: 1px solid var(--line); background: var(--panel); counter-increment: src; }
+.article-page .ladder-src li::before { content: counter(src); position: absolute; left: 16px; top: 10px; font: 700 1.2rem var(--mono); color: var(--pink); }
+.article-page .ladder-src b { color: var(--cyan); }
+.article-page .ladder-src span { color: var(--muted); font-size: .9rem; }
+.article-page .ladder-src li:first-child { border-color: var(--ok); }
+.article-page .ladder-src li:first-child b { color: var(--ok); }
+.article-page .ladder-src li:last-child { opacity: .75; }
+
+/* demos */
+.article-page .demo { display: grid; gap: 12px; margin: 0 0 16px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); min-width: 0; }
+.article-page .demo .controls label { font-size: .72rem; }
+.article-page .demo .controls output { font: 700 1.1rem var(--mono); color: var(--yellow); min-width: 3ch; }
+.article-page .demo .controls input[type="range"] { width: 100%; max-width: none; }
+.article-page .demo .term { font-size: .8rem; }
+.article-page .demo .term-big { font-size: .86rem; }
+.article-page .demo .mini-label { margin: 0; font-size: .72rem; }
+.article-page .demo .comment { margin: 0; font: .82rem var(--mono); }
+.article-page .demo .comment:empty { display: none; }
+
+/* PHP: would the scan catch it? */
+.article-page .flip-cards { display: grid; gap: 8px; }
+.article-page .flip-cards details { border: 1px solid var(--line); background: var(--void); }
+.article-page .flip-cards details[open] { border-color: var(--bad); }
+.article-page .flip-cards summary { display: grid; gap: 2px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.article-page .flip-cards summary::-webkit-details-marker { display: none; }
+.article-page .flip-cards summary b { color: var(--cyan); }
+.article-page .flip-cards summary b::before { content: "▸ "; color: var(--pink); }
+.article-page .flip-cards details[open] summary b::before { content: "▾ "; }
+.article-page .flip-cards summary span { color: var(--muted); font-size: .9rem; }
+.article-page .flip-cards details p { margin: 0; padding: 0 14px 12px; font-size: .95rem; }
+
+/* tables of fixed versions */
+.article-page .fixes td.y { color: var(--yellow); font-family: var(--mono); font-size: .9em; }
+.article-page .fixes td.ok { color: var(--ok); }
+.article-page .fixes td.bad { color: var(--bad); }
+.article-page .fixes td:empty::after { content: "–"; color: var(--line); }
+@media (max-width: 560px) {
+  .article-page .fixes thead { display: none; }
+  .article-page .fixes, .article-page .fixes tbody, .article-page .fixes tr { display: block; }
+  .article-page .fixes tr { padding: 8px 10px; border: 1px solid var(--line); border-top: 0; }
+  .article-page .fixes tr:first-child { border-top: 1px solid var(--line); }
+  .article-page .fixes th, .article-page .fixes td { display: block; border: 0; padding: 0; }
+  .article-page .fixes td:empty { display: none; }
+  .article-page .fixes td:last-child { color: var(--muted); font-size: .9rem; }
+}
+
+/* Brotli */
+.article-page .names { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+.article-page .names span { padding: 6px 12px; border: 1px solid var(--pink); color: var(--pink); font: 600 .85rem var(--mono); }
+.article-page .names b { flex-basis: 100%; font: 700 1.2rem var(--mono); color: var(--yellow); }
+
+/* idea grids */
+.article-page .issues { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; margin: 0 0 16px; }
+.article-page .issues > div { padding: 14px 16px; background: var(--panel); min-width: 0; }
+.article-page .issues p { margin: 0; font-size: .95rem; }
+.article-page .issues em a { color: var(--ok); }
+.article-page .vs { background: var(--panel); min-width: 0; }
+.article-page .vs b { font-size: 1.25rem; }
+
+/* LiteLLM: lookalike */
+.article-page .lookalike { display: grid; gap: 8px; }
+.article-page .lookalike button { padding: 10px 14px; border: 1px solid var(--line); background: var(--void); color: var(--fg); font: .9rem var(--mono); text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.article-page .lookalike button b { color: var(--yellow); }
+.article-page .lookalike button:hover { border-color: var(--cyan); }
+.article-page .lookalike button.right { border-color: var(--ok); box-shadow: 0 0 12px rgba(71, 255, 163, .2); }
+.article-page .lookalike button.wrong { border-color: var(--bad); box-shadow: 0 0 12px rgba(255, 91, 58, .2); }
+
+/* checkpoint */
+.article-page .checkpoint { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; margin: 0; }
+.article-page .checkpoint li { padding: 16px; font-size: 1rem; min-width: 0; }
+.article-page .checkpoint li > p { margin: 0; }
+.article-page .checkpoint summary { font-size: .75rem; }
+
+/* the 12 days of cybermas */
+.article-page .carol { margin: 0; padding-left: 2.6em; display: grid; gap: 2px; }
+.article-page .carol li::marker { font: 700 1em var(--mono); color: var(--pink); }
+.article-page .carol li.hl { color: var(--yellow); }
+.article-page .carol li.hl::after { content: "  ← fact check"; font: .75em var(--mono); color: var(--muted); }
+
+/* what to do */
+.article-page .do-grid p { font-size: .98rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .article-page .bingo.won { animation: none; }
+  .article-page .bingo button { transition: none; }
+}
+
+/* spacing below the top grid, and the bingo card follows you through the short box on wide screens */
+.article-page .article > .toc { margin-top: clamp(24px, 4vw, 40px); }
+@media (min-width: 900px) {
+  .article-page .bingo-slot { position: sticky; top: 16px; }
+}
+.article-page .article-sec > .rules, .article-page .article-sec > .timeline { margin-bottom: 16px; }

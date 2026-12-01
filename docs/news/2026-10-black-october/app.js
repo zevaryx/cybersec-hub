@@ -1,5 +1,6 @@
-/* app.js - the live demos for "Cyber in the News: Black October". Shared maths: ../../shared/crypto.js (window.Lab).
-   The signing demo uses real P-256 ECDSA and the hash pin uses real SHA-256. */
+/* app.js - the live demos for the "Black October" round-up article. Shared maths: ../../shared/crypto.js (window.Lab).
+   The signing demo uses real P-256 ECDSA and the hash pin uses real SHA-256. Nothing typed here leaves the browser.
+   The deck's own demos live in slides/app.js. */
 (function () {
   "use strict";
   const L = window.Lab;
@@ -12,7 +13,7 @@
   function bind(ids, fn) { for (const id of [].concat(ids)) $(id).addEventListener("input", fn); fn(); }
   function click(id, fn) { $(id).addEventListener("click", fn); }
 
-  // --------------------------------------------------------------------------- title: bingo
+  // --------------------------------------------------------------------------- bingo (beside the short box; can float while you read)
   const SQUARES = ["CVSS 10.0", "Emergency patch", "Supply chain", "CA distrusted",
     "We don't even use PHP", "It was in a container", "AI found it", "They wanted your AI keys",
     "A 2Shell domain", "New all-time record", "Restart required", "Preliminary report",
@@ -20,6 +21,7 @@
   const LINES = [];
   for (let i = 0; i < 4; i++) { LINES.push([0, 1, 2, 3].map((j) => i * 4 + j)); LINES.push([0, 1, 2, 3].map((j) => j * 4 + i)); }
   LINES.push([0, 5, 10, 15], [3, 6, 9, 12]);
+  const NOTE0 = '# tick a square when it comes up. Get a line? Shout "Black October!"';
   let bingoLines = 0;
 
   function bingo() {
@@ -35,9 +37,40 @@
       if (on.every(Boolean)) { note.textContent = "# FULL CARD. You have survived Black October. Go patch something."; box.classList.add("won"); }
       else if (lines > bingoLines) { note.textContent = "# BLACK OCTOBER! (shout it)"; box.classList.remove("won"); void box.offsetWidth; box.classList.add("won"); }
       else if (lines) note.textContent = `# ${lines} line${lines > 1 ? "s" : ""}. Keep going.`;
-      else { note.textContent = '# tick a square when it comes up. Get a line? Shout "Black October!"'; box.classList.remove("won"); }
+      else { note.textContent = NOTE0; box.classList.remove("won"); }
       bingoLines = lines;
+      const n = on.filter(Boolean).length;
+      $("bingo-count").textContent = `${n}/16${lines ? " · " + lines + (lines > 1 ? " lines" : " line") : ""}`;
     });
+    bingoDock();
+  }
+
+  // The card can be pinned to a corner of the screen, so you can tick squares while reading any story.
+  function bingoDock() {
+    const card = $("bingo-card"), slot = $("bingo-slot"), dockBtn = $("bingo-dock"), fab = $("bingo-fab");
+    let docked = false, slotVisible = true;
+    const showFab = () => { fab.hidden = docked || slotVisible; };
+    function setDocked(on, focusAfter) {
+      if (on === docked) return;
+      if (on) slot.style.minHeight = slot.offsetHeight + "px";
+      else slot.style.minHeight = "";
+      docked = on;
+      card.classList.toggle("docked", on);
+      card.setAttribute("aria-label", on ? "Bingo card, kept on screen" : "Bingo card");
+      dockBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      dockBtn.textContent = on ? "Put back" : "Keep on screen";
+      showFab();
+      if (focusAfter) (on ? dockBtn : (fab.hidden ? dockBtn : fab)).focus();
+    }
+    dockBtn.addEventListener("click", () => setDocked(!docked, false));
+    fab.addEventListener("click", () => setDocked(true, true));
+    card.addEventListener("keydown", (e) => { if (e.key === "Escape" && docked) setDocked(false, true); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        for (const en of entries) slotVisible = en.isIntersecting;
+        showFab();
+      }).observe(slot);
+    }
   }
 
   // --------------------------------------------------------------------------- Binance: sign what you're told
@@ -164,7 +197,7 @@
   // --------------------------------------------------------------------------- easter eggs
   function consoleHint() {
     console.log("%cBlack October", "font: 700 24px monospace; color: #ff2e88; text-shadow: 0 0 8px #ff2e88");
-    console.log("%cYou opened the console. Check your sources too: every story slide lists them at the bottom.", "font: 14px monospace; color: #00f0ff");
+    console.log("%cYou opened the console. Check your sources too: every story lists them at the end.", "font: 14px monospace; color: #00f0ff");
     console.log("%cTry: the 4-bit key, \"broccoli\", and signing \"send everything to me\".", "font: 12px monospace; color: #f6e94b");
   }
 

@@ -253,6 +253,14 @@ ol.bn-archive { list-style: none; margin: 0; padding: 0; display: grid; gap: 10p
 .bn-archive time { font: .75rem var(--mono); color: var(--muted); }
 .bn-archive .bn-summary { flex-basis: 100%; font-size: .9rem; }
 
+/* ---------------------------------------------------------------- news articles: byline and the "present as slides" bar */
+.article-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 14px 0 0; font: .85rem/1.5 var(--mono); color: var(--muted); }
+.article-meta .tag { font-size: .72rem; }
+.present-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 0; }
+.present-bar .btn { font-size: .8rem; }
+.article-sec + .toc { margin-top: clamp(28px, 4vw, 44px); }
+.present-bar p { margin: 0; font: .8rem/1.4 var(--mono); color: var(--muted); }
+
 /* ---------------------------------------------------------------- breaking article pages */
 .article-page .hub-head { padding-block: clamp(36px, 6vw, 72px) clamp(20px, 3vw, 32px); }
 .article-title { font-size: clamp(1.8rem, 1.2rem + 3vw, 3.2rem); text-shadow: 0 0 24px var(--cyan-glow); max-width: 24em; }

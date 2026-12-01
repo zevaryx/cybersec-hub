@@ -7,7 +7,7 @@ Usage: make-feed.py DOCS_ROOT [--base https://zevaryx.github.io/cybersec-hub/] [
 Sources (nothing is typed twice):
   breaking.js                  the list between /*DATA*/ and /*END*/ (strict JSON)
   news/breaking/<id>/index.html  each <ol class="update-log"> entry: <li id="u-..."><time datetime="ISO">..</time> text</li>
-  news/index.html              each <li class="talk" data-date="YYYY-MM"> episode
+  news/index.html              each <li class="talk" data-date data-published data-kind> article
   index.html                   Crypto 101's featured card and every .talk-card inside <section class="track" id="...">
   git                          a talk's or episode's pubDate = the commit that first added its index.html
 
@@ -54,18 +54,24 @@ for b in json.loads(m.group(1)):
     if not entries: sys.exit(f'{page}: no update-log entries')
     entries.sort(key=lambda e: datetime.fromisoformat(e[1]))
     for n, (eid, iso, body) in enumerate(entries):
-        title = f"{b['status']}: {b['title']}" if n == 0 else f"UPDATE · {b['status']}: {b['title']}"
+        last = n == len(entries) - 1
+        st = 'ARCHIVED' if (b['status'] == 'RETIRED' and last) else b.get('feedStatus', b['status'])   # older items keep their status
+        title = f"{st}: {b['title']}" if n == 0 else f"UPDATE · {st}: {b['title']}"
         items.append(dict(title=title, link=f'{url}#{eid}', guid=f'{url}#{eid}', date=datetime.fromisoformat(iso),
                           desc=(text(body) + ' ' + b['summary']) if n == 0 else text(body), cat='Breaking'))
 
-# ---- news episodes
-news = read('news/index.html')
-for li in re.findall(r'<li class="talk" data-date="[^"]+">(.*?)</li>', news, re.S):
+# ---- news articles: monthly round-ups (data-kind="roundup") and standalone stories (data-kind="story")
+news = re.sub(r'<!--.*?-->', '', read('news/index.html'), flags=re.S)
+for attrs, li in re.findall(r'<li class="talk"([^>]*)>(.*?)</li>', news, re.S):
     h = re.search(r'<h3><a href="([^"]+)">(.*?)</a></h3>', li)
     desc = re.findall(r'<p>(.*?)</p>', li, re.S)
     folder = 'news/' + h.group(1).strip('/')
-    items.append(dict(title='Cyber in the News: ' + text(h.group(2)), link=BASE + folder + '/', guid=BASE + folder + '/',
-                      date=git_added(folder + '/index.html') or datetime.now(timezone.utc), desc=text(desc[0]) if desc else '', cat='News'))
+    kind = re.search(r'data-kind="([^"]+)"', attrs)
+    pub = re.search(r'data-published="([^"]+)"', attrs)
+    prefix = 'Cyber in the News: ' if not kind or kind.group(1) == 'roundup' else ''
+    date = datetime.fromisoformat(pub.group(1)) if pub else (git_added(folder + '/index.html') or datetime.now(timezone.utc))
+    items.append(dict(title=prefix + text(h.group(2)), link=BASE + folder + '/', guid=BASE + folder + '/',
+                      date=date, desc=text(desc[0]) if desc else '', cat='News'))
 
 # ---- talks
 hub = read('index.html')

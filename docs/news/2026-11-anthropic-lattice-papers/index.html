@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anthropic's lattice papers: a galactic quantum attack · zevaryx</title>
+<meta name="description" content="On 30 November 2026 Anthropic published four lattice papers. The headline result is a quantum quasi-polynomial attack on the structured lattices under ML-KEM and ML-DSA, which the paper itself calls galactic: not practical for the standards. What happened, what the papers and reviewers say, and what to do.">
+<meta name="theme-color" content="#07060f">
+<link rel="canonical" href="https://zevaryx.github.io/cybersec-hub/news/2026-11-anthropic-lattice-papers/">
+<link rel="alternate" type="application/rss+xml" title="zevaryx · cybersec hub" href="https://zevaryx.github.io/cybersec-hub/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zevaryx · cybersec hub">
+<meta property="og:title" content="Anthropic's lattice papers: a galactic quantum attack, not a practical break">
+<meta property="og:description" content="A quantum attack on the structure behind ML-KEM and ML-DSA, asymptotic and galactic. What the papers and reviewers say, and what to do: keep migrating, keep hybrids.">
+<meta property="og:url" content="https://zevaryx.github.io/cybersec-hub/news/2026-11-anthropic-lattice-papers/">
+<meta property="og:image" content="https://zevaryx.github.io/cybersec-hub/news/2026-11-anthropic-lattice-papers/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The headline: Anthropic's lattice papers, a galactic quantum attack, not a practical break.">
+<meta property="article:published_time" content="2026-11-30T19:45:00-07:00">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Crect x='5' y='7' width='22' height='18' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Cpath d='M9 13h14M9 18h9' stroke='%23ff2e88' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../shared/deck.css">
+<link rel="stylesheet" href="../../hub.css?v=2026-11-30b">
+</head>
+<body class="hub article-page">
+
+<header class="hub-head">
+  <div class="hub-wrap">
+    <p class="eyebrow"><a href="../../" class="hub-crumb">// ZEVARYX · CYBERSEC HUB</a> · <a href="../" class="hub-crumb">NEWS</a> · STORY</p>
+    <h1 class="article-title">Anthropic's lattice papers: a galactic quantum attack, not a practical break</h1>
+    <p class="article-meta"><span class="tag tag-c">Story</span> <time datetime="2026-11-30">30 November 2026</time> <span>· about 15 minutes to read, plus an expert section</span></p>
+    <p class="lede">On 30 November 2026 Anthropic published four papers on lattice cryptography, the maths behind the new post-quantum standards ML-KEM and ML-DSA. The headline result is a <em>quantum</em> algorithm that exploits the algebraic structure those standards use. The paper itself calls it "galactic": fast as sizes grow without bound, but "not practical for the parameter sets of ML-KEM and ML-DSA". Independent reviewers agree. It's a big result in theory and nowhere near a break in practice. Keep migrating, and keep your hybrids.</p>
+    <p class="present-bar"><a class="btn btn-ghost btn-sm" href="../breaking/pqc-break/">Our live coverage from the day, archived</a></p>
+  </div>
+</header>
+
+<main class="hub-wrap article">
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h" class="hub-h2">On this page</h2>
+    <ol>
+      <li><a href="#short">In short</a></li>
+      <li><a href="#happened">What happened</a></li>
+      <li><a href="#papers">What the papers say</a></li>
+      <li><a href="#cirg">What the review group says</a></li>
+      <li><a href="#reactions">Reactions</a></li>
+      <li><a href="#simple">Explain it at your level</a>
+        <ol>
+          <li><a href="#beginner">Beginner: locks and mazes</a></li>
+          <li><a href="#intermediate">Intermediate: lattices as grids of dots</a></li>
+          <li><a href="#expert">Expert: the full breakdown</a></li>
+        </ol>
+      </li>
+      <li><a href="#impact">What's at stake if the attack improves</a></li>
+      <li><a href="#do">What to do</a></li>
+      <li><a href="#context">Context: AI and maths this autumn</a></li>
+      <li><a href="#hashes">The leaked title, and why you salt your hashes</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <section id="short" class="article-sec">
+    <div class="short-box">
+      <h2>In short</h2>
+      <ul class="rules">
+        <li><b>What:</b> four papers and a Lean 4 formalisation, posted to Anthropic's <a href="https://github.com/anthropics/formal-math/tree/main/lattices">formal-math repository</a> at 13:54 MST on 30 November. The results "were discovered by an internal research Claude model"; the formalisation "was written by AI models".</li>
+        <li><b>The attack:</b> quantum, quasi-polynomial-time algorithms for module lattices of small rank over power-of-two cyclotomic rings, the structure ML-KEM and ML-DSA use: approximate shortest vectors within a factor O(kn), and random instances of search Module-LWE.</li>
+        <li><b>Not practical, even with a quantum computer.</b> For ML-KEM-512 one step works on lattices of rank above 2<sup>10400</sup>; the formal key-recovery theorem for ML-KEM-like schemes starts at ring degree 2<sup>29</sup>, where the standard uses 256. The independent review group CIRG puts the cost above 2<sup>1000</sup> quantum operations, more than attacks we already had.</li>
+        <li><b>Nothing classical, nothing for unstructured lattices.</b> No speed-up on ordinary computers, "no sub-exponential bound for LWE and SIS", and the other three papers strengthen the foundations of unstructured lattice crypto.</li>
+        <li><b>Why it matters anyway.</b> In 2015 Langlois and Stehlé wrote that "No weakness is currently known for module lattices of module rank greater than 1"; this is one, if it holds, and CIRG expects the attack "will be improved in the near future".</li>
+        <li><b>Do:</b> keep migrating to post-quantum crypto, keep hybrids, use the highest security level you can afford, make algorithms swappable. <b>Don't:</b> turn post-quantum off, or buy anything sold on this headline.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="happened" class="article-sec" aria-labelledby="happened-h">
+    <h2 id="happened-h">What happened</h2>
+    <p>The story ran from rumour to published paper in about a week. On 25 November the complexity theorist Scott Aaronson wrote that he was "virtually certain, from multiple reliable sources, that the AI labs are now sitting on one or more bombshells" in cryptanalysis, but "much, much less confident about the specific nature of those bombshells". Separately, a rumour that AI had broken RSA-2048 was circulating; it remains unconfirmed, and this story turned out not to be about RSA at all.</p>
+    <p>On 29 November Anthropic engineer Steve Weis pointed to a new independent review group, the <a href="https://cirg.org/">Cryptography Incident Review Group (CIRG)</a>, which says it aims "to review and help navigate cryptanalytic advances"; its 21 members serve "in a personal capacity". Anthropic had shared its results with several of them on 16 November.</p>
+    <p>On the morning of 30 November, Cardano founder Charles Hoskinson and cryptographer Nadim Kobeissi posted hashes of an upcoming paper's title, and security researcher Michael Debono guessed the title within hours (<a href="#hashes">how, and why it worked</a>). Reuters, citing three sources, reported that Anthropic planned "an announcement connected to the security of post-quantum encryption", "not tied to the security of RSA-2048"; the Guardian reported that it affected ML-KEM and needed a quantum computer. At 12:17 pm Aaronson posted that, assuming the result was correct, Ring-LWE and Module-LWE "can no longer be considered quantumly hard", but that it was "not an imminent danger to current encryption".</p>
+    <p>At 13:54 MST Anthropic posted the papers to GitHub, with no blog post or press statement. At roughly 3:48 pm MST CIRG published its initial assessment, the first independent reading. Both are below.</p>
+  </section>
+
+  <section id="papers" class="article-sec" aria-labelledby="papers-h">
+    <h2 id="papers-h">What the papers say <span class="kind" data-kind="verified">primary source</span></h2>
+    <aside class="callout" data-kind="verified">
+      <p class="callout-label">Primary source. How much we read is listed at the end of this section</p>
+      <p>At 13:54 MST on 30 November (the commit time) Anthropic added a <a href="https://github.com/anthropics/formal-math/tree/main/lattices"><code>lattices</code> folder</a> to its formal-math repository on GitHub: four papers, each with the byline "Anthropic" and dated November 2026, and a Lean 4 formalisation of their theorems. The README says: "The results were discovered by an internal research Claude model. The formalization was written by AI models." The copies we read match the repository's files byte for byte. There was no accompanying blog post or press statement on the day.</p>
+    </aside>
+    <div class="table-wrap">
+    <table class="pred-table">
+      <thead><tr><th scope="col">Paper</th><th scope="col">What it does</th><th scope="col">Attack or foundation?</th></tr></thead>
+      <tbody>
+        <tr><td><b>1.</b> <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf">"Galactic quasi-polynomial quantum algorithms for integral and module lattices"</a> (283 pages)</td><td>Quantum quasi-polynomial algorithms: approximate SVP, SIVP and CVP within O(kn) on module lattices of rank k ≤ log<sup>O(1)</sup> n over ℤ[x]/(x<sup>n</sup>+1); random instances of search Module-LWE with short secret and error; Gaussian sampling on duals of integral lattices; orthonormal bases of rotations of ℤ<sup>m</sup> (lattice isomorphism for ℤ<sup>m</sup>); short vectors in ideals.</td><td><b>Attack</b>, asymptotic, quantum only.</td></tr>
+        <tr><td><b>2.</b> <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/02-search-svp-to-sis-and-lwe.pdf">"Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP"</a> (114 pages)</td><td>Extends Ajtai's and Regev's worst-case to average-case reductions "to Gaussian widths below the smoothing parameter": breaking SIS (classically) or LWE (quantumly) would solve <em>search</em> SVP, not only weaker problems. Answers "a question of Lyubashevsky and Micciancio".</td><td><b>Foundation</b>: evidence that unstructured SIS and LWE are hard.</td></tr>
+        <tr><td><b>3.</b> <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/03-converse-of-the-dual-attack.pdf">"A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates"</a> (95 pages)</td><td>Any way of telling lattice noise from uniform yields a short dual vector, the converse of the standard dual attack. Bases Regev's encryption scheme on worst-case search CVP, and shows "LWE with sufficiently many samples is quantumly equivalent to SIVP" at small noise rates, at the threshold where the dual attack "is estimated to succeed".</td><td><b>Foundation</b>, for unstructured LWE.</td></tr>
+        <tr><td><b>4.</b> <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/04-pke-from-gapsvp-classical.pdf">"Public-key encryption from GapSVP within Õ(n), classically"</a> (49 pages)</td><td>Classical reductions that base Regev-style encryption on GapSVP within n<sup>1+1/k+o(1)</sup>, improving the Õ(n<sup>2</sup>) of Peikert's 2009 classical reduction ("the case k = 1 is due to Peikert"). Not a practical scheme: "public keys have about k<sup>2</sup>n<sup>4</sup> bits".</td><td><b>Foundation</b>, for unstructured LWE.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3>Paper 1, against the standards</h3>
+    <ul class="rules">
+      <li><b>In the paper's words:</b> "The algorithms are galactic, that is, asymptotically fast but too slow for inputs of realistic size; in particular, they are not practical for the parameter sets of cryptographic standards."</li>
+      <li><b>ML-KEM:</b> "For ML-KEM-512, with n = 256 and d = m = 2 … some sampling instances have rank over ℤ greater than n<sup>52·5²</sup> = 2<sup>10400</sup>." The Module-LWE theorems are proved for "parameter families" that keep ML-KEM's and ML-DSA's ranks and noise but let the ring degree n grow, which "are not part of the standards". The Lean version of the key-recovery theorem for ML-KEM-like schemes starts at <a href="https://github.com/anthropics/formal-math/blob/main/lattices/PaperDefs/P01/Cases.lean">n ≥ 2<sup>29</sup></a>, with moduli from 13n upwards; the standard has n = 256.</li>
+      <li><b>ML-DSA:</b> at the real parameter sets, the theorem's bound on its failure probability "exceeds 1", so it promises nothing there; its families start at n ≥ 2<sup>30</sup>. "The Module-SIS parameters of ML-DSA are not treated": that's the forgery side of the signature.</li>
+      <li><b>Falcon and NTRU:</b> for an NTRU lattice with a short enough key the algorithm finds "the densest rank-one submodule, which contains the key", but "the computation of the key from L is not treated", and "The keys of Falcon are not treated."</li>
+      <li><b>Not covered:</b> "Decoding and sampling in general lattices, LWE, SIS and the lattice isomorphism problem for general lattices are not treated"; for lattices without module structure the bounds "give no sub-exponential bound for LWE and SIS". Other rings, "including other cyclotomic fields", aren't treated, and the rings of NTRU-HPS, NTRU-HRSS and NTRU Prime "are not of the form" covered.</li>
+      <li><b>Cost:</b> no qubit or gate counts. For the main algorithms "the number of qubits is bounded only by the number of steps", and "The constants in the exponents … are not made explicit". In the Lean summary, square Module-LWE of rank k takes time 2<sup>c·k<sup>8</sup>·log² n</sup> for an unnamed constant c.</li>
+      <li><b>Lattice isomorphism:</b> the paper also solves search LIP quantumly for ℤ<sup>m</sup>, Barnes–Wall lattices and some random Construction A lattices, and says the conjectured exponential lower bound of Ducas and van Woerden for search LIP "fails" for these (for the Construction A case it compares earlier work). That's relevant to LIP-based designs; HAWK, the LIP-based signature, was already withdrawn in July after Anthropic's classical attack, which the paper notes.</li>
+    </ul>
+    <p class="egg-note">The theorem's range of moduli starts at exactly 13n, and ML-KEM's 3329 is 13 × 256 + 1; ML-DSA's 8380417 is 32736 × 256 + 1, the bottom of its range too. The standards' moduli fit the theorems perfectly. Only the ring degree is off, by a factor of two million or more.</p>
+    <h3>How it was checked, and by whom</h3>
+    <ul class="rules">
+      <li><b>Formalised in Lean.</b> 132 main statements and 190 further statements are checked by the Comparator tool, which replays the proofs in Lean's kernel and in the independent kernel nanoda; the only axioms are Lean's standard three, and only the <code>Challenge/</code> files (the statements to be proved) contain <code>sorry</code>. We haven't run the build ("a little over an hour on 12 cores").</li>
+      <li><b>What the formalisation doesn't settle.</b> As with Anthropic's VP ≠ VNP paper, "That the statements say what the papers say is for the reader to judge; AI readers have compared them with the text." A list of <a href="https://github.com/anthropics/formal-math/blob/main/lattices/docs/departures.md">departures</a> records where the Lean statements differ from the print (for example, time counted in machine steps, and explicit "sufficiently large" thresholds).</li>
+      <li><b>Human review.</b> The papers themselves say nothing about AI authorship, formalisation or review. CIRG's members saw the results from 16 November; wider community review starts now.</li>
+      <li><b>The title changed</b> from the one that leaked: <a href="#hashes">see below</a>.</li>
+    </ul>
+    <p class="muted-note"><b>What we read:</b> papers 2, 3 and 4 in full (text extracted from the PDFs, with help from AI reading assistants; we checked every quote here against the text). Paper 1 in full the same way: we read the abstract, the overview and its limitations, sections 9.6 and 12.5 (where it discusses ML-KEM and ML-DSA) and the references ourselves. The repository's README, departures list and the Lean summary of paper 1's results. We haven't checked the proofs; nobody outside CIRG has had time to.</p>
+  </section>
+
+  <section id="cirg" class="article-sec" aria-labelledby="cirg-h">
+    <h2 id="cirg-h">What the review group says <span class="kind" data-kind="verified">primary source</span></h2>
+    <aside class="callout" data-kind="verified">
+      <p class="callout-label">Primary source: CIRG's statement, read in full. CIRG had early access, from 16 November</p>
+      <p>On 30 November, at roughly 3:48 pm MST (about two hours after the papers went up), the Cryptography Incident Review Group published <a href="https://cirg.org/statements/1/">"Initial Assessment of Anthropic's Findings on Lattice Cryptography"</a>. It's the first description from people who have seen the results: "On November 16th, Anthropic shared with several of us a collection of mathematical results about lattice cryptography". CIRG says it welcomes this kind of research by AI labs, "with responsible disclosure of the results".</p>
+    </aside>
+    <ul class="rules">
+      <li><b>The main claim.</b> "a quantum, quasi-polynomial-time algorithm for attacking certain module-lattice problems, including some versions of Ring- and Module-LWE". CIRG's footnote gives the running time, ignoring polynomial factors, as n<sup>poly(k)·log n</sup> for module lattices of rank k over power-of-two cyclotomic rings of degree n, which is n<sup>O(log n)</sup> for fixed rank.</li>
+      <li><b>What Anthropic didn't find.</b> CIRG says Anthropic "found no improvement in classical (non-quantum) attacks on any mainstream lattice cryptosystems of either flavor, or in quantum attacks on the unstructured ones". Other findings in Anthropic's report "strengthen the theoretical foundation for cryptography based on unstructured lattices"; CIRG calls this "meaningful evidence in support of the post-quantum security of mainstream unstructured-lattice systems".</li>
+      <li><b>Against ML-KEM and ML-DSA today: worse than what we had.</b> At the standards' parameters, the algorithm "requires vastly more computation than the best previously known attacks. Those earlier attacks are already far beyond practical reach, and the scale of the new attack is galactic." For scale: "even (say) 2<sup>1000</sup> quantum operations would be far below its cost for the smallest parameter sets (ML-KEM-512 and ML-DSA-44), even under assumptions favorable to the attacker." It also needs "large-scale quantum computation, which is far more costly to carry out than classical computation of comparable scale". (CIRG says it used AI models to help optimise the attack and estimate that cost.)</li>
+      <li><b>Why it's still significant: asymptotics.</b> "if these standards were scaled up in a certain way, their quantum security would increase much more slowly than previously believed." The speed-up applies "as the degree n of each structured component grows", but "ML-KEM and ML-DSA reach higher security levels by increasing the number of components (the rank k) while keeping n=256 fixed." In other words, the direction the attack gets better in isn't the direction the standards grow in.</li>
+      <li><b>What happens next.</b> "It is reasonable to expect that the attack will be improved in the near future. A key question is whether such improvements will actually reduce the cost of breaking the NIST standards or other practical structured-lattice systems."</li>
+      <li><b>A separate line of work.</b> CIRG notes that Anthropic's result "is separate from recent classical, slightly subexponential-time attacks on structured lattices using OpenAI's refutation of the Exponential Time Hypothesis". For context: on 26 October OpenAI <a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">announced</a> that its AI had found a disproof of the Exponential Time Hypothesis (the conjecture that 3-SAT needs exponential time), formalised in Lean, with a verification group "led by Russell Impagliazzo (UC San Diego), Ramamohan Paturi (UC San Diego), and Ryan Williams (MIT)". Anthropic reportedly posted its own, separate refutation (Dataconomy). Both are still under review. Paper 1's survey of "Known algorithms" lists a wave of classical algorithms from autumn 2026 for LWE and Module-LWE running in time 2<sup>O(dn/log log n)</sup>, by other groups (for example Gao, Han and Hu's <a href="https://arxiv.org/abs/2610.11254">arXiv 2610.11254</a>, and Youmans' ePrint 2026/2420): "slightly subexponential" fits. They apply to parameter families that grow, and Gao, Han and Hu say their results "do not establish a reduction in the concrete security of the currently specified parameter sets". Neither the paper nor the one of them we've read mentions the Exponential Time Hypothesis, so the link CIRG draws is its own, and we haven't traced it. <span class="kind" data-kind="reported">reported</span></li>
+    </ul>
+    <h3>CIRG's recommendations</h3>
+    <ol class="rules">
+      <li><b>"We recommend continuing the transition to post-quantum cryptography."</b> The attack "falls far short of compromising the current NIST standards", and delaying "would prolong reliance on existing systems that can be broken with far fewer quantum resources than this new attack requires" (RSA and elliptic curves, via Shor).</li>
+      <li><b>Pick the highest security level</b> "each application can support" (ML-KEM-1024 rather than -512, ML-DSA-87 rather than -44, where you can).</li>
+      <li><b>Use hybrids "that combine schemes based on different mathematical foundations"</b>, and design systems "so that individual schemes can be replaced quickly".</li>
+      <li><b>For NIST and standards bodies:</b> "prioritize standardizing additional public-key cryptosystems based on diverse designs, even at some cost in efficiency."</li>
+      <li><b>For AI labs:</b> work with cryptographers and share findings, "including what they tried, which systems resisted attack, and how much effort they devoted to each".</li>
+    </ol>
+    <p class="egg-note">"Galactic" isn't CIRG being dramatic: it's a term of art. Richard Lipton and Ken Regan named <i>galactic algorithms</i>: ones with the best known asymptotic performance that "will never be used on any data sets on Earth". The textbook example is Harvey and van der Hoeven's O(n log n) integer multiplication, built on a 1729-dimensional Fourier transform: the taxicab number, finally earning its fare.</p>
+  </section>
+
+  <section id="reactions" class="article-sec" aria-labelledby="reactions-h">
+    <h2 id="reactions-h">Reactions <span class="kind" data-kind="reported">reported</span></h2>
+    <ul class="rules">
+      <li><b>Scott Aaronson</b> (<a href="https://scottaaronson.blog/?p=10405">"Now It Can Be Told"</a>, written before the papers were posted, without seeing them): "a huge development in cryptanalysis, but not an imminent danger to current encryption: firstly because the attack needs a quantum computer, secondly because of the huge constants", and "thirdly because these ModuleLWE-based systems apparently aren’t used in isolation". He expects post-quantum crypto "to fall back on stuff like generic LWE and lattice problems", "which are apparently still standing". Recalling his doubts about NIST's 2022 choice of standards: "It looks like my fears were well-founded."</li>
+      <li><b>A US government source</b> told New Scientist it's "a significant quantum theoretical result, that doesn't have any practical attack on the algorithms" (as quoted by OfficeChai and Cyber Kendra).</li>
+      <li><b>Nadim Kobeissi</b>, who had an advance copy, called it "very significant" and said it "seems to have been entirely discovered by prompting Claude" (via The Block).</li>
+      <li><b>Reuters' sources</b> said "much hinged on whether Anthropic's discovery was reproducible and whether it pointed to a security issue that was merely theoretical or whether it could be easily adapted for practical use". The papers answer the second question: theoretical, for now.</li>
+      <li><b>The result was reportedly presented</b> at the invitation-only Lattice Frontier Workshop at MIT CSAIL on 17 November (OfficeChai, Cyber Kendra).</li>
+    </ul>
+  </section>
+
+  <section id="simple" class="article-sec" aria-labelledby="simple-h">
+    <h2 id="simple-h">Explain it at your level</h2>
+    <details class="eli" id="beginner" open>
+      <summary><span class="eli-tag" data-level="beginner">Beginner</span> locks and mazes</summary>
+      <div class="eli-body">
+        <p>Lots of new locks are built like giant mazes. To open one without the key, you'd have to find your way through a maze so big that every computer on Earth together would take far longer than forever.</p>
+        <p>The people who build these mazes use a neat repeating pattern, because patterned mazes are small and quick to make. Now some researchers may have found a shortcut through mazes with that pattern. But the shortcut only works for a special kind of computer, a big quantum computer, and nobody has built one that big.</p>
+        <p>So the locks still work today. Lots of doors also have an old lock <em>and</em> a new lock on them, so even if one lock gets weaker, the other still holds. And the maze experts have now looked at the shortcut. Their verdict: for mazes the size we actually use, the shortcut is <em>longer</em> than the old paths. It only wins for mazes far bigger than ours. So keep using the new locks.</p>
+      </div>
+    </details>
+    <details class="eli" id="intermediate">
+      <summary><span class="eli-tag" data-level="intermediate">Intermediate</span> lattices as grids of dots</summary>
+      <div class="eli-body">
+        <p><b>Lattices are grids of dots.</b> Picture graph paper, but the grid is tilted and squashed, and instead of two directions it goes in hundreds of directions at once. A classic puzzle: "here's a point floating somewhere; which dot is closest?" or "which dot, other than the middle one, is nearest to the middle?" In two directions that's easy. In 500 or 1,000 directions, the best known methods take so long that whole encryption systems are built on that puzzle being hard. ML-KEM (which protects your web traffic in newer browsers) and ML-DSA (for signatures) both are.</p>
+        <p><b>Patterns make the grids practical.</b> A random grid in 1,000 directions takes a huge key to describe. So the designers use <em>patterned</em> grids: the dots repeat in a twisting rhythm (that's the "cyclotomic ring" bit), so a short key describes the whole grid and the maths runs fast. Everyone knew a pattern could also be a shortcut for an attacker, and people have looked for one for years.</p>
+        <p><b>A shortcut was found once before, for the simplest patterned grids.</b> In 2016–17, researchers showed a quantum computer could find fairly short dots in the simplest patterned grids ("ideal lattices"). It wasn't short <em>enough</em> to break real systems, and the real systems use slightly bigger patterned grids ("modules" of rank 2 to 8) anyway. The new paper handles "module lattices" of small rank: the bigger grids. That's why cryptographers are paying attention.</p>
+        <p><b>Why "quantum" matters.</b> The algorithm runs on a quantum computer: a machine that uses quantum physics to explore many possibilities in a cleverly combined way. A big, error-corrected one would be needed, and none exists yet. Today's machines are far too small and noisy.</p>
+        <p><b>The backups.</b> Most deployments are <em>hybrid</em>: they lock things with an older method (like X25519) and a lattice method at the same time, so an attacker has to break both. And there are post-quantum methods that don't use patterned grids at all: signatures built only from hash functions (SLH-DSA, LMS, XMSS) and codes-based encryption (HQC, Classic McEliece). That's exactly why they were kept around.</p>
+      </div>
+    </details>
+    <details class="eli expert" id="expert">
+      <summary><span class="eli-tag" data-level="expert">Expert</span> the full breakdown</summary>
+      <div class="eli-body">
+        <aside class="callout" data-kind="verified">
+          <p class="callout-label">From the standards, the literature and the papers</p>
+          <p>Definitions, parameters and prior results are from the cited standards and papers; sections 6 and 7 are from <a href="#papers">paper 1</a> and CIRG. Notation: <i>n</i> is the ring degree, <i>k</i> the module rank, γ the approximation factor, Õ hides polylog factors.</p>
+        </aside>
+
+        <h3 id="x-defs">1. Definitions</h3>
+        <dl class="defs">
+          <dt>Lattice, λ₁</dt>
+          <dd>Λ = { Σ<sub>i</sub> z<sub>i</sub>b<sub>i</sub> : z<sub>i</sub> ∈ ℤ } ⊂ ℝ<sup>d</sup> for linearly independent b<sub>1</sub>,…,b<sub>d</sub>. λ₁(Λ) is the length of a shortest non-zero vector; λ<sub>i</sub> the successive minima.</dd>
+          <dt>SVP<sub>γ</sub>, uSVP<sub>γ</sub></dt>
+          <dd>SVP<sub>γ</sub>: given a basis, output v ∈ Λ∖{0} with ‖v‖ ≤ γ·λ₁(Λ). uSVP<sub>γ</sub>: the same, promised λ₂ &gt; γ·λ₁ (a "unique" short vector).</dd>
+          <dt>CVP, BDD<sub>δ</sub></dt>
+          <dd>CVP: given t ∈ ℝ<sup>d</sup>, find v ∈ Λ minimising ‖t − v‖. BDD<sub>δ</sub>: the same, promised dist(t, Λ) ≤ δ·λ₁(Λ) with δ &lt; 1/2. LWE is a BDD instance on a q-ary lattice.</dd>
+          <dt>The ring</dt>
+          <dd>K = ℚ(ζ<sub>2n</sub>) with n = 2<sup>ℓ</sup>, whose ring of integers is O<sub>K</sub> = ℤ[x]/(x<sup>n</sup> + 1): the 2n-th cyclotomic ring, degree n. Geometry comes from the canonical embedding σ: K → ℝ<sup>n</sup> (n/2 pairs of complex embeddings). R<sub>q</sub> = O<sub>K</sub>/qO<sub>K</sub>.</dd>
+          <dt>Ideal lattice</dt>
+          <dd>σ(I) for a (fractional) ideal I ⊆ K: a rank-1 O<sub>K</sub>-module, a ℤ-lattice of dimension n. Ideal-SVP<sub>γ</sub> is SVP<sub>γ</sub> restricted to these.</dd>
+          <dt>Module lattice of rank k</dt>
+          <dd>σ(M) for a finitely generated O<sub>K</sub>-module M ⊂ K<sup>k</sup> of rank k: a ℤ-lattice of dimension nk. Module-SVP<sub>γ</sub> asks for v ∈ M∖{0} with ‖σ(v)‖ ≤ γ·λ₁(σ(M)). Rank 1 is ideal lattices; rank nk over ℚ would be "unstructured".</dd>
+          <dt>Ring-LWE, Module-LWE, Module-SIS</dt>
+          <dd>MLWE<sub>n,k,q,χ</sub>: given A ∈ R<sub>q</sub><sup>m×k</sup> uniform and b = A·s + e with s ← χ<sup>k</sup>, e ← χ<sup>m</sup>, recover s (search) or distinguish (A, b) from uniform (decision). Ring-LWE is k = 1. MSIS: find short non-zero z with A·z = 0 in R<sub>q</sub>.</dd>
+          <dt>NTRU as a rank-2 module</dt>
+          <dd>With h = g·f<sup>−1</sup> mod q for short f, g ∈ O<sub>K</sub>, the NTRU lattice Λ<sub>h</sub> = { (u, v) ∈ O<sub>K</sub><sup>2</sup> : u·h ≡ v (mod q) } is a rank-2 O<sub>K</sub>-module (ℤ-dimension 2n) containing the short vector (f, g).</dd>
+        </dl>
+
+        <h3 id="x-params">2. The standardised parameters</h3>
+        <div class="table-wrap">
+        <table class="param-table">
+          <thead><tr><th scope="col">Scheme</th><th scope="col">Ring</th><th scope="col">q</th><th scope="col">Module shape</th><th scope="col">Noise / secrets</th><th scope="col">Hard problem</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ML-KEM-512 / 768 / 1024 (FIPS 203)</th><td>ℤ<sub>q</sub>[X]/(X<sup>256</sup>+1)</td><td>3329</td><td>k = 2 / 3 / 4</td><td>CBD<sub>η</sub>, η₁ = 3 / 2 / 2, η₂ = 2; (d<sub>u</sub>, d<sub>v</sub>) = (10,4) / (10,4) / (11,5)</td><td>MLWE</td></tr>
+            <tr><th scope="row">ML-DSA-44 / 65 / 87 (FIPS 204)</th><td>ℤ<sub>q</sub>[X]/(X<sup>256</sup>+1)</td><td>8380417 = 2<sup>23</sup> − 2<sup>13</sup> + 1</td><td>(k, ℓ) = (4,4) / (6,5) / (8,7)</td><td>η = 2 / 4 / 2; d = 13; τ = 39 / 49 / 60</td><td>MLWE (keys), MSIS / SelfTargetMSIS (forgery)</td></tr>
+            <tr><th scope="row">Falcon-512 / 1024 (FN-DSA, draft FIPS 206)</th><td>ℤ[x]/(x<sup>n</sup>+1), n = 512 / 1024</td><td>12289 = 3·2<sup>12</sup> + 1</td><td>NTRU: rank 2</td><td>short f, g; Gaussian signatures over the NTRU trapdoor</td><td>NTRU / SIS over Λ<sub>h</sub></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>CBD<sub>η</sub> has variance η/2, so σ = 1 for η = 2 and σ = √1.5 for η = 3.</p>
+
+        <h3 id="x-reductions">3. What the security proofs say, and which way they point</h3>
+        <ul class="rules">
+          <li><b>LPR10</b> (Lyubashevsky, Peikert, Regev): a quantum reduction from worst-case approximate SVP on <em>ideal</em> lattices in K, for poly(n) factors, to search Ring-LWE, and search-to-decision for cyclotomics.</li>
+          <li><b>LS15</b> (Langlois, Stehlé): the module version: worst-case Module-SVP<sub>γ</sub> in rank k, for γ = poly(n, k)·(q-and-noise-dependent terms), reduces (quantumly) to MLWE.</li>
+        </ul>
+        <div class="math" role="math" aria-label="An MLWE solver implies a Module-SVP solver; therefore Module-SVP hard implies MLWE hard. The converse does not follow.">
+          MLWE solver &nbsp;⟹&nbsp; Module-SVP<sub>γ</sub> solver &nbsp;&nbsp;∴&nbsp;&nbsp; Module-SVP<sub>γ</sub> hard &nbsp;⟹&nbsp; MLWE hard<br>
+          Module-SVP<sub>γ</sub> solver &nbsp;⟹̸&nbsp; MLWE solver
+        </div>
+        <p>So a fast Module-SVP<sub>γ</sub> algorithm with γ inside the reductions' range makes the <em>assumption</em> false and the proof vacuous for those parameters. It doesn't, by itself, recover a key. Concrete security of ML-KEM and ML-DSA is estimated from direct attacks (primal and dual, via BKZ cost models), not from the reductions, and those estimates only move if the new algorithm solves the <em>instances</em> those attacks produce.</p>
+        <p><b>How tight would an attack need to be?</b> (Our rough heuristic, not from any paper.) The primal attack embeds an MLWE instance as uSVP in a q-ary lattice of dimension d ≈ 2kn whose determinant is q<sup>kn</sup>. Under the Gaussian heuristic:</p>
+        <div class="math">
+          λ₁ ≈ √(d / 2πe) · q<sup>1/2</sup>, &nbsp;&nbsp; ‖(s, e)‖ ≈ √d · σ &nbsp;&nbsp;⟹&nbsp;&nbsp; gap ≈ √q / (σ·√(2πe))<br>
+          ML-KEM, q = 3329: &nbsp; σ = 1 → gap ≈ 57.7 / 4.13 ≈ 14; &nbsp; σ = √1.5 → ≈ 11
+        </div>
+        <p>So to break ML-KEM through this route, an SVP-style algorithm needs γ on the order of 10 to 15 on these specific lattices. A Module-SVP algorithm with γ = poly(n) (n = 256, so even γ = n is 256) would undercut the proofs yet still miss this by a wide margin, unless it also solves BDD/uSVP in that regime. (Attackers tune the number of samples, which shifts the gap modestly; the order of magnitude stands.)</p>
+
+        <h3 id="x-landscape">4. The known algorithmic landscape</h3>
+        <ol class="lineage">
+          <li><b>Units and class groups, quantumly.</b> EHKS14: unit group of arbitrary-degree number fields in quantum polynomial time (a continuous hidden-subgroup problem). BS16: class groups, S-units and the principal ideal problem (given I = gO<sub>K</sub>, find some generator g).</li>
+          <li><b>Short generators (CDPR16).</b> In prime-power cyclotomics, the cyclotomic units give a good basis of the log-unit lattice, so any generator can be decoded to a short one in polynomial time. With BS16 this broke schemes whose secret is a short generator of a principal ideal (e.g. Soliloquy).</li>
+          <li><b>Approx-Ideal-SVP (CDW17).</b> Extends to arbitrary ideals using Stickelberger class relations: quantum polynomial time for Ideal-SVP<sub>γ</sub> with γ = exp(Õ(√n)) in prime-power cyclotomics (with heuristics). DPW19 made its approximation factor concrete.</li>
+          <li><b>Trade-offs (PHS19, BRL20).</b> Pellet-Mary, Hanrot and Stehlé: an exponential-time preprocessing that depends only on K, then a time/approximation trade-off for Ideal-SVP in any number field (heuristic, non-uniform). Bernard and Roux-Langlois's Twisted-PHS improves the practical factors using the product formula.</li>
+          <li><b>Modules reduce to rank 2 (LPSW19, MSD20).</b> Lee, Pellet-Mary, Stehlé and Wallet: an LLL algorithm for modules, solving Module-SVP in any rank with an oracle for rank 2; their rank-2 step uses a CVP oracle on a lattice that depends only on K (heuristic). Mukherjee and Stephens-Davidowitz: Module-SVP<sub>γ</sub> in rank k reduces to Module-SVP in rank β for β | k (a slide-reduction analogue). Together, <b>rank 2 is the crux</b>.</li>
+          <li><b>What was missing.</b> No known algorithm, classical or quantum, beat generic reduction (BKZ on the 2n-dimensional ℤ-lattice) for Module-SVP in rank ≥ 2. The ideal-lattice attacks exploit O<sub>K</sub>'s unit and class structure, which rank-1 modules (ideals) expose and rank-2 modules don't obviously expose.</li>
+        </ol>
+        <p><b>Why "quasi-polynomial" stands out.</b> Quasi-polynomial means time 2<sup>(log n)<sup>O(1)</sup></sup>. For rank-2 modules over power-of-two cyclotomics, any non-trivial γ at quasi-polynomial cost would be the first structural attack on modules; the γ decides what it touches. γ = exp(Õ(√n)) would be a CDW17-style milestone for modules with no effect on schemes. γ = poly(n) or quasi-poly(n) would land in the LS15 range and void the worst-case foundation. γ in the uSVP/BDD regime above would be an attack.</p>
+
+        <h3 id="x-hawk">4b. The July 2026 HAWK result, and how it relates <span class="kind" data-kind="verified">verified</span></h3>
+        <p>HAWK's specification works over K<sub>n</sub> = ℚ[X]/(X<sup>n</sup>+1) with ring of integers R<sub>n</sub> = ℤ[X]/(X<sup>n</sup>+1), and says that recovering the secret key from the public key "is an instance of the search module lattice isomorphism problem": rank-two smLIP over a CM field. The public key is a Hermitian form, the Gram matrix Q = B*B of a secret basis B ∈ GL<sub>2</sub>(R<sub>n</sub>); finding a B′ with B′*B′ = Q recovers a working key. The parameter sets were HAWK-512 and HAWK-1024, plus HAWK-256 "to act as a cryptanalytic target". The spec also notes that rank-two smLIP is solvable in classical polynomial time over fields with a real embedding, but not, as far as was known, over CM fields like these.</p>
+        <p><b>The attack</b> (Anthropic's post and paper, and the pqc-forum announcement, all 28 July 2026) exploits "a nontrivial automorphism in the lattice used by HAWK" so that key recovery "reduces to SVP in dimension n/2 + 1" instead of roughly n. Classical and exponential, but with the block size halved: HAWK-512 2<sup>150</sup> → 2<sup>108</sup> and HAWK-1024 2<sup>288</sup> → 2<sup>182</sup> (AGPS'20 gate model, per the forum post), and a HAWK-256 key in hours on one server. Anthropic's post gives the HAWK-256 expected cost as 2<sup>64</sup> → 2<sup>38</sup>. For scale (our comparison), NIST's security category 1 asks for attacks at least as costly as AES-128 key search, roughly 2<sup>143</sup> gates, so 2<sup>108</sup> for HAWK-512 is far short. The HAWK team withdrew the scheme on 29 July 2026.</p>
+        <p><b>Same terrain, different problem.</b> Both HAWK and this title concern rank-2 modules over power-of-two cyclotomics, and both exploit the ring's symmetry, which is why the title sounds like a continuation. But LIP and SVP are different problems, and results mostly don't transfer directly. LIP asks whether two given lattices are isometric (and for the isometry); SVP asks for a short vector in one lattice. Short vectors help with LIP (they're preserved by isometries), and the July attack was in fact a LIP-to-smaller-SVP reduction, run with ordinary classical lattice reduction. It made no progress on SVP itself, so it says nothing about Module-LWE, and Falcon and ML-DSA were unaffected. The July result was correspondingly specific to HAWK. A quantum Module-SVP algorithm would, conversely, be a new tool against module-LIP too, since short-vector information is one of the main LIP attack routes; how much depends on the approximation factor.</p>
+        <h3 id="x-chen">5. Precedent: Chen 2024</h3>
+        <p>Yilei Chen's ePrint 2024/555 (10 April 2024) claimed a quantum polynomial-time algorithm for LWE with certain modulus-to-noise ratios, which would have given quantum polynomial-time SVP within Õ(n<sup>4.5</sup>) factors (as claimed), using Gaussian functions with complex variances and a windowed QFT. About a week later (18 April), Hongxun Wu and, independently, Thomas Vidick found a bug in Step 9; the updated ePrint says the main claim doesn't hold. That's the process working: wait for review before acting.</p>
+
+        <h3 id="x-cirg">6. The running time <span class="kind" data-kind="verified">primary source</span></h3>
+        <p>CIRG gives the cost, ignoring polynomial factors in the input length, as</p>
+        <div class="math" role="math" aria-label="T of n and k equals n to the power poly of k times log n; for fixed k this is n to the order log n, which equals 2 to the order log squared n.">
+          T(n, k) = n<sup>poly(k)·log n</sup> &nbsp;&nbsp;⟹&nbsp;&nbsp; fixed k: &nbsp; n<sup>O(log n)</sup> = 2<sup>O(log² n)</sup>
+        </div>
+        <p>That's quasi-polynomial <b>in the ring degree n</b> with the rank held fixed, matching the title. Two consequences, the second spelled out in CIRG's footnote 3:</p>
+        <ul class="rules">
+          <li><b>Rank sits in the exponent.</b> Through poly(k), the exponent grows with the rank as well as with log n, so higher rank costs the attacker more. (Our reading of the formula; CIRG doesn't give the polynomial.) ML-KEM uses k = 2 to 4 and ML-DSA k up to 8, all small next to the paper's limit of log<sup>O(1)</sup> n.</li>
+          <li><b>The standards scale the other way.</b> "ML-KEM and ML-DSA reach higher security levels by increasing the number of components (the rank k) while keeping n=256 fixed", and the speed-up applies "as the degree n of each structured component grows". So the algorithm says quantum security would grow "much more slowly than previously believed" only for a family scaled up in n. For the deployed parameter sets, CIRG puts the cost above 2<sup>1000</sup> quantum operations, far above the best previously known attacks.</li>
+        </ul>
+        <p><b>The paper's own form.</b> Paper 1 bounds the steps by 2<sup>C·log² m<sub>∗</sub></sup>β<sup>C</sup> with m<sub>∗</sub> = ⌈(2n)<sup>Ck²</sup>2<sup>Ck⁴</sup>⌉, quasi-polynomial in n "if and only if k ≤ log<sup>O(1)</sup> n"; its Lean summary states square Module-LWE in time 2<sup>c·k<sup>8</sup>·log² n</sup>. So poly(k) is about k<sup>8</sup> in the exponent, and the paper notes the bounds exceed 2<sup>kn</sup> once k &gt; n<sup>1/7</sup>. None of the constants are explicit, which is why there's no concrete cost, only CIRG's floor.</p>
+
+        <h3 id="x-check">7. Paper 1, point by point <span class="kind" data-kind="verified">primary source</span></h3>
+        <ul class="rules">
+          <li><b>γ:</b> O(kn) for SVP, SIVP and CVP on module lattices (Theorem B); (1 + o(1))n/(2π) for ideals of ℤ[x]/(x<sup>n</sup>+1) as rank-1 modules. That's inside the LS15 range, so the worst-case foundation of Module-LWE is gone for these rings, asymptotically and quantumly.</li>
+          <li><b>Rank:</b> any k ≤ log<sup>O(1)</sup> n, with k in the exponent as above. Rank 2 gets its own result: the densest rank-one submodule (module unique-SVP), which for NTRU contains the key.</li>
+          <li><b>Method:</b> not the ideal-lattice route (units, class groups, Stickelberger). It computes the <em>canonical filtration</em> of a module lattice (Stuhler and Grayson's analogue of the Harder–Narasimhan filtration), using a new quantum discrete-Gaussian sampler for duals of integral lattices built on a hidden-subgroup computation.</li>
+          <li><b>Heuristics:</b> none that we or our reading assistants found in its own results. No GRH; the Gaussian-sampling hypothesis is proved from Corollary 1.5. Open questions are stated (Remarks 23.8 and 25.20) but not assumed.</li>
+          <li><b>Worst case or instance:</b> both. Worst-case approximate SVP/SIVP/CVP, and random instances of <em>search</em> Module-LWE (uniform matrix, independent short coefficients), with a failure probability over instances that only drops below 1 for large n. Decision Module-LWE isn't treated directly.</li>
+          <li><b>"Integral lattices":</b> a real, general part: Gaussian sampling on duals of any integral lattice, and LIP for ℤ<sup>m</sup> and Barnes–Wall lattices. But "LWE, SIS and the lattice isomorphism problem for general lattices are not treated".</li>
+          <li><b>Quantum cost:</b> no qubit, gate or depth counts; "the number of qubits is bounded only by the number of steps". The one concrete figure is a lower bound on size: sampling on lattices of rank above 2<sup>10400</sup> for ML-KEM-512.</li>
+          <li><b>Which versions of Module-LWE:</b> search, short secret and error, prime (or suitable composite) moduli from about Cdσ²n up to 2<sup>n</sup>; ratios σ/q ≥ n<sup>−1/2</sup> are excluded. ML-KEM-like and ML-DSA-like families qualify for all sufficiently large n; the formal versions start at n = 2<sup>29</sup> and 2<sup>30</sup>.</li>
+          <li><b>Review:</b> Lean-checked statements (with the caveat that AI readers judged whether they match the text), CIRG's early look, and now open community review: the Chen 2024 lesson still applies.</li>
+        </ul>
+
+        <h3 id="x-refs">8. References</h3>
+        <ul class="sources">
+          <li>[LPR10] Lyubashevsky, Peikert, Regev, "On ideal lattices and learning with errors over rings", Eurocrypt 2010; full version <a href="https://eprint.iacr.org/2012/230">ePrint 2012/230</a>.</li>
+          <li>[LS15] Langlois, Stehlé, "Worst-case to average-case reductions for module lattices", Designs, Codes and Cryptography 2015; <a href="https://eprint.iacr.org/2012/090">ePrint 2012/090</a>.</li>
+          <li>[EHKS14] Eisenträger, Hallgren, Kitaev, Song, "A quantum algorithm for computing the unit group of an arbitrary degree number field", STOC 2014, <a href="https://doi.org/10.1145/2591796.2591860">doi:10.1145/2591796.2591860</a>.</li>
+          <li>[BS16] Biasse, Song, quantum class groups and the principal ideal problem, SODA 2016, <a href="https://doi.org/10.1137/1.9781611974331.ch64">doi:10.1137/1.9781611974331.ch64</a> (DOI as given by its long version, <a href="https://eprint.iacr.org/2025/1797">ePrint 2025/1797</a>; exact SODA title not re-checked).</li>
+          <li>[CDPR16] Cramer, Ducas, Peikert, Regev, "Recovering short generators of principal ideals in cyclotomic rings", Eurocrypt 2016; <a href="https://eprint.iacr.org/2015/313">ePrint 2015/313</a>.</li>
+          <li>[CDW17] Cramer, Ducas, Wesolowski, "Short Stickelberger class relations and application to Ideal-SVP", Eurocrypt 2017; <a href="https://eprint.iacr.org/2016/885">ePrint 2016/885</a>.</li>
+          <li>[DPW19] Ducas, Plançon, Wesolowski, "On the shortness of vectors to be found by the Ideal-SVP quantum algorithm", Crypto 2019; <a href="https://eprint.iacr.org/2019/234">ePrint 2019/234</a>.</li>
+          <li>[PHS19] Pellet-Mary, Hanrot, Stehlé, "Approx-SVP in ideal lattices with pre-processing", Eurocrypt 2019; <a href="https://eprint.iacr.org/2019/215">ePrint 2019/215</a>.</li>
+          <li>[BRL20] Bernard, Roux-Langlois, "Twisted-PHS: using the product formula to solve approx-SVP in ideal lattices", Asiacrypt 2020, <a href="https://doi.org/10.1007/978-3-030-64834-3_12">doi:10.1007/978-3-030-64834-3_12</a>.</li>
+          <li>[LPSW19] Lee, Pellet-Mary, Stehlé, Wallet, "An LLL algorithm for module lattices", Asiacrypt 2019; <a href="https://eprint.iacr.org/2019/1035">ePrint 2019/1035</a>.</li>
+          <li>[MSD20] Mukherjee, Stephens-Davidowitz, "Lattice reduction for modules, or how to reduce ModuleSVP to ModuleSVP", Crypto 2020; <a href="https://eprint.iacr.org/2019/1142">ePrint 2019/1142</a>.</li>
+          <li>[DPPW22] Ducas, Postlethwaite, Pulles, van Woerden, "Hawk: module LIP makes lattice signatures fast, compact and simple", Asiacrypt 2022; <a href="https://eprint.iacr.org/2022/1155">ePrint 2022/1155</a>.</li>
+          <li>[Anthropic26] Anthropic Frontier Red Team, <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">"Discovering cryptographic weaknesses with Claude"</a>, 28 July 2026, and its <a href="https://anthropic.com/document/hawk_key_recovery.pdf">HAWK key-recovery paper</a>.</li>
+          <li>[Weis26] S. Weis, <a href="https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/2r2u6SbHun4/m/0_I2KOZ_CQAJ">"HAWK-n Key Recovery Reduces to SVP in Dimension n/2 + 1"</a>, NIST pqc-forum, 28 July 2026.</li>
+          <li>[HAWK] Bos, Bronchain, Ducas, Fehr, Huang, Pornin, Postlethwaite, Prest, Pulles, van Woerden, <a href="https://hawk-sign.info/hawk-spec.pdf">HAWK specification</a> (round 3; <a href="https://hawk-sign.info/">withdrawn 29 July 2026</a>).</li>
+          <li>[Chen24] Chen, "Quantum algorithms for lattice problems", <a href="https://eprint.iacr.org/2024/555">ePrint 2024/555</a> (see its revision history and the note on Step 9).</li>
+          <li>NIST <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a>; <a href="https://falcon-sign.info/">Falcon specification</a> (FN-DSA, draft FIPS 206).</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section id="impact" class="article-sec" aria-labelledby="impact-h">
+    <h2 id="impact-h">What's at stake if the attack improves</h2>
+    <p>As things stand, CIRG says the attack "falls far short of compromising the current NIST standards": nothing below is affected today, even by a future quantum computer running this algorithm as it is. This is the list that would matter if improvements bring its cost at real parameters below the best existing attacks, and then within reach of a large fault-tolerant quantum computer.</p>
+    <div class="impact-grid">
+      <div class="impact-col" data-kind="hit">
+        <h3>Would be affected</h3>
+        <ul class="rules">
+          <li><b>ML-KEM in hybrid TLS</b> (X25519MLKEM768, now default in major browsers and CDNs): the X25519 half still protects against today's attackers, which is exactly why hybrids exist, but the post-quantum half would no longer protect recorded traffic against a future quantum attacker.</li>
+          <li><b>ML-DSA and FN-DSA/Falcon signatures</b>: certificates, code signing, firmware where they've been adopted.</li>
+          <li><b>Post-quantum SSH and VPNs</b> using ML-KEM, such as OpenSSH's mlkem768x25519-sha256 default and IPsec/WireGuard post-quantum add-ons.</li>
+          <li><b>Government migration plans</b>: NSA's CNSA 2.0 relies on ML-KEM-1024 and ML-DSA-87, with deadlines running into the 2030s.</li>
+        </ul>
+      </div>
+      <div class="impact-col" data-kind="safe">
+        <h3>Not affected</h3>
+        <ul class="rules">
+          <li><b>Hash-based signatures</b>: SLH-DSA (FIPS 205), LMS and XMSS. They rely only on hash functions; CNSA 2.0 already prefers LMS/XMSS for firmware signing.</li>
+          <li><b>Code-based encryption</b>: HQC (selected by NIST in March 2025 as a backup KEM) and Classic McEliece.</li>
+          <li><b>Symmetric crypto and hashes</b>: AES, ChaCha20, SHA-2, SHA-3. Quantum computers only give a square-root speed-up (Grover), so AES-256 stays fine.</li>
+          <li><b>Unstructured lattices.</b> Per CIRG, Anthropic found no quantum improvement against them, and other findings in its report strengthen their theoretical foundation. Aaronson expects the field to fall back on them, at the cost of "larger key sizes". FrodoKEM is the standard example (our note).</li>
+          <li><b>RSA and elliptic curves</b>: not targeted by these papers, but already broken by Shor's algorithm on a large quantum computer, so nothing new there.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="do" class="article-sec" aria-labelledby="do-h">
+    <h2 id="do-h">What to do</h2>
+    <div class="do-grid">
+      <div><h3>Everyone</h3><ul class="rules"><li>Nothing, today. Your bank, chats and passwords aren't newly at risk. The attack needs a quantum computer nobody has, and even then, at today's key sizes, it's costlier than attacks we already knew about. Post-quantum crypto is also deployed alongside classical crypto.</li><li>Be wary of anyone selling a "quantum-safe" product or an urgent fix on the back of this headline.</li></ul></div>
+      <div><h3>Developers</h3><ul class="rules"><li><b>Keep hybrids</b>, ideally combining different mathematical foundations (CIRG). Don't fall back to classical-only: that removes protection.</li><li><b>Use the highest security level you can</b>: ML-KEM-1024 and ML-DSA-87 where size and speed allow (CIRG).</li><li><b>Make algorithms swappable</b> by configuration, not code changes.</li><li><b>Plan for bigger keys.</b> The likely fallbacks (unstructured LWE such as FrodoKEM, or code-based KEMs) have much larger keys and ciphertexts: check your protocols, MTUs and storage can carry them.</li><li>Use your platform's crypto library; don't hand-roll a "fix".</li></ul></div>
+      <div><h3>Security teams</h3><ul class="rules"><li><b>Inventory</b> where ML-KEM, ML-DSA and Falcon run: TLS, SSH, VPN, HSM firmware, code signing.</li><li>For long-lived signatures (firmware, roots of trust), note that hash-based LMS, XMSS and SLH-DSA exist today.</li><li><b>Keep the migration going.</b> CIRG: delay "would prolong reliance on existing systems that can be broken with far fewer quantum resources than this new attack requires".</li><li><b>Watch</b> the paper, CIRG, NIST and your national agency (CISA/NSA, NCSC, BSI). Change plans on review findings, not rumours.</li></ul></div>
+    </div>
+  </section>
+
+  <section id="context" class="article-sec" aria-labelledby="context-h">
+    <h2 id="context-h">Context: AI and maths this autumn</h2>
+    <p>This result landed in a season of AI-found mathematics, which is part of why it was taken seriously, and why it's worth being precise about what each claim does and doesn't touch.</p>
+    <ul class="rules">
+      <li><b>Anthropic has published lattice cryptanalysis before.</b> On 28 July 2026 its Frontier Red Team posted <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">"Discovering cryptographic weaknesses with Claude"</a>: an improved key-recovery attack on <b>HAWK</b>, then the only lattice-based scheme in the third round of NIST's additional-signatures process, found "semi-autonomously" by Claude Mythos Preview in "about 60 hours in total" for "approximately $100,000 in API cost" (Anthropic's figures). The same day, Anthropic's Steve Weis announced it on NIST's pqc-forum: key recovery for HAWK-n "reduces to SVP in dimension n/2 + 1", roughly halving the lattice-reduction block size. That took HAWK-512 from 2<sup>150</sup> to 2<sup>108</sup> and HAWK-1024 from 2<sup>288</sup> to 2<sup>182</sup> (gate-count estimates), and recovered a key for the HAWK-256 challenge size "in a few hours on a single server". Weis thanked "the HAWK team for their help verifying this result"; cryptographer Daniel Apon replied "It checks out independently for me". <b>On 29 July 2026 the HAWK team withdrew HAWK</b>; NIST's round-3 page now says so, and HAWK's site says "Hawk is insecure and should not be used". The attack is classical and exponential-time, and both Anthropic and Weis said it doesn't affect Falcon, ML-DSA or other lattice schemes. That's why a lattice result from the same team is taken seriously, and also why it shouldn't be over-read: the July result was real, decisive for one scheme, and classical.</li>
+      <li><b>Anthropic's VP ≠ VNP paper, with no bearing on encryption.</b> Anthropic's paper <a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp">"VP ≠ VNP over every field"</a> (by "Claude, Anthropic") claims that any arithmetic circuit for the permanent of an m×m matrix needs more than m<sup>c·(log m)<sup>1/3</sup></sup> gates. That would settle Valiant's conjecture, the algebraic analogue of P ≠ NP. The paper says it "does not settle" P vs NP, that its bound "does not apply to Boolean circuits", and that its results "say nothing about whether NP-complete problems have fast algorithms". It says the proofs "were found and written by AI" and that "No human mathematician has checked the proofs"; they are formalised in Lean 4 and rechecked by two independent proof checkers, but whether the Lean statements say what is meant "was judged only by AI readers". Nothing in it concerns lattices, LWE or cryptography: it's a worst-case <i>lower bound</i> for polynomials (proof that something is hard), not an algorithm, and encryption needs average-case hardness of specific problems against any attacker. It's context for why AI-found maths is being taken seriously right now, not evidence about this paper. (Aaronson, 26 Nov: "there are probably no direct implications of a proof of the Riemann Hypothesis or of VP≠VNP for your everyday life.") <span class="kind" data-kind="reported">reported</span></li>
+      <li><b>Other AI-found maths claimed this month, also not about encryption.</b> On 20 November Levent Alpöge announced a Lean proof, found with Claude, of the Riemann Hypothesis and of its generalisation to Dirichlet L-functions. The Lean FRO and the Mathlib Initiative <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">"certify that both the statement and the proof … are correct"</a> as machine-checked Lean, but there is no human-readable proof yet: the README of Luke Sernau's shorter rewrite says <a href="https://github.com/lsernau/grh-lean">"No mathematician has read it through, and no paper comes with it."</a> On 24 November OpenAI posted unreviewed preprints claiming that the <a href="https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026">matrix-multiplication exponent is exactly 9/4</a> and that <a href="https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026">finite Fourier transforms need N(log N)<sup>1/2+o(1)</sup> linear gates</a>. Both are lower bounds in restricted algebraic circuit models, not faster algorithms, and OpenAI's repository says its results are "at different stages of verification". None of these results speeds up an attack on any cipher. <span class="kind" data-kind="reported">reported</span></li>
+      <li><b>Classical attacks, and the Exponential Time Hypothesis.</b> CIRG notes that Anthropic's result "is separate from recent classical, slightly subexponential-time attacks on structured lattices using OpenAI's refutation of the Exponential Time Hypothesis". For context: on 26 October OpenAI <a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">announced</a> that its AI had found a disproof of the Exponential Time Hypothesis (the conjecture that 3-SAT needs exponential time), formalised in Lean, with a verification group "led by Russell Impagliazzo (UC San Diego), Ramamohan Paturi (UC San Diego), and Ryan Williams (MIT)". Anthropic reportedly posted its own, separate refutation (Dataconomy). Both are still under review. Paper 1's survey of "Known algorithms" lists a wave of classical algorithms from autumn 2026 for LWE and Module-LWE running in time 2<sup>O(dn/log log n)</sup>, by other groups (for example Gao, Han and Hu's <a href="https://arxiv.org/abs/2610.11254">arXiv 2610.11254</a>, and Youmans' ePrint 2026/2420): "slightly subexponential" fits. They apply to parameter families that grow, and Gao, Han and Hu say their results "do not establish a reduction in the concrete security of the currently specified parameter sets". Neither the paper nor the one of them we've read mentions the Exponential Time Hypothesis, so the link CIRG draws is its own, and we haven't traced it. <span class="kind" data-kind="reported">reported</span></li>
+    </ul>
+  </section>
+
+  <section id="hashes" class="article-sec" aria-labelledby="hashes-h">
+    <h2 id="hashes-h">The leaked title, and why you salt your hashes</h2>
+    <p>On the morning of 30 November, Charles Hoskinson posted a SHA-256 hash and Nadim Kobeissi a SHA3-256 hash of the title of a paper they had seen in advance, as proof they knew it without revealing it. Michael Debono (@_mixy1) then posted a candidate title. We recomputed both hashes, with no trailing full stop and no newline, and both match:</p>
+    <pre class="code"><code>$ printf %s "Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings" | sha256sum
+cfbaf75b3a174da179befb0af94421f60a2cdfcf94b24ab1aa565978d6f335a4   ← Hoskinson's SHA-256
+$ printf %s "…same title…" | openssl dgst -sha3-256
+560296b35da4dc4add8104d573b5c479eb3c97c66b677a3513b5aaa6432aa387   ← Kobeissi's SHA3-256</code></pre>
+    <p class="verify-row"><button type="button" class="btn btn-sm" id="verify-btn">Check the SHA-256 in your browser</button> <output id="verify-out" for="verify-btn"></output></p>
+    <p>The published paper has a different title, "Galactic quasi-polynomial quantum algorithms for integral and module lattices", and "small rank" doesn't appear in it: the hashed title was presumably an earlier draft's. A match proves both people hashed exactly that text; it never proved what the paper says.</p>
+    <p>Posting a hash is a nice trick: "I know something, here's proof I knew it today, I'll reveal it later". It's called a <b>commitment</b>, and it has two jobs: <em>binding</em> (you can't change your answer later) and <em>hiding</em> (nobody learns the answer early). A plain hash does the first job well. It only does the second if the message can't be guessed, and a paper title from a known field, by people whose work is public, could be: someone proposed the right title and checked it within hours. Aaronson describes Michael DeBono using "Gemini and Fable to decrypt the title", "basically just by guessing every plausible thing it could be."</p>
+    <p>The fix is a random secret mixed in: commit to <code>SHA-256(random 32 bytes ‖ message)</code>, publish the hash, and reveal both later. Nobody can test guesses without the random part. It's the same reason password hashes need a unique random <b>salt</b>: without one, an attacker can try likely passwords (or a precomputed table) against every hash at once.</p>
+    <pre class="code"><code># a hiding commitment: publish the hash now, reveal nonce + message later
+nonce=$(openssl rand -hex 32)
+printf %s "$nonce$message" | sha256sum</code></pre>
+    <p class="egg-note">In fairness, guessing a sixteen-word paper title is harder than guessing most people's passwords. Yours should be harder still: see <a href="../../talks/passwords-and-accounts/">Passwords and Accounts</a>, and the hashing section of <a href="../../talks/crypto-101/">Crypto 101</a>.</p>
+  </section>
+
+  <section id="timeline" class="article-sec" aria-labelledby="timeline-h">
+    <h2 id="timeline-h">Timeline</h2>
+    <ol class="timeline">
+      <li><time datetime="2026-07-28">28 Jul</time> Anthropic publishes a classical key-recovery attack on the HAWK signature, found with Claude Mythos Preview, and announces it on NIST's pqc-forum (HAWK-512: 2<sup>150</sup> → 2<sup>108</sup>). The HAWK team withdraws the scheme the next day. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-11-16">16 Nov</time> Anthropic shares its lattice results with several CIRG members (per CIRG). <span class="kind" data-kind="verified">primary source</span></li>
+      <li><time datetime="2026-11-17">17 Nov</time> The result is reportedly presented at the invitation-only Lattice Frontier Workshop, MIT CSAIL. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-11-25">25 Nov</time> Scott Aaronson writes (1:01 pm) that he's "virtually certain" AI labs hold cryptography "bombshells", but is unsure of their nature. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-11-29">29 Nov</time> Steve Weis shares cirg.org (about 03:30 ET), then says it's an independent group, "not an Anthropic group". <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time> Hoskinson posts a SHA-256 hash and Kobeissi a SHA3-256 hash of the title; Debono (@_mixy1) proposes the title; both hashes match. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time> Reuters, citing three sources, reports a planned Anthropic announcement on post-quantum encryption, not tied to RSA-2048; the Guardian reports it affects ML-KEM; Kobeissi says publication is expected this week. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time> Scott Aaronson posts "Now It Can Be Told" (12:17 pm, time zone not stated): assuming the claim is correct, Ring- and Module-LWE "can no longer be considered quantumly hard"; "not an imminent danger". <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-11-30T13:54-07:00">30 Nov</time> Anthropic posts four lattice papers and their Lean formalisation to GitHub (13:54 MST): quantum quasi-polynomial algorithms for module lattices, "galactic", plus three hardness results for unstructured lattices. No blog post or press statement. <span class="kind" data-kind="verified">primary source</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time> CIRG publishes its initial assessment (roughly 3:48 pm MST): a quantum quasi-polynomial attack on some versions of Ring- and Module-LWE, "galactic" in cost at ML-KEM and ML-DSA parameters; keep migrating. <span class="kind" data-kind="verified">primary source</span></li>
+    </ol>
+  </section>
+
+  <section id="sources" class="article-sec" aria-labelledby="sources-h">
+    <h2 id="sources-h">Sources</h2>
+    <h3>The story</h3>
+    <ul class="sources">
+      <li>Reuters, 30 Nov: <a href="https://www.reuters.com/technology/anthropic-plans-announcement-around-security-post-quantum-encryption-sources-say-2026-11-30/">"Exclusive: Anthropic plans announcement around the security of post-quantum encryption, sources say"</a> (Raphael Satter)</li>
+      <li>The Guardian, 30 Nov: <a href="https://www.theguardian.com/technology/2026/nov/30/anthropic-to-announce-it-has-cracked-encryption-designed-to-protect-against-quantum-computers">"Anthropic to announce it has cracked advanced data protection encryption"</a></li>
+      <li>Scott Aaronson, Shtetl-Optimized, 25 Nov 1:01 pm: <a href="https://scottaaronson.blog/?p=10379">"HOLY SHIT HOLY SHIT HOLY SHIT HOLY SHIT"</a> (post and its 26 Nov updates)</li>
+      <li>Scott Aaronson, Shtetl-Optimized, 30 Nov 12:17 pm: <a href="https://scottaaronson.blog/?p=10405">"Now It Can Be Told"</a> (post and comments, read in full)</li>
+      <li>The Block, 30 Nov 09:18 EST: <a href="https://www.theblock.co/news/ecosystems/2026-11-30-cryptographer-says-forthcoming-anthropic-result-does-not-appear-to-affect-bitcoin-or-ethereum-448079">"Cryptographer says forthcoming Anthropic result does not appear to affect Bitcoin or Ethereum"</a></li>
+      <li>OfficeChai, 30 Nov: <a href="https://officechai.com/ai/anthropics-upcoming-cryptanalysis-paper-targets-lattices-not-rsa-hashes-from-nadim-kobeissi-and-charles-hoskinson-point-to-quantum-algorithm-result/">hashes from Kobeissi and Hoskinson point to a quantum algorithm result</a></li>
+      <li>Cyber Kendra, 30 Nov: <a href="https://www.cyberkendra.com/2026/11/anthropic-lattice-paper-not-rsa-quantum-cryptanalysis.html">"Anthropic paper hashes point to lattices, not RSA break"</a></li>
+      <li>Charles Hoskinson on X: <a href="https://x.com/IOHK_Charles/status/2127217335815778703">the SHA-256 post</a>; Michael Debono on X: <a href="https://x.com/_mixy1/status/2127374724791697629">the title</a></li>
+      <li>Anthropic, 30 Nov 13:54 MST: <a href="https://github.com/anthropics/formal-math/tree/main/lattices">formal-math / lattices</a> (README, <a href="https://github.com/anthropics/formal-math/blob/main/lattices/docs/departures.md">departures</a>, <a href="https://github.com/anthropics/formal-math/blob/main/lattices/PaperDefs/P01/Cases.lean">Lean summary of paper 1</a>) and the four papers: <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf">1. "Galactic quasi-polynomial quantum algorithms for integral and module lattices"</a>; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/02-search-svp-to-sis-and-lwe.pdf">2. "Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP"</a>; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/03-converse-of-the-dual-attack.pdf">3. "A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates"</a>; <a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/04-pke-from-gapsvp-classical.pdf">4. "Public-key encryption from GapSVP within Õ(n), classically"</a></li>
+      <li>Cryptography Incident Review Group, 30 Nov roughly 3:48 pm MST: <a href="https://cirg.org/statements/1/">"Initial Assessment of Anthropic's Findings on Lattice Cryptography"</a> (read in full, with footnotes); <a href="https://cirg.org/">cirg.org</a> (members, mission)</li>
+      <li>Anthropic Frontier Red Team, 28 Jul 2026: <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">"Discovering cryptographic weaknesses with Claude"</a> (HAWK and reduced-round AES), with its <a href="https://anthropic.com/document/hawk_key_recovery.pdf">HAWK paper</a></li>
+      <li>NIST pqc-forum, 28 Jul 2026: Steve Weis, <a href="https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/2r2u6SbHun4/m/0_I2KOZ_CQAJ">"HAWK-n Key Recovery Reduces to SVP in Dimension n/2 + 1"</a>, with replies</li>
+      <li><a href="https://hawk-sign.info/">HAWK's site</a> (withdrawal, 29 Jul 2026) and <a href="https://hawk-sign.info/hawk-spec.pdf">specification</a>; NIST, <a href="https://csrc.nist.gov/projects/pqc-dig-sig/round-3-additional-signatures">additional signatures, round 3</a></li>
+      <li>Anthropic, <a href="https://github.com/anthropics/formal-math/tree/main/vp-vnp">"VP ≠ VNP over every field"</a> (paper and Lean formalisation, formal-math repo; context only)</li>
+      <li>Lean FRO and Mathlib Initiative, <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">statement on Alpöge's Riemann Hypothesis proof</a> (21 Nov 2026); Luke Sernau, <a href="https://github.com/lsernau/grh-lean">grh-lean</a> (25 Nov 2026); OpenAI, <a href="https://github.com/openai/math">openai/math</a> preprints of 24 Nov 2026 (context only)</li>
+    </ul>
+    <h3>The background</h3>
+    <ul class="sources">
+      <li>NIST <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203 (ML-KEM)</a>, <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204 (ML-DSA)</a>, <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205 (SLH-DSA)</a>; <a href="https://falcon-sign.info/">Falcon</a> (FN-DSA, draft FIPS 206)</li>
+      <li>NIST, March 2025: <a href="https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption">HQC selected as a backup KEM</a></li>
+      <li>Cramer, Ducas, Peikert, Regev, <a href="https://eprint.iacr.org/2015/313">"Recovering short generators of principal ideals in cyclotomic rings"</a> (Eurocrypt 2016)</li>
+      <li>Cramer, Ducas, Wesolowski, <a href="https://eprint.iacr.org/2016/885">"Short Stickelberger class relations and application to Ideal-SVP"</a> (Eurocrypt 2017)</li>
+      <li>Lee, Pellet-Mary, Stehlé, Wallet, <a href="https://eprint.iacr.org/2019/1035">"An LLL algorithm for module lattices"</a> (Asiacrypt 2019)</li>
+      <li>Mukherjee, Stephens-Davidowitz, <a href="https://eprint.iacr.org/2019/1142">"Lattice reduction for modules, or how to reduce ModuleSVP to ModuleSVP"</a> (Crypto 2020)</li>
+      <li>Langlois, Stehlé, <a href="https://eprint.iacr.org/2012/090">"Worst-case to average-case reductions for module lattices"</a> (Designs, Codes and Cryptography, 2015)</li>
+      <li>Yilei Chen, <a href="https://eprint.iacr.org/2024/555">"Quantum algorithms for lattice problems"</a> (April 2024; the main result was withdrawn after a bug was found)</li>
+    </ul>
+  </section>
+
+  <section class="article-sec related" aria-labelledby="related-h">
+    <h2 id="related-h" class="hub-h2">Go deeper</h2>
+    <ul class="related-list">
+      <li><a href="../../talks/post-quantum-migration/">Post-Quantum Migration</a>: inventories, hybrids and crypto-agility, in order.</li>
+      <li><a href="../../talks/crypto-101/">Crypto 101</a>: hashing, keys and why commitments work.</li>
+      <li><a href="../../talks/elliptic-curves/">Elliptic Curves, Properly</a>: the classical half of every hybrid.</li>
+      <li><a href="../2026-11-the-day-the-air-stood-still/">The Day the Air Stood Still</a>: November's round-up, including the RSA-2048 rumour.</li>
+      <li><a href="../breaking/pqc-break/">Our live coverage from 30 November</a>, archived as it stood, with its update log and our predictions.</li>
+      <li><a href="../">All news</a> · <a href="../../">The hub</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="hub-foot">
+  <div class="hub-wrap">
+    <p>Made by <a href="https://github.com/zevaryx">zevaryx</a>. Everything here is checked against the sources listed, as of 30 November 2026. Corrections welcome in <a href="https://github.com/zevaryx/cybersec-hub/discussions">GitHub Discussions</a>.</p>
+    <p><a href="../../feed.xml">RSS feed</a> · Fonts: Chakra Petch and JetBrains Mono (SIL Open Font License).</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
