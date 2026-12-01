@@ -6,10 +6,18 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 30 Nov 2026 16:01:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 30 Nov 2026 19:22:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
   <item>
-    <title>UPDATE · DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
+    <title>UPDATE · DEVELOPING: Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1922</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1922</guid>
+    <pubDate>Mon, 30 Nov 2026 19:22:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>The papers are out. Anthropic posted four lattice papers and a Lean 4 formalisation to GitHub at 13:54 MST. Added "What the papers say", read in full (see the note there). Paper 1, "Galactic quasi-polynomial quantum algorithms for integral and module lattices", gives quantum quasi-polynomial algorithms for approximate SVP, SIVP and CVP within O(kn) on small-rank module lattices over power-of-two cyclotomic rings, and for random search Module-LWE instances. It says they are "not practical for the parameter sets of ML-KEM and ML-DSA"; its formal key-recovery theorem for ML-KEM-like schemes starts at ring degree 229. Papers 2–4 strengthen the foundations of unstructured lattice crypto. Marked our predictions and reading tree against the paper, answered the expert checklist, and added the classical algorithms the paper cites to the ETH note. New headline. Correction: our 14:06 and 16:01 updates said no paper was public. The papers had been posted at 13:54; we had checked Anthropic's research page and arXiv, not GitHub.</description>
+  </item>
+  <item>
+    <title>UPDATE · DEVELOPING: Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1601</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1601</guid>
     <pubDate>Mon, 30 Nov 2026 16:01:00 -0700</pubDate>
@@ -17,7 +25,7 @@
     <description>CIRG published its initial assessment (read in full). Anthropic shared its results with several members on 16 November. The main claim is a quantum, quasi-polynomial-time attack on "some versions of Ring- and Module-LWE", running in npoly(k)·log n. At ML-KEM and ML-DSA parameters it costs "vastly more" than known attacks (above 21000 quantum operations for the smallest sets); there is no classical speed-up and nothing against unstructured lattices. CIRG recommends continuing the post-quantum transition, choosing the highest security level, hybrids across different foundations, and crypto-agility. Added a section on the statement and an expert note on the running time. Revised the predictions: a direct attack that beats existing ones at standard parameters is now "no, per CIRG" (was "likely, as reported"). Updated what's at stake and what to do. Added brief context on OpenAI's October claim to have refuted the Exponential Time Hypothesis, which CIRG mentions as separate work. Still no paper or Anthropic statement.</description>
   </item>
   <item>
-    <title>UPDATE · DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
+    <title>UPDATE · DEVELOPING: Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1406</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1406</guid>
     <pubDate>Mon, 30 Nov 2026 14:06:00 -0700</pubDate>
@@ -25,7 +33,7 @@
     <description>Added Scott Aaronson's post "Now It Can Be Told" (read in full): assuming the claimed result is correct, Ring- and Module-LWE "can no longer be considered quantumly hard", via a quasi-polynomial quantum algorithm with currently impractical constants; "not an imminent danger"; generic LWE "apparently still standing". He hasn't seen the paper. Revised the prediction table and reading tree: a direct quantum attack on ML-KEM/ML-DSA is now "likely, as reported" (was unclear). Added the fallback to larger-key schemes to what to do, and his 25 Nov post, in which he was sure of cryptography "bombshells" but not their nature. Added one hedged line on this month's other AI-found maths claims (a Lean-certified Riemann Hypothesis proof without a human-readable version, and OpenAI's unreviewed matrix-multiplication and Fourier bounds), none of which concerns encryption. Still no paper or Anthropic statement.</description>
   </item>
   <item>
-    <title>UPDATE · DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
+    <title>UPDATE · DEVELOPING: Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1351</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1351</guid>
     <pubDate>Mon, 30 Nov 2026 13:51:00 -0700</pubDate>
@@ -33,7 +41,7 @@
     <description>Added context: Anthropic's separate "VP ≠ VNP over every field" paper (an AI-found circuit lower bound for the permanent, formalised in Lean, not yet checked by a human mathematician). It has no bearing on lattice cryptography. Still no paper or Anthropic statement on this story.</description>
   </item>
   <item>
-    <title>UPDATE · DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
+    <title>UPDATE · DEVELOPING: Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1339</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1339</guid>
     <pubDate>Mon, 30 Nov 2026 13:39:00 -0700</pubDate>
@@ -41,12 +49,12 @@
     <description>Read Reuters' and the Guardian's reports in full. Reuters' sources say the announcement isn't tied to RSA-2048 and that much depends on whether the finding is reproducible and practical; the Guardian reports that it affects ML-KEM and needs a quantum computer. Added Scott Aaronson's comments to the Guardian, and clarified that Steve Weis is an Anthropic engineer who announced CIRG, which says it isn't an Anthropic group. Still no paper or Anthropic statement.</description>
   </item>
   <item>
-    <title>DEVELOPING: A reported Anthropic paper targets the lattices behind post-quantum crypto</title>
+    <title>DEVELOPING: Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1330</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/#u-2026-11-30-1330</guid>
     <pubDate>Mon, 30 Nov 2026 13:30:00 -0700</pubDate>
     <category>Breaking</category>
-    <description>First published. No paper or Anthropic statement yet; CIRG's statement still listed as forthcoming. Both title hashes verified. Review group CIRG confirms a quantum attack on the structured lattices under ML-KEM and ML-DSA, but at real key sizes it costs more than existing attacks. No paper yet. What to do: keep migrating, keep hybrids.</description>
+    <description>First published. No paper or Anthropic statement yet; CIRG's statement still listed as forthcoming. Both title hashes verified. The papers are out: a quantum attack on the structured lattices under ML-KEM and ML-DSA that only works at sizes far beyond the standards. No classical speed-up. What to do: keep migrating, keep hybrids.</description>
   </item>
   <item>
     <title>Cyber in the News: The Day the Air Stood Still</title>

@@ -17,10 +17,10 @@ const BREAKING = /*DATA*/[
   {
     "id": "pqc-break",
     "status": "DEVELOPING",
-    "title": "A reported Anthropic paper targets the lattices behind post-quantum crypto",
+    "title": "Anthropic's lattice papers: a galactic quantum attack, not a practical break",
     "url": "news/breaking/pqc-break/",
-    "updated": "2026-11-30 16:01 MST",
-    "summary": "Review group CIRG confirms a quantum attack on the structured lattices under ML-KEM and ML-DSA, but at real key sizes it costs more than existing attacks. No paper yet. What to do: keep migrating, keep hybrids."
+    "updated": "2026-11-30 19:22 MST",
+    "summary": "The papers are out: a quantum attack on the structured lattices under ML-KEM and ML-DSA that only works at sizes far beyond the standards. No classical speed-up. What to do: keep migrating, keep hybrids."
   }
 ]/*END*/;
 
