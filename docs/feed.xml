@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 02 Dec 2026 22:25:00 -0700</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 22:33:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-2233</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-2233</guid>
+    <pubDate>Wed, 02 Dec 2026 22:33:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added AWS's post, read in full: it backs the NSA guidance, says it has "already migrated a significant majority" of its API endpoints to post-quantum cryptography and is "accelerating" the rest, and tells customers mid-migration to "continue". It doesn't say whether AWS was briefed. No new word from the NSA, CISA or ONCD, and no new posts from the other signatories that we could find.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-2225</link>
