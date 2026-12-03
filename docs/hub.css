@@ -265,11 +265,16 @@ ol.bn-archive { list-style: none; margin: 0; padding: 0; display: grid; gap: 10p
 .article-page .hub-head { padding-block: clamp(36px, 6vw, 72px) clamp(20px, 3vw, 32px); }
 .article-title { font-size: clamp(1.8rem, 1.2rem + 3vw, 3.2rem); text-shadow: 0 0 24px var(--cyan-glow); max-width: 24em; }
 .status-banner {
-  display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 10px 14px;
+  display: block; padding: 10px 14px;
   background: color-mix(in srgb, var(--st) 10%, var(--panel)); border: 1px solid var(--st); font: .85rem/1.5 var(--mono); color: var(--fg);
 }
-.status-banner p { margin: 0; min-width: 0; }
+/* chip and text flow inline, so the text starts beside the chip and wraps beneath it */
+.status-banner .bn-chip { margin-right: 4px; }
+.status-banner p { display: inline; margin: 0; }
+.status-banner .bn-detail { display: block; margin-top: 4px; } /* dates and links on their own line under the chip */
 .article > * { max-width: 860px; }
+/* article pages: one 860px column (plus gutters) for header, body and footer, so the banner can't outgrow the text and the page centres on the column */
+.article-page .hub-wrap { max-width: calc(860px + 2 * 16px); }
 .article-sec { margin-top: clamp(32px, 5vw, 52px); scroll-margin-top: 16px; }
 .article-sec > h2, .short-box h2 { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .article-sec h3 { margin: 22px 0 10px; }
