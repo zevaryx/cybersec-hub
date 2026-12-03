@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- 1200x630 social card in the cybersec-hub theme. Served by server.py at /__tool/og-card.html?status=&kicker=&title=&sub=
+     It loads the site's own /shared/deck.css and /hub.css, so run it with the hub's docs folder as SITE_ROOT. -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="/shared/deck.css"><link rel="stylesheet" href="/hub.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body.hub { background: radial-gradient(900px 500px at 95% -10%, rgba(255,46,136,.22), transparent 60%), radial-gradient(800px 500px at -10% 110%, rgba(0,240,255,.14), transparent 60%), var(--void); }
+  .og { box-sizing: border-box; width: 1200px; height: 630px; padding: 64px 72px; display: grid; grid-template-rows: auto 1fr auto; gap: 28px; }
+  .og-top { display: flex; align-items: center; gap: 18px; }
+  .og .bn-chip { font-size: 1.35rem; padding: 6px 16px; animation: none; }
+  .og-kicker { font: 600 1.15rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
+  .og-mid { align-self: center; }
+  .og h1 { font-size: 4rem; line-height: 1.06; text-wrap: balance; color: var(--fg); text-shadow: 0 0 30px var(--cyan-glow); }
+  .og-sub { margin-top: 24px; font: 1.35rem/1.4 var(--display); color: var(--muted); max-width: 58ch; }
+  .og-foot { display: flex; justify-content: space-between; font: 600 1rem var(--mono); letter-spacing: .14em; color: var(--cyan); text-transform: uppercase; border-top: 2px solid var(--line); padding-top: 18px; }
+</style></head>
+<body class="hub">
+<div class="og" id="og">
+  <div class="og-top"><span class="bn-chip" id="st"></span><span class="og-kicker" id="kicker"></span></div>
+  <div class="og-mid"><h1 id="title"></h1><p class="og-sub" id="sub"></p></div>
+  <div class="og-foot"><span>// zevaryx · cybersec hub</span><span id="right">zevaryx.github.io/cybersec-hub</span></div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search), set = (id, v) => { document.getElementById(id).textContent = v || ''; };
+  const st = q.get('status') || 'DEVELOPING';
+  document.getElementById('st').dataset.status = st; set('st', st);
+  set('kicker', q.get('kicker')); set('title', q.get('title')); set('sub', q.get('sub'));
+  if (!q.get('status')) document.getElementById('st').remove();
+</script>
+</body></html>
