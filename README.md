@@ -483,7 +483,7 @@ Crypto 101 used to live at `zevaryx.github.io/crypto-101`; that address now redi
 
 ## Breaking and developing news
 
-Emerging critical stories go to the top of the hub and the news page, as a scrolling ticker and a "Breaking / developing" card, with a full article under `docs/news/breaking/<slug>/`. Nothing is breaking right now. Archived: [our live coverage of Anthropic's lattice papers](https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/), now written up as [a story](https://zevaryx.github.io/cybersec-hub/news/2026-11-anthropic-lattice-papers/).
+Emerging critical stories go to the top of the hub and the news page, as a scrolling ticker and a "Breaking / developing" card, with a full article under `docs/news/breaking/<slug>/`. Current: [NSA: move to post-quantum cryptography now, after AI companies disclose new attacks](https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/) (breaking). Archived: [our live coverage of Anthropic's lattice papers](https://zevaryx.github.io/cybersec-hub/news/breaking/pqc-break/), now written up as [a story](https://zevaryx.github.io/cybersec-hub/news/2026-11-anthropic-lattice-papers/).
 
 `docs/breaking.js` is the single list. Each entry: `id`, `status` (`BREAKING`, `DEVELOPING`, `UPDATED` or `RETIRED`), `title`, `url` (from the site root), `updated` (`YYYY-MM-DD HH:MM TZ`) and a one-line `summary`. Keep it strict JSON between the `/*DATA*/` and `/*END*/` markers.
 

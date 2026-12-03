@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breaking: NSA says move to post-quantum crypto now · zevaryx</title>
+<meta name="description" content="Breaking: the NSA tells national security systems to immediately accelerate the move to post-quantum cryptography after AI companies disclosed discoveries that affect some cryptography in use. What the government said, what it implies for elliptic curves like P-256 and X25519, which keys are still considered secure, where you use them, and how to migrate.">
+<meta name="theme-color" content="#07060f">
+<link rel="canonical" href="https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/">
+<link rel="alternate" type="application/rss+xml" title="zevaryx · cybersec hub" href="https://zevaryx.github.io/cybersec-hub/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zevaryx · cybersec hub">
+<meta property="og:title" content="Breaking: NSA says move to post-quantum crypto now, after AI firms disclose new attacks">
+<meta property="og:description" content="The most serious cryptography guidance in years. What the NSA and the White House said, why 256-bit elliptic curves look like the target, and what to migrate first.">
+<meta property="og:url" content="https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/">
+<meta property="og:image" content="https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red BREAKING banner over the headline: NSA says move to post-quantum crypto now.">
+<meta property="article:published_time" content="2026-12-02T19:11:00-07:00">
+<meta property="article:modified_time" content="2026-12-02T19:11:00-07:00">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Cpath d='M16 4 29 27H3z' fill='none' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3Cpath d='M16 12v8M16 23v1' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="../../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../shared/deck.css">
+<link rel="stylesheet" href="../../../hub.css?v=2026-11-30b">
+<link rel="stylesheet" href="article.css">
+</head>
+<body class="hub article-page">
+
+<header class="hub-head">
+  <div class="hub-wrap">
+    <p class="eyebrow"><a href="../../../" class="hub-crumb">// ZEVARYX · CYBERSEC HUB</a> · <a href="../../" class="hub-crumb">NEWS</a> · BREAKING</p>
+    <h1 class="article-title">NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</h1>
+    <div class="status-banner" data-status="BREAKING">
+      <span class="bn-chip" data-status="BREAKING">BREAKING</span>
+      <p>This story is moving. Last updated <time datetime="2026-12-02T19:11:00-07:00">2 Dec 2026, 19:11 MST</time> · first published <time datetime="2026-12-02T19:11:00-07:00">2 Dec 2026, 19:11 MST</time> · <a href="#updates">update log</a></p>
+    </div>
+    <p class="lede">This is the most serious cryptography guidance we've reported. On 2 December the US National Security Agency told the owners of national security systems to <em>immediately accelerate</em> the move to post-quantum cryptography, because American AI companies have disclosed "discoveries that impact the security of some cryptography currently in use". The government hasn't said which. Its own advisory, read closely, points at the 256-bit elliptic curves that protect most of the internet today: P-256 and X25519. Unlike last week's lattice story, this isn't a rumour or a theoretical paper. It's a real advisory from the agency that sets the rules, and it says act now.</p>
+  </div>
+</header>
+
+<main class="hub-wrap article">
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h" class="hub-h2">On this page</h2>
+    <ol>
+      <li><a href="#short">The short version</a></li>
+      <li><a href="#said">What the government said</a> <span class="kind" data-kind="verified">primary sources</span></li>
+      <li><a href="#affected">What's affected: known, inferred, unknown</a></li>
+      <li><a href="#sizes">Which key sizes, and what's still considered secure</a></li>
+      <li><a href="#where">Where you use elliptic curves today</a></li>
+      <li><a href="#check">Check a key</a></li>
+      <li><a href="#cnsa">CNSA 1.0 and 2.0, explained</a></li>
+      <li><a href="#deadlines">The deadlines</a></li>
+      <li><a href="#migrate">How to migrate, item by item</a></li>
+      <li><a href="#lattice">Is this last week's lattice story?</a></li>
+      <li><a href="#simple">Explain it at your level</a></li>
+      <li><a href="#do">What to do</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#updates">Update log</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <section id="short" class="article-sec">
+    <div class="short-box urgent">
+      <h2>The short version</h2>
+      <ul class="rules">
+        <li><b>The NSA says go now.</b> National security systems must "immediately accelerate the transition to post-quantum cryptography". "Delaying modernization exposes sensitive information, increases costs, and disrupts critical mission systems."</li>
+        <li><b>The trigger is new, and it came from AI companies.</b> The NSA, CISA and the White House's cyber office say American "SI" (super intelligence) companies "have disclosed discoveries that impact the security of some cryptography currently in use". They haven't named the companies or the algorithms.</li>
+        <li><b>Not an emergency for everyone today, they say.</b> The same joint statement assesses that the advances "do not present an immediate and widespread threat to that cryptography". Read that carefully: not <em>immediate and widespread</em> is not the same as safe.</li>
+        <li><b>The likely target: 256-bit elliptic curves.</b> The advisory tells organisations to flag "elliptic curves other than P-384 or P-521", "EdDSA" and "pairing-based cryptography". Cryptographer Filippo Valsorda reads this as P-256, X25519 and Ed25519 being "likely broken or significantly weaker than we thought". That's his inference, not an NSA statement, but it's a careful one.</li>
+        <li><b>Still considered secure:</b> ML-KEM and ML-DSA (the post-quantum standards), and, as stopgaps, RSA-3072 and P-384. Nothing suggests AES or SHA-2 are affected.</li>
+        <li><b>Do first:</b> post-quantum key exchange everywhere (hybrid X25519MLKEM768 in TLS, mlkem768x25519 in SSH), then signatures: ML-DSA where you can, RSA-3072 or P-384 where you can't. Inventory everything that uses P-256, X25519 or Ed25519, starting with what's internet-facing and long-lived.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="said" class="article-sec" aria-labelledby="said-h">
+    <h2 id="said-h">What the government said <span class="kind" data-kind="verified">primary sources</span></h2>
+    <aside class="callout" data-kind="verified">
+      <p class="callout-label">Verified: we read all three documents in full</p>
+      <p>Three documents went out together: an <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA press release</a> (2 December), a <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">joint statement from ONCD, NSA and CISA</a> (2 December), and a seven-page <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA Cybersecurity Advisory, "Immediate Actions to Push Toward Post-Quantum"</a> (PP-26-4956, "December 2026 Ver 1.0"; the PDF was created on 1 December).</p>
+    </aside>
+    <h3>The NSA press release</h3>
+    <ul class="rules">
+      <li>"NSA advises National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC)."</li>
+      <li>"Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. This threat, alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information."</li>
+      <li>"Adversaries are already collecting encrypted information to decrypt once the capabilities become available." That's harvest now, decrypt later.</li>
+      <li>On firmware and hardware: "Firmware signatures and hardware roots of trust present additional challenges because their cryptographic algorithms may be difficult to update throughout a device’s operational lifetime." Buying without quantum-resistant protection "could create persistent vulnerabilities and require costly hardware replacement."</li>
+      <li>"Organizations must prioritize the transition to PQC before outdated systems can be exploited."</li>
+    </ul>
+    <h3>The joint statement (ONCD, NSA, CISA)</h3>
+    <ul class="rules">
+      <li>"The latest generation of SI models—so-called “frontier” models—developed by U.S. companies has demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics. These problem-solving capabilities have real implications for the digital security systems".</li>
+      <li>"Recently, American SI companies have disclosed discoveries that impact the security of some cryptography currently in use. Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography."</li>
+      <li>"However, with the rapid evolution of SI and the tremendous capabilities being developed, it is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure".</li>
+      <li>It ties the push to Executive Order 14412 (June 2026, <a href="#deadlines">below</a>), which "the Administration has further accelerated".</li>
+    </ul>
+    <h3>The advisory: six actions, in order</h3>
+    <ol class="rules numbered">
+      <li><b>Inventory where cryptography is used</b>: TLS, IPsec, SSH, PKI and certificates, code signing, Wi-Fi and identity credentials. Record the algorithms, "particularly checking for algorithms not approved in CNSA 2.0 or CNSA 1.0 (e.g., DSA, elliptic curves other than P-384 or P-521 for ECDH or ECDSA, EdDSA, deprecated Diffie-Hellman groups, pairing-based cryptography)". Flag long-lived data, mission-critical, internet-facing and widely depended-on systems first.</li>
+      <li><b>Move TLS to TLS 1.3 with approved crypto profiles.</b> Enable PQC where available; "If needing a hybrid key exchange, configure according to IETF RFC 10024 specifications." Remove "all weaker elliptic-curve and deprecated DH options (e.g., IKE groups 22-24)". Where TLS 1.3 isn't possible, use TLS 1.2 with CNSA 1.0.</li>
+      <li><b>Stand up PQC certificate authorities and roots of trust.</b> "Verify the use of RSA 3K or P-384 as the base size for roots when updating infrastructure", with a footnote: "2K may be required for legacy support in certain instances."</li>
+      <li><b>Replace or reconfigure certificates, PKI and code signing.</b> Reissue certificates on deprecated algorithms, re-sign software, firmware and updates, remove old trust anchors.</li>
+      <li><b>Update and upgrade software and firmware to enable PQC</b>, then "configure the product to exclusively use the approved cryptography profile. Do not leave non-PQC defaults in place."</li>
+      <li><b>Triage what can't be upgraded, and detect weak crypto in live traffic.</b> Isolate it, monitor for "weak, legacy cryptography still in use", and plan replacements. "An interim solution may be to update to use CNSA 1.0 algorithms."</li>
+    </ol>
+    <p>The advisory itself doesn't mention AI or the disclosures, apart from describing NSA's "cybersecurity and super intelligence (SI) missions". It sets no new deadline.</p>
+  </section>
+
+  <section id="affected" class="article-sec" aria-labelledby="affected-h">
+    <h2 id="affected-h">What's affected: known, inferred, unknown</h2>
+    <div class="kui">
+      <aside class="callout" data-kind="verified">
+        <p class="callout-label">Known</p>
+        <ul class="rules">
+          <li>AI companies disclosed discoveries affecting "some cryptography currently in use".</li>
+          <li>The government says it's not "an immediate and widespread threat", and wants the move to PQC accelerated anyway.</li>
+          <li>NSA's post-quantum choice is unchanged: ML-KEM and ML-DSA (CNSA 2.0).</li>
+          <li>The NSA tells people needing a hybrid key exchange to follow RFC 10024, whose recommended option is X25519MLKEM768. Valsorda calls this "against all its previous recommendations".</li>
+          <li>The stopgaps it names are RSA-3072 (2048 for legacy) and P-384.</li>
+          <li>The CNSA 2.0 deadlines (2027, 2030, 2031) are unchanged on paper; <a href="#deadlines">see below</a>.</li>
+        </ul>
+      </aside>
+      <aside class="callout" data-kind="reported">
+        <p class="callout-label">Inferred (by Filippo Valsorda; we find it persuasive)</p>
+        <ul class="rules">
+          <li>"256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought".</li>
+          <li>"RSA and P-384 might be fine as an interim solution, but attacks only get better and quantum computers are still coming".</li>
+          <li>"ML-DSA and ML-KEM are doing fine and it’s what we need to move to ASAP".</li>
+          <li>It's probably a <b>classical</b> attack, "because no quantum algorithm would 'present a significant threat to cryptographic systems' without also a big progress in CRQC development, which is not mentioned anywhere."</li>
+          <li>"Not immediate and widespread" may mean "the attack is barely practical, so it will take some time and few organizations have the money to run it."</li>
+        </ul>
+      </aside>
+      <aside class="callout" data-kind="speculation">
+        <p class="callout-label">Unknown</p>
+        <ul class="rules">
+          <li>Which companies disclosed what. No government document names one; Anthropic, which published lattice papers on 30 November, has posted nothing about this.</li>
+          <li>Which algorithms and sizes, exactly. The government hasn't said.</li>
+          <li>Classical or quantum, and how much it costs to run.</li>
+          <li>Whether a paper will follow, and when.</li>
+        </ul>
+      </aside>
+    </div>
+    <h3>Why the inference holds up, and the honest counterpoint</h3>
+    <p><b>For it:</b> the inventory list names exactly the elliptic-curve options that aren't P-384 or P-521, plus EdDSA and pairing-based crypto, which mostly runs over curves with roughly 256-bit groups. RSA isn't flagged at all. And the NSA now points at a standard whose recommended hybrid includes X25519, which Valsorda says goes "against all its previous recommendations". (He's right about the record: in October, NSA's FAQ said it "will not require" hybrids and that they "can introduce additional interoperability concerns".) He reads that as a rush to the "most widely available solution", acceptable because the ML-KEM half carries the security.</p>
+    <p><b>The counterpoint:</b> the list itself isn't new policy. NSA's own FAQ (October 2026): "Since 2016, small elliptic curves have been deprecated in NSS. With the signing of CNSSP 15 in 2025, exemptions to this were revoked." It also said then that "A sufficiently capable CRQC would be necessary to undermine" P-384 and RSA-3072. What's new is the urgency, the AI disclosures, the acceptance of hybrids, and the explicit instruction to hunt these algorithms down first. Until the discoveries are published, treat 256-bit curves as the most likely target, not a confirmed one.</p>
+  </section>
+
+  <section id="sizes" class="article-sec" aria-labelledby="sizes-h">
+    <h2 id="sizes-h">Which key sizes, and what's still considered secure</h2>
+    <div class="table-wrap">
+    <table class="pred-table">
+      <thead><tr><th scope="col">Algorithm and size</th><th scope="col">Where it stands</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        <tr class="row-bad"><td><b>256-bit elliptic curves</b>: P-256 (secp256r1), X25519, Ed25519, and other ~256-bit curves</td><td><b>Get off them first.</b> Flagged in the inventory step; likely the target.</td><td>Advisory list; Valsorda's reading</td></tr>
+        <tr class="row-bad"><td><b>EdDSA</b> (any)</td><td>Flagged by name.</td><td>Advisory list</td></tr>
+        <tr class="row-bad"><td><b>Pairing-based crypto</b> (for example BLS12-381, whose group order is 255 bits)</td><td>Flagged by name.</td><td>Advisory list; Valsorda on group size</td></tr>
+        <tr class="row-bad"><td><b>DSA, deprecated Diffie-Hellman groups</b> (e.g. IKE groups 22–24)</td><td>Remove. These were already obsolete.</td><td>Advisory</td></tr>
+        <tr class="row-mid"><td><b>RSA-2048</b></td><td>"may be required for legacy support in certain instances". Last resort.</td><td>Advisory footnote</td></tr>
+        <tr class="row-mid"><td><b>RSA-3072 and up, P-384, P-521</b></td><td>Approved stopgaps (CNSA 1.0), and the "base size for roots" while you move to PQC. "Attacks only get better", so plan beyond them.</td><td>Advisory; Valsorda</td></tr>
+        <tr class="row-ok"><td><b>ML-KEM</b> (key exchange) and <b>ML-DSA</b> (signatures)</td><td>The destination. CNSA 2.0 requires ML-KEM-1024 and ML-DSA-87 for national security systems; smaller sets are what most of the internet is deploying. "No new concern", in Valsorda's reading.</td><td>Advisory appendix; Valsorda</td></tr>
+        <tr class="row-ok"><td><b>LMS and XMSS</b> (hash-based signatures for firmware and software)</td><td>Approved in CNSA 2.0; "LMS SHA-256/192 is recommended".</td><td>Advisory appendix</td></tr>
+        <tr class="row-ok"><td><b>AES-256, SHA-384, SHA-512</b></td><td>Approved in both suites. Nothing in any of the documents suggests symmetric crypto or hashes are affected.</td><td>Advisory appendix</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="muted-note">"256-bit" here means the size of the curve, which gives about 128 bits of security against the best attacks known before this week. P-384 gives about 192.</p>
+  </section>
+
+  <section id="where" class="article-sec" aria-labelledby="where-h">
+    <h2 id="where-h">Where you use elliptic curves today</h2>
+    <p>Almost everywhere. 256-bit curves won the last fifteen years because they're small and fast. Here's where they typically show up, and what replaces them.</p>
+    <div class="table-wrap">
+    <table class="pred-table">
+      <thead><tr><th scope="col">Where</th><th scope="col">Typically</th><th scope="col">Move to</th></tr></thead>
+      <tbody>
+        <tr><td><b>HTTPS key exchange</b> (TLS 1.3)</td><td>X25519, sometimes P-256</td><td>X25519MLKEM768 hybrid (already the default in major browsers and CDNs); SecP384r1MLKEM1024 for CNSA</td></tr>
+        <tr><td><b>HTTPS certificates</b></td><td>ECDSA P-256 is common; RSA-2048 too</td><td>ML-DSA when your CA and clients support it; meanwhile RSA-3072 or P-384, and be ready to rotate</td></tr>
+        <tr><td><b>SSH</b></td><td>ed25519 user and host keys; curve25519 key exchange on older versions</td><td>Key exchange: mlkem768x25519-sha256 (OpenSSH's default since 10.0). Keys: ssh-mldsa44-ed25519 (OpenSSH 10.6)</td></tr>
+        <tr><td><b>VPNs</b></td><td>WireGuard (Curve25519); IPsec/IKEv2 with ECDH groups</td><td>Post-quantum IKEv2 or PQ add-ons; CNSA 2.0 profiles for NSS</td></tr>
+        <tr><td><b>Passkeys and security keys</b> (WebAuthn/FIDO2)</td><td>Mostly P-256 (ES256); some Ed25519</td><td>No PQ passkeys are widely deployed yet. Keep them (they beat passwords), and watch your vendor</td></tr>
+        <tr><td><b>Smart cards, TPMs, secure enclaves, HSMs</b></td><td>P-256 and P-384, RSA</td><td>Firmware updates where they exist; otherwise plan hardware replacement (the advisory's hardest item)</td></tr>
+        <tr><td><b>Code and firmware signing</b></td><td>ECDSA P-256 and Ed25519 are common</td><td>ML-DSA, or LMS/XMSS for firmware; RSA-3072 meanwhile</td></tr>
+        <tr><td><b>Messaging apps</b></td><td>X25519 underneath</td><td>Apps that already added post-quantum key agreement are in better shape; update them</td></tr>
+        <tr><td><b>Tokens and APIs</b></td><td>JWTs signed with ES256 or EdDSA</td><td>RS-family with 3072-bit keys as a stopgap; ML-DSA as libraries add it</td></tr>
+        <tr><td><b>DNSSEC</b></td><td>ECDSA P-256 (algorithm 13) is common</td><td>RSA as a stopgap; follow your registry and resolver</td></tr>
+        <tr><td><b>Wi-Fi (WPA3) and Bluetooth pairing</b></td><td>P-256-based groups</td><td>Vendor firmware; nothing you can configure today in most devices</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="muted-note">"Typically" is general practice, not a survey of your systems: that's what the inventory is for.</p>
+  </section>
+
+  <section id="check" class="article-sec" aria-labelledby="check-h">
+    <h2 id="check-h">Check a key</h2>
+    <p>Paste an SSH public key (a line from <code>~/.ssh/id_*.pub</code> or <code>authorized_keys</code>), or the name of a TLS group or signature algorithm (like <code>X25519</code>, <code>secp384r1</code>, <code>ecdsa-with-SHA256</code>). It's checked in your browser against the advisory's lists; nothing is sent anywhere. <b>Public keys only.</b></p>
+    <div class="checker">
+      <label for="key-in">Key or algorithm</label>
+      <textarea id="key-in" rows="3" spellcheck="false" autocomplete="off" placeholder="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA… you@laptop"></textarea>
+      <output id="key-out" for="key-in" aria-live="polite"></output>
+    </div>
+    <p class="muted-note">To list what your SSH server offers: <code>ssh -Q kex</code> and <code>ssh -Q key</code>. To see what a website negotiates, open the connection details in your browser's developer tools (Security tab).</p>
+  </section>
+
+  <section id="cnsa" class="article-sec" aria-labelledby="cnsa-h">
+    <h2 id="cnsa-h">CNSA 1.0 and 2.0, explained</h2>
+    <p>The <b>Commercial National Security Algorithm Suite</b> is the NSA's list of public, commercial algorithms allowed to protect US national security systems, up to the highest classifications. It isn't law for anyone else, but vendors and other governments follow it closely, because it says what the NSA trusts.</p>
+    <ul class="rules">
+      <li><b>CNSA 1.0</b> (2015; CNSS Policy 15, October 2016) is pre-quantum: AES-256, SHA-384, ECDH and ECDSA on <b>P-384 only</b>, and RSA or Diffie-Hellman with at least 3072-bit moduli.</li>
+      <li><b>CNSA 2.0</b> (announced 2022; CNSS Policy 15, March 2025) is post-quantum: AES-256, SHA-384 or SHA-512, <b>ML-KEM-1024</b> for key establishment and <b>ML-DSA-87</b> for signatures "for all classification levels", and LMS or XMSS for signing firmware and software. SHA3-384/512 are allowed only inside hardware, for things like boot-up integrity checks.</li>
+    </ul>
+    <p>CNSA 2.0 picks the largest parameter sets because it targets the 256-bit security level throughout. Most of the internet is moving to ML-KEM-768 and ML-DSA-44 or -65 instead; Valsorda notes the NSA's top-level message is "PQC", with CNSA 2.0 relegated to a footnote as "the guidance specific for NSS".</p>
+  </section>
+
+  <section id="deadlines" class="article-sec" aria-labelledby="deadlines-h">
+    <h2 id="deadlines-h">The deadlines</h2>
+    <p>The advisory sets <b>no new date</b>. The dates that apply come from two existing sources.</p>
+    <h3>Executive Order 14412 (federal systems)</h3>
+    <p>"Securing the Nation Against Advanced Cryptographic Attacks", signed on 22 June 2026, covers federal high-value assets and high-impact systems, "excluding National Security Systems":</p>
+    <ul class="rules">
+      <li><b>31 December 2030:</b> use PQC for key establishment.</li>
+      <li><b>31 December 2031:</b> use PQC for digital signatures.</li>
+      <li><b>31 December 2030:</b> covered federal contractors must comply with NIST's FIPS, "including all applicable FIPS incorporating PQC compliant algorithms" (under a rule the FAR Council was to propose within 180 days, by about 19 December 2026).</li>
+      <li>Also: a NIST pilot migration to finish by 31 December 2027, and CISA guidance on a cryptographic bill of materials within 270 days (about March 2027).</li>
+    </ul>
+    <p>The joint statement says the Administration "has further accelerated" this effort; it doesn't give new dates.</p>
+    <h3>CNSA 2.0 (national security systems)</h3>
+    <p>From NSA's <a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF">"CNSA 2.0 and Quantum Computing FAQ"</a> (version 2.2, October 2026), which the advisory cites, quoting CNSS Policy 15:</p>
+    <ul class="rules">
+      <li><b>1 January 2027:</b> "CNSA 2.0 algorithms will be required in all new acquisitions for NSS", and "NSA expects new deployments to be compliant with CNSA 2.0". Also: "Starting in 2027, no new product for NSS should have a burned-in root of trust relying on a non-QR primitive."</li>
+      <li><b>Late 2027:</b> NIAP expects to start archiving the certificates of products that aren't fully quantum-resistant; archived products "will not be appropriate for NSS".</li>
+      <li><b>31 December 2030:</b> "all NSS equipment and services that cannot support CNSA 2.0 must be phased out unless otherwise granted an exception", and fielded equipment should finish transitioning. NSA expects encryption "to be broadly QR by default" from then.</li>
+      <li><b>31 December 2031:</b> "CNSA 2.0 algorithms are mandated for use, unless otherwise noted, to achieve full QR for NSS."</li>
+      <li><b>2035:</b> the government-wide goal in National Security Memorandum 10, and the year NIST says it will disallow quantum-vulnerable algorithms in its validation programs.</li>
+    </ul>
+    <p>Buying something that can't be upgraded, firmware signing especially, risks "being required to purchase new products in 2030". The FAQ says NSS will move "at least as fast as the EO".</p>
+    <aside class="callout" data-kind="reported">
+      <p class="callout-label">What changed in two months</p>
+      <p>In October this FAQ said NSA "believes the currently established timelines are the most responsible choice", and that it "does not anticipate any changes at this time". It said NSA "will not require NSS developers to use hybrid certified products", and spent a page on the complications hybrids add. On 2 December the same agency said "immediately accelerate", and pointed to a hybrid standard. The deadlines on paper are unchanged. The urgency isn't.</p>
+    </aside>
+  </section>
+
+  <section id="migrate" class="article-sec" aria-labelledby="migrate-h">
+    <h2 id="migrate-h">How to migrate, item by item</h2>
+    <p>The order matters. Confidentiality first, because of harvest now, decrypt later: traffic recorded today can be read whenever the attack becomes affordable. Then authentication, which only becomes secure once <em>every</em> vulnerable trust anchor is gone.</p>
+    <ol class="rules numbered">
+      <li><b>Inventory.</b> Everything that uses P-256, X25519, Ed25519, EdDSA or pairings: TLS endpoints and load balancers, SSH, VPNs, certificates and CAs, code and firmware signing, tokens, hardware. Internet-facing, long-lived and widely depended-on first.</li>
+      <li><b>TLS key exchange to a post-quantum hybrid.</b> TLS 1.3 with X25519MLKEM768 (RFC 10024's recommended group); SecP384r1MLKEM1024 if you follow CNSA. Then remove the classical-only groups from your preferences. Valsorda: "you should already be on post-quantum key exchange (ML-KEM) everywhere, but if you aren’t, start there."</li>
+      <li><b>SSH.</b> Update OpenSSH to 10.6 or later: mlkem768x25519-sha256 has been the default key exchange since 10.0, 10.1 warns when a connection doesn't use post-quantum key agreement, and 10.6 enables the hybrid signature <code>ssh-mldsa44-ed25519</code> (ML-DSA-44 combined with Ed25519, so a forger has to break both). Then rotate your keys:
+          <pre class="code"><code># 1. check your version (10.6 or later) and that the new key type is there
+ssh -V
+ssh -Q key | grep mldsa
+
+# 2. make a post-quantum user key: ~/.ssh/id_mldsa44_ed25519 and .pub
+ssh-keygen -t mldsa44-ed25519 -C "you@laptop"
+
+# 3. install it on each server (the server needs OpenSSH 10.6+ too)
+ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server
+
+# 4. on each server: create any missing default host keys,
+#    including /etc/ssh/ssh_host_mldsa44_ed25519_key, then reload sshd
+sudo ssh-keygen -A
+sudo systemctl reload sshd      # or: sudo service ssh reload
+
+# 5. confirm the key exchange is post-quantum
+ssh -v you@server exit 2>&1 | grep "kex: algorithm"
+#   kex: algorithm: mlkem768x25519-sha256
+
+# 6. move to the server's new host key: your client keeps using the
+#    host key type it already trusts, and the new one is last in its list.
+#    Check the fingerprint against the server's before accepting:
+sudo ssh-keygen -lf /etc/ssh/ssh_host_mldsa44_ed25519_key.pub   # on the server
+ssh -o HostKeyAlgorithms=ssh-mldsa44-ed25519 you@server         # from the client
+
+# 7. once the new keys work everywhere, remove the old ed25519 and
+#    ecdsa-sha2-nistp256 lines from ~/.ssh/authorized_keys on each server</code></pre>
+          The new algorithms are in OpenSSH's default lists (<code>HostKeyAlgorithms</code>, <code>PubkeyAcceptedAlgorithms</code>), so stock configurations need no edits; if yours pins those options, add <code>ssh-mldsa44-ed25519</code> to them. Keys made with the experimental <code>@openssh.com</code> version in 10.4 "must be regenerated". There's no post-quantum version of hardware security keys (<code>ed25519-sk</code>, <code>ecdsa-sk</code>) yet.</li>
+      <li><b>Private PKI and roots.</b> Stand up ML-DSA CAs where your software supports them. Where it doesn't yet, re-root on RSA-3072 or P-384, the advisory's stopgap. Valsorda: "if you can go to ML-DSA you should go to ML-DSA, but if that’s not an option, go to RSA 3072 or P-384, or if that’s not an option go to RSA 2048."</li>
+      <li><b>Public (WebPKI) certificates.</b> Get ready to rotate: make sure your ACME client and TLS stack can switch key types quickly, and short-lived certificates help.</li>
+      <li><b>Code and firmware signing.</b> ML-DSA, or LMS/XMSS for firmware; ship updated verification keys first, so devices accept updates signed the new way. Hardware roots of trust that can't be updated go on the replacement list.</li>
+      <li><b>Everything else:</b> update software and firmware to versions with PQC, switch it on, and "Do not leave non-PQC defaults in place". What can't be fixed gets isolated, monitored for weak algorithms in live traffic, and scheduled for replacement.</li>
+    </ol>
+    <aside class="callout" data-kind="verified">
+      <p class="callout-label">Why a hybrid with X25519 is still fine</p>
+      <p>A hybrid like X25519MLKEM768 runs both key exchanges and combines the results, so an attacker has to break <em>both</em>. If X25519 falls, ML-KEM still protects the session. That's why the NSA can point at RFC 10024 now, and why switching off post-quantum would be the worst possible response.</p>
+    </aside>
+  </section>
+
+  <section id="lattice" class="article-sec" aria-labelledby="lattice-h">
+    <h2 id="lattice-h">Is this last week's lattice story?</h2>
+    <p><b>No, as far as anyone can tell.</b> On 30 November Anthropic published a <a href="../../2026-11-anthropic-lattice-papers/">"galactic" quantum attack on structured lattices</a>, impractical at the sizes ML-KEM and ML-DSA use. This advisory says the opposite thing about lattices: move <em>to</em> ML-KEM and ML-DSA, faster. Valsorda calls the lattice result "completely theoretical" and says that "if anything, it should give us confidence that the labs are looking at ML-DSA and ML-KEM, and this is the best they found." None of the three government documents names Anthropic or any other company.</p>
+    <p>Anthropic did publish something about elliptic curves in October: Claude traced the origin of the NIST curves' seeds to an ordinary random number generator. Anthropic's own words: "This is not a cryptographic break, new attack, or weakness in the ECDSA curves." We have no reason to connect it to this week's disclosures.</p>
+  </section>
+
+  <section id="simple" class="article-sec" aria-labelledby="simple-h">
+    <h2 id="simple-h">Explain it at your level</h2>
+    <details class="eli" id="beginner" open>
+      <summary><span class="eli-tag" data-level="beginner">Beginner</span> the lock on your front door</summary>
+      <div class="eli-body">
+        <p>Most of the internet's locks use the same kind of maths, called elliptic curves. The NSA has just said: AI companies found new ways to pick some of these locks, and everyone protecting important things should switch to the new kind of lock now, not in a few years.</p>
+        <p>The new locks already exist, and your browser and phone use many of them already, alongside the old ones. For you, today: keep your devices and apps updated. That's how the new locks get fitted.</p>
+      </div>
+    </details>
+    <details class="eli" id="intermediate">
+      <summary><span class="eli-tag" data-level="intermediate">Intermediate</span> two jobs, two fixes</summary>
+      <div class="eli-body">
+        <p>Public-key crypto does two jobs. <b>Key exchange</b> agrees a secret so traffic can be encrypted; <b>signatures</b> prove who's talking and that software is genuine. Elliptic curves do both: X25519 and P-256 for key exchange, Ed25519 and ECDSA P-256 for signatures.</p>
+        <p>If those curves are weaker than thought, recorded encrypted traffic could be decrypted later, so key exchange is urgent; that fix, ML-KEM hybrids, is already widely available. Signatures matter for impersonation and fake updates; that fix, ML-DSA, is harder, because every certificate, key and device that checks them has to change. RSA-3072 and P-384 are the bridge.</p>
+      </div>
+    </details>
+    <details class="eli expert" id="expert">
+      <summary><span class="eli-tag" data-level="expert">Expert</span> what "weaker" could mean</summary>
+      <div class="eli-body">
+        <p>A 256-bit prime-order curve has a ~2<sup>256</sup> group, and the best known generic attack on its discrete logarithm problem (Pollard rho) costs ~2<sup>128</sup> group operations. That's why P-256 and X25519 are rated at 128-bit security, and P-384 at 192. No sub-exponential classical attack on prime-field elliptic-curve discrete logs was known for well-chosen curves, which is why they replaced RSA (attacked by the sub-exponential number field sieve).</p>
+        <p>The advisory's pattern, everything around 256 bits flagged and P-384 and RSA-3072 kept, fits an attack whose cost grows with the group size and lands within reach of a well-funded attacker at 256 bits but not at 384. It also fits pairing-based groups, which are around 255 bits. It doesn't tell us whether the attack targets the discrete log in general, a structure shared by these curves, or something about implementations. Until the discoveries are published, size-based conclusions are inference.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="do" class="article-sec" aria-labelledby="do-h">
+    <h2 id="do-h">What to do</h2>
+    <div class="do-grid">
+      <div><h3>Everyone</h3><ul class="rules"><li><b>Update</b> your browser, phone, laptop and apps. That's how most post-quantum protection arrives.</li><li>Keep using passkeys and two-factor; they're still far better than passwords alone.</li><li>Be wary of anyone selling "quantum-proof" fixes on the back of this headline.</li></ul></div>
+      <div><h3>Developers</h3><ul class="rules"><li><b>Turn on hybrid key exchange</b> in your TLS and SSH stacks, and check what your clients negotiate.</li><li>Make algorithms configurable; don't hard-code P-256 or Ed25519.</li><li>Plan for bigger keys and signatures (ML-DSA signatures are kilobytes).</li><li>Don't roll your own: use your platform's library and its PQC support.</li></ul></div>
+      <div><h3>Security teams</h3><ul class="rules"><li><b>Start the inventory today</b>: the advisory's step 1, focused on 256-bit curves, EdDSA and pairings.</li><li>Prioritise internet-facing, long-lived data and roots of trust.</li><li>Ask vendors for PQC roadmaps and put CNSA 2.0 or PQC requirements in purchases.</li><li>Brief leadership now: this changes budgets and timelines.</li></ul></div>
+    </div>
+    <p class="egg-note">Valsorda signs off with "In bocca al lupo": Italian for "into the wolf's mouth", wishing someone luck before something hard. The traditional reply is "Crepi!" ("may it die"). Fitting, for a migration.</p>
+  </section>
+
+  <section id="timeline" class="article-sec" aria-labelledby="timeline-h">
+    <h2 id="timeline-h">Timeline</h2>
+    <ol class="timeline">
+      <li><time datetime="2016-10">Oct 2016</time> CNSS Policy 15 sets CNSA 1.0: P-384 the only approved curve, RSA and DH at 3072 bits or more. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2025-03">Mar 2025</time> CNSS Policy 15 updated for CNSA 2.0: ML-KEM-1024, ML-DSA-87, LMS/XMSS. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-06-22">22 Jun 2026</time> Executive Order 14412: PQC for federal high-value and high-impact systems by 2030 (key establishment) and 2031 (signatures). <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-08">Aug 2026</time> RFC 10024 standardises hybrid TLS 1.3 key agreement: X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-10">Oct 2026</time> NSA's CNSA 2.0 FAQ v2.2: new NSS acquisitions on CNSA 2.0 from 1 January 2027; timelines "the most responsible choice"; no changes anticipated. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-10-06">6 Oct 2026</time> OpenSSH 10.6 enables the hybrid post-quantum signature ssh-mldsa44-ed25519. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-10-16">16 Oct 2026</time> Anthropic traces the NIST curves' seeds to a random number generator: "not a cryptographic break". <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-11-30">30 Nov 2026</time> Anthropic publishes its lattice papers: a galactic quantum attack on structured lattices, not a practical break. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-01">1 Dec 2026</time> NSA's advisory "Immediate Actions to Push Toward Post-Quantum" is created (PDF date). <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-02">2 Dec 2026</time> NSA press release and ONCD/NSA/CISA joint statement: "immediately accelerate"; AI companies disclosed discoveries; not "immediate and widespread". Filippo Valsorda publishes "What to Make of the NSA Advisory". <span class="kind" data-kind="verified">verified</span></li>
+    </ol>
+  </section>
+
+  <section id="updates" class="article-sec" aria-labelledby="updates-h">
+    <h2 id="updates-h">Update log</h2>
+    <p class="muted-note">Newest first. Every update also appears in the <a href="../../../feed.xml">RSS feed</a>.</p>
+    <ol class="update-log">
+      <li id="u-2026-12-02-1911"><time datetime="2026-12-02T19:11:00-07:00">2 Dec 2026, 19:11 MST</time> First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named.</li>
+    </ol>
+  </section>
+
+  <section id="sources" class="article-sec" aria-labelledby="sources-h">
+    <h2 id="sources-h">Sources</h2>
+    <h3>Primary</h3>
+    <ul class="sources">
+      <li>NSA, 2 Dec 2026: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">"NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems"</a> (read in full)</li>
+      <li>ONCD, NSA and CISA, 2 Dec 2026: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">"Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities"</a> (read in full)</li>
+      <li>NSA Cybersecurity Advisory PP-26-4956, December 2026: <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">"Immediate Actions to Push Toward Post-Quantum"</a> (PDF, 7 pages, read in full)</li>
+      <li>NSA, October 2026: <a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0__FAQ_v2.2.PDF">"Commercial National Security Algorithm Suite 2.0 and Quantum Computing FAQ"</a> (version 2.2, PP-26-3194, 31 pages, read in full)</li>
+      <li>The White House, 22 Jun 2026: <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">Executive Order 14412, "Securing the Nation Against Advanced Cryptographic Attacks"</a></li>
+      <li>IETF, Aug 2026: <a href="https://www.rfc-editor.org/rfc/rfc10024">RFC 10024, "Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3"</a></li>
+      <li>OpenSSH: <a href="https://www.openssh.org/releasenotes.html">release notes</a> (10.0 to 10.6p2) and <a href="https://www.openssh.org/pq.html">post-quantum page</a></li>
+      <li>Anthropic, 16 Oct 2026: <a href="https://www.anthropic.com/research/ecdsa-curve-origins">"Claude reveals ECDSA curve origins"</a> (context)</li>
+    </ul>
+    <h3>Analysis and reporting</h3>
+    <ul class="sources">
+      <li>Filippo Valsorda, 2 Dec 2026: <a href="https://words.filippo.io/nsa-advisory/">"What to Make of the NSA Advisory"</a> (read in full)</li>
+      <li>VentureBeat, 2 Dec 2026: <a href="https://venturebeat.com/security/nsa-cites-ai-discoveries-in-encryption-warning-as-a-cryptographer-says-the-threat-may-not-require-quantum-computers">"NSA cites AI discoveries in encryption warning"</a></li>
+      <li>Ryan Hurst, 2 Dec 2026: <a href="https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/">"Why the NSA wants you to hurry"</a></li>
+    </ul>
+  </section>
+
+  <section class="article-sec related" aria-labelledby="related-h">
+    <h2 id="related-h" class="hub-h2">Go deeper</h2>
+    <ul class="related-list">
+      <li><a href="../../../talks/post-quantum-migration/">Post-Quantum Migration</a>: inventories, hybrids and crypto-agility, in order. Today's talk.</li>
+      <li><a href="../../../talks/elliptic-curves/">Elliptic Curves, Properly</a>: what P-256 and X25519 are, and why they won.</li>
+      <li><a href="../../../talks/pki-in-depth/">Public Key Infrastructure in Depth</a>: roots, chains and rotating them.</li>
+      <li><a href="../../2026-11-anthropic-lattice-papers/">Anthropic's lattice papers</a>: last week's story, and why it's different.</li>
+      <li><a href="../../">All news</a> · <a href="../../../">The hub</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="hub-foot">
+  <div class="hub-wrap">
+    <p>Made by <a href="https://github.com/zevaryx">zevaryx</a>. Breaking stories change: everything here is checked against the sources listed, as of the "last updated" time at the top. Corrections welcome in <a href="https://github.com/zevaryx/cybersec-hub/discussions">GitHub Discussions</a>.</p>
+    <p><a href="../../../feed.xml">RSS feed</a> · Fonts: Chakra Petch and JetBrains Mono (SIL Open Font License).</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
