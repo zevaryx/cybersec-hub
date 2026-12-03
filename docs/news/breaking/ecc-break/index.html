@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A red BREAKING banner over the headline: NSA says move to post-quantum crypto now.">
 <meta property="article:published_time" content="2026-12-02T19:11:00-07:00">
-<meta property="article:modified_time" content="2026-12-02T19:11:00-07:00">
+<meta property="article:modified_time" content="2026-12-02T19:34:00-07:00">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Cpath d='M16 4 29 27H3z' fill='none' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3Cpath d='M16 12v8M16 23v1' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preload" href="../../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
     <h1 class="article-title">NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</h1>
     <div class="status-banner" data-status="BREAKING">
       <span class="bn-chip" data-status="BREAKING">BREAKING</span>
-      <p>This story is moving. Last updated <time datetime="2026-12-02T19:11:00-07:00">2 Dec 2026, 19:11 MST</time> · first published <time datetime="2026-12-02T19:11:00-07:00">2 Dec 2026, 19:11 MST</time> · <a href="#updates">update log</a></p>
+      <p>This story is moving. Last updated <time datetime="2026-12-02T19:34:00-07:00">2 Dec 2026, 19:34 MST</time> · first published <time datetime="2026-12-02T19:11:00-07:00">2 Dec 2026, 19:11 MST</time> · <a href="#updates">update log</a></p>
     </div>
     <p class="lede">This is the most serious cryptography guidance we've reported. On 2 December the US National Security Agency told the owners of national security systems to <em>immediately accelerate</em> the move to post-quantum cryptography, because American AI companies have disclosed "discoveries that impact the security of some cryptography currently in use". The government hasn't said which. Its own advisory, read closely, points at the 256-bit elliptic curves that protect most of the internet today: P-256 and X25519. Unlike last week's lattice story, this isn't a rumour or a theoretical paper. It's a real advisory from the agency that sets the rules, and it says act now.</p>
   </div>
@@ -56,7 +56,7 @@
       <li><a href="#lattice">Is this last week's lattice story?</a></li>
       <li><a href="#simple">Explain it at your level</a></li>
       <li><a href="#do">What to do</a></li>
-      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#timeline">Timeline</a>, and <a href="#timeline-next">what's coming</a></li>
       <li><a href="#updates">Update log</a></li>
       <li><a href="#sources">Sources</a></li>
     </ol>
@@ -343,12 +343,25 @@ ssh -o HostKeyAlgorithms=ssh-mldsa44-ed25519 you@server         # from the clien
       <li><time datetime="2026-12-01">1 Dec 2026</time> NSA's advisory "Immediate Actions to Push Toward Post-Quantum" is created (PDF date). <span class="kind" data-kind="verified">verified</span></li>
       <li><time datetime="2026-12-02">2 Dec 2026</time> NSA press release and ONCD/NSA/CISA joint statement: "immediately accelerate"; AI companies disclosed discoveries; not "immediate and widespread". Filippo Valsorda publishes "What to Make of the NSA Advisory". <span class="kind" data-kind="verified">verified</span></li>
     </ol>
+    <h3 id="timeline-next">What's coming</h3>
+    <p class="muted-note">Deadlines already set, from Executive Order 14412 and NSA's CNSA 2.0 FAQ. Dates marked "about" are our count of days from the order's signing on 22 June 2026, not dates the order states. None of these moved on 2 December; see <a href="#deadlines">the deadlines</a> for the details.</p>
+    <ol class="timeline future">
+      <li><time datetime="2026-12-19">about 19 Dec 2026</time> The order's 180-day items fall due: the FAR Council's proposed rule requiring federal contractors to meet NIST's post-quantum standards, NIST's faster validation of cryptographic modules, NIST's pilot migration starting, and NSA's first report on national security systems. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-01-01">1 Jan 2027</time> CNSA 2.0 required in all new acquisitions for national security systems, and "no new product for NSS should have a burned-in root of trust relying on a non-QR primitive". <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-03-19">about 19 Mar 2027</time> The order's 270-day items: CISA's guidance on a cryptographic bill of materials, and a proposed FAR rule making contractors' vulnerability disclosure programmes cover cryptographic weaknesses. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027">late 2027</time> NSA expects NIAP to start archiving certificates for products that aren't fully quantum-resistant, making them unsuitable for national security systems. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-12-31">31 Dec 2027</time> NIST's pilot post-quantum migration complete. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2030-12-31">31 Dec 2030</time> Federal high-value and high-impact systems use post-quantum key establishment; covered contractors meet NIST's post-quantum standards; national security equipment that can't support CNSA 2.0 is phased out. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2031-12-31">31 Dec 2031</time> Those federal systems use post-quantum signatures too, and CNSA 2.0 becomes mandatory for national security systems: fully quantum-resistant. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2035">2035</time> The government-wide goal in National Security Memorandum 10, and the year NIST says it will stop validating quantum-vulnerable algorithms. <span class="kind" data-kind="scheduled">scheduled</span></li>
+    </ol>
   </section>
 
   <section id="updates" class="article-sec" aria-labelledby="updates-h">
     <h2 id="updates-h">Update log</h2>
     <p class="muted-note">Newest first. Every update also appears in the <a href="../../../feed.xml">RSS feed</a>.</p>
     <ol class="update-log">
+      <li id="u-2026-12-02-1934"><time datetime="2026-12-02T19:34:00-07:00">2 Dec 2026, 19:34 MST</time> Added "What's coming" to the timeline: the deadlines already set by Executive Order 14412 and NSA's CNSA 2.0 FAQ, from the order's 180-day items (about 19 December) to 2035.</li>
       <li id="u-2026-12-02-1911"><time datetime="2026-12-02T19:11:00-07:00">2 Dec 2026, 19:11 MST</time> First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named.</li>
     </ol>
   </section>

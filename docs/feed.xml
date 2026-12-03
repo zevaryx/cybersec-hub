@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 02 Dec 2026 19:11:00 -0700</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 19:34:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1934</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1934</guid>
+    <pubDate>Wed, 02 Dec 2026 19:34:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added "What's coming" to the timeline: the deadlines already set by Executive Order 14412 and NSA's CNSA 2.0 FAQ, from the order's 180-day items (about 19 December) to 2035.</description>
+  </item>
   <item>
     <title>BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1911</link>

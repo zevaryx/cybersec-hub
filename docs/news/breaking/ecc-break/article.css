@@ -29,3 +29,7 @@
 .article-page .checker output[data-level="info"] { color: var(--muted); }
 
 .article-page .pending { padding: 10px 14px; border: 1px dashed var(--yellow); color: var(--muted); }
+
+/* timeline: scheduled (future) items get hollow yellow diamonds and yellow badges (cyan already means "reported") */
+.article-page [data-kind="scheduled"] { --k: var(--yellow); }
+.article-page .timeline.future li::before { background: var(--void); border: 2px solid var(--yellow); box-shadow: none; box-sizing: border-box; }
