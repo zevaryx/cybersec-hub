@@ -6,8 +6,24 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 02 Dec 2026 22:33:00 -0700</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 10:44:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1044</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1044</guid>
+    <pubDate>Thu, 03 Dec 2026 10:44:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Correction: we've now read the Australian Signals Directorate's blog in full. It's about Anthropic's lattice papers (last reviewed 2 December) and doesn't mention the NSA advisory; at 10:36 we'd reported it second-hand as a response to the advisory, as some coverage did. Replaced that with ASD's own words: keep migrating, accelerate for high-risk uses, build crypto agility, and "We should expect AI to find more of these weaknesses."</description>
+  </item>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1036</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1036</guid>
+    <pubDate>Thu, 03 Dec 2026 10:36:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added Cloudflare's "Project Quantum Leap", read in full: it moves its full post-quantum migration from 2029 to 2027 and speeds up post-quantum authentication, citing its own analysis and the joint statement. Added Germany's BSI (press release read in full; it sees no immediate, large-scale threat but advises a quick switch and warns timelines may have to be shortened), the NCSC's blog on crypto agility, and Australia's ASD (second-hand; its site blocked our download). Added Prince's later "We're not doomed" post, Rob Joyce's sceptical LinkedIn post ("There is no break of RSA"), Microsoft's and Apple's confirmation to Reuters that they signed, and the House request for a classified briefing (via Nextgov). No new word from the NSA, CISA or ONCD.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-2233</link>
@@ -38,7 +54,7 @@
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1911</guid>
     <pubDate>Wed, 02 Dec 2026 19:11:00 -0700</pubDate>
     <category>Breaking</category>
-    <description>First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named. The NSA says immediately accelerate the move to post-quantum crypto: AI companies disclosed discoveries that affect some cryptography in use. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); eight tech companies back it, and Cloudflare's CEO says assume RSA is affected too. What's known, what to migrate first.</description>
+    <description>First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named. The NSA says immediately accelerate the move to post-quantum crypto: AI companies disclosed discoveries that affect some cryptography in use. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); eight tech companies back it, Cloudflare moves its own migration up to 2027, and the UK and Germany urge speed without panic. What's known, what to migrate first.</description>
   </item>
   <item>
     <title>Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>
