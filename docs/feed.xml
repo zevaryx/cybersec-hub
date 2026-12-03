@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 13:11:00 -0700</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 16:37:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1637</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1637</guid>
+    <pubDate>Thu, 03 Dec 2026 16:37:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added two reports from unnamed sources, neither confirmed. The Financial Times says the findings behind the advisory were OpenAI's and Anthropic's, not the lattice papers, and didn't affect RSA; we couldn't read the article and rely on Reuters' and Techmeme's summaries. The New York Times, read in full, says the NSA asked OpenAI and Anthropic to pause cryptographic research, and reports the NCSC's chief technology officer saying at a briefing that the worries are "not related to the newly published Anthropic research". Added Cloudflare CEO Matthew Prince's earlier replies saying his briefing was "siloed" from the lattice announcement, Reuters' report that he deleted at least one post, reactions from Matt Blaze and Kim Zetter, and Canada's position as reported by The Logic. OpenAI and Anthropic haven't commented.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1311</link>
