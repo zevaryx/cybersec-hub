@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 11:46:00 -0700</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 13:11:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1311</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1311</guid>
+    <pubDate>Thu, 03 Dec 2026 13:11:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added Bruce Schneier's blog post, read in full: he reads the advisory as implying "a break to elliptic curve systems", and in an update says "a reliable source" told him "ECC P-256 was broken", in cryptographers' sense of weaker than expected, with "other things" safe "for now". That's one unnamed source and is labelled as reported. Added The Information's report (30 November; paywalled, public summary only) that OpenAI told its researchers to stop using its AI on problems that might break cryptography.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1146</link>
