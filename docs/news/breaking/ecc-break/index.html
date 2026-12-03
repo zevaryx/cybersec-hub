@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A red BREAKING banner over the headline: NSA says move to post-quantum crypto now.">
 <meta property="article:published_time" content="2026-12-02T19:11:00-07:00">
-<meta property="article:modified_time" content="2026-12-03T10:44:00-07:00">
+<meta property="article:modified_time" content="2026-12-03T11:46:00-07:00">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Cpath d='M16 4 29 27H3z' fill='none' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3Cpath d='M16 12v8M16 23v1' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preload" href="../../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,7 +34,7 @@
     <h1 class="article-title">NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</h1>
     <div class="status-banner" data-status="BREAKING">
       <span class="bn-chip" data-status="BREAKING">BREAKING</span>
-      <p>This story is moving. <span class="bn-detail">Last updated <time datetime="2026-12-03T10:44:00-07:00">3 Dec 2026, 10:44 MST</time> · first published <time datetime="2026-12-02T19:11:00-07:00">2 Dec 2026, 19:11 MST</time> · <a href="#updates">update log</a></span></p>
+      <p>This story is moving. <span class="bn-detail">Last updated <time datetime="2026-12-03T11:46:00-07:00">3 Dec 2026, 11:46 MST</time> · first published <time datetime="2026-12-02T19:11:00-07:00">2 Dec 2026, 19:11 MST</time> · <a href="#updates">update log</a></span></p>
     </div>
     <p class="lede">This is the most serious cryptography guidance we've reported. On 2 December the US National Security Agency told the owners of national security systems to <em>immediately accelerate</em> the move to post-quantum cryptography, because American AI companies have disclosed "discoveries that impact the security of some cryptography currently in use". The government hasn't said which. Its own advisory, read closely, points at the 256-bit elliptic curves that protect most of the internet today: P-256 and X25519. Unlike last week's lattice story, this isn't a rumour or a theoretical paper. It's a real advisory from the agency that sets the rules, and it says act now.</p>
   </div>
@@ -134,8 +134,15 @@
       <p class="callout-label">Reported: one executive's posts, not official guidance</p>
       <p>This goes further than the government. The advisory doesn't flag RSA at all, and still names RSA-3072 and P-384 as stopgaps. Prince gives no details and doesn't say who briefed Cloudflare. Our reading: treat RSA and P-384 as short-term bridges at most, and put post-quantum first. It isn't a reason to panic; the joint statement still says the threat isn't "immediate and widespread".</p>
     </aside>
+    <h3 id="google">Google: "we support the NSA’s guidance"</h3>
+    <p>Google hasn't published a blog post. Heather Adkins, its vice president of security, <a href="https://x.com/argvee/status/2128328632116670501">posted on X</a> at 20:21 MST, sharing the joint statement:</p>
+    <ul class="rules">
+      <li>"The sooner organizations switch to post-quantum cryptography, the safer we’ll be. @Google has been championing this transition since 2015, and we support the NSA’s guidance. Staying ahead of future threats will take an industry-wide effort and we'll continue to do our part to help organizations with their transition."</li>
+      <li>Below that, the statement's text and its title as she posted it: "Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle, and SpaceX on transition to post-quantum cryptography". Like Cloudflare's first post, her copy lists SpaceX.</li>
+    </ul>
+    <p>At 20:33, chief executive Sundar Pichai <a href="https://x.com/sundarpichai/status/2128331825252823318">quoted her post</a>: "Good to see the industry coming together to drive this important transition to post-quantum crypto!" Neither post says whether Google was briefed or names an algorithm.</p>
     <h3>AWS: "accelerating our plans"</h3>
-    <p>At 20:45 MST, the AWS Security Team posted <a href="https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/">"Accelerating the adoption of post-quantum cryptography"</a>, the first signatory to say more than the joint statement. We read it in full:</p>
+    <p>At 20:45 MST, the AWS Security Team posted <a href="https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/">"Accelerating the adoption of post-quantum cryptography"</a>, the first signatory's blog post to say more than the joint statement. We read it in full:</p>
     <ul class="rules">
       <li>"AWS joined with other leading technology companies to voice support for new guidance from the National Security Agency (NSA) urging companies to adopt post-quantum cryptography (PQC)."</li>
       <li>"We’ve already migrated a significant majority of our API endpoints to support post-quantum cryptography and are accelerating our plans to complete this migration."</li>
@@ -244,6 +251,10 @@
     <aside class="callout" data-kind="reported">
       <p class="callout-label">Reported: a sceptical former NSA official</p>
       <p>Rob Joyce, who led the NSA's cybersecurity work and its Tailored Access Operations unit, posted <a href="https://www.linkedin.com/posts/rob-joyce-b43445116_people-are-reading-too-much-into-the-government-share-7534248929639444480-xmuw">on LinkedIn</a> on 3 December (read in full): "People are reading too much into the government advisories and listening to conjecture." "There is no break of RSA. Elliptic curve crypt is still solid. Use modern key lengths. Avoid already deprecated crypt." His reading is that the agencies see AI bringing Q-day, the day a practical quantum computer threatens classical cryptography, closer: "This is a strategic call to arms. It is not a tactical emergency." He no longer speaks for the NSA and doesn't say what his view rests on, and his post was edited after publishing. Reuters, for its part, says it couldn't reconcile the joint statement's "not immediate" with the NSA's "significant threat" or the companies' late-night warning.</p>
+    </aside>
+    <aside class="callout" data-kind="reported">
+      <p class="callout-label">Reported: two more cryptographers, quoted by Al Jazeera</p>
+      <p>Damien Stehlé of PQShield said the announcement appeared to be "very serious". Daniele Micciancio of the University of California, San Diego: "Without knowing what specific nonpublic briefings prompted today’s statements, it is hard to say exactly what sits behind them". One possibility, he said, was that the agencies "simply wanted to reassure organisations that transitioning to post-quantum cryptography remains the right path", but the "unusually urgent tone" suggested "more concrete concerns", such as AI advances that could "shorten the timeline".</p>
     </aside>
   </section>
 
@@ -454,7 +465,7 @@ ssh -o HostKeyAlgorithms=ssh-mldsa44-ed25519 you@server         # from the clien
       <li><time datetime="2026-12-02">2 Dec 2026</time> NSA press release and ONCD/NSA/CISA joint statement: "immediately accelerate"; AI companies disclosed discoveries; not "immediate and widespread". Filippo Valsorda publishes "What to Make of the NSA Advisory". <span class="kind" data-kind="verified">verified</span></li>
       <li><time datetime="2026-12-02">2 Dec 2026</time> Australia's ASD on Anthropic's lattice papers (last reviewed date): keep migrating, accelerate high-risk uses, build crypto agility; "We should expect AI to find more of these weaknesses." <span class="kind" data-kind="verified">verified</span></li>
       <li><time datetime="2026-12-02">2 Dec 2026</time> The NCSC's chief executive says the advisory reinforces the UK's timelines: highest-priority post-quantum work by 1 January 2031. <span class="kind" data-kind="verified">verified</span></li>
-      <li><time datetime="2026-12-02T20:23-07:00">2 Dec 2026, evening</time> Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle back the US guidance. Cloudflare's CEO: "Yes, we were briefed on something"; asked what's affected, "Assume anything that uses RSA or Elliptic Curve cryptography." AWS says it's "accelerating our plans". Late that night Prince adds: "We're not doomed". <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-02T20:23-07:00">2 Dec 2026, evening</time> Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle back the US guidance. Cloudflare's CEO: "Yes, we were briefed on something"; asked what's affected, "Assume anything that uses RSA or Elliptic Curve cryptography." Google's Heather Adkins: "we support the NSA’s guidance"; Sundar Pichai welcomes it. AWS says it's "accelerating our plans". Late that night Prince adds: "We're not doomed". <span class="kind" data-kind="verified">verified</span></li>
       <li><time datetime="2026-12-03">3 Dec 2026</time> Germany's BSI: no immediate, large-scale threat, but switch quickly; timelines may have to be "deutlich verkürzt". The NCSC blogs on crypto agility. <span class="kind" data-kind="verified">verified</span></li>
       <li><time datetime="2026-12-03T05:13-07:00">3 Dec 2026</time> Cloudflare brings its full post-quantum migration forward from 2029 to 2027, authentication included. Rob Joyce: "It is not a tactical emergency." <span class="kind" data-kind="verified">verified</span></li>
     </ol>
@@ -479,6 +490,7 @@ ssh -o HostKeyAlgorithms=ssh-mldsa44-ed25519 you@server         # from the clien
     <h2 id="updates-h">Update log</h2>
     <p class="muted-note">Newest first. Every update also appears in the <a href="../../../feed.xml">RSS feed</a>.</p>
     <ol class="update-log">
+      <li id="u-2026-12-03-1146"><time datetime="2026-12-03T11:46:00-07:00">3 Dec 2026, 11:46 MST</time> Added Google's response, read in full on X: Heather Adkins, its vice president of security, says Google has been "championing this transition since 2015" and supports the NSA's guidance, and chief executive Sundar Pichai welcomed it. Neither says whether Google was briefed. Added two cryptographers' reactions reported by Al Jazeera: Damien Stehlé ("very serious") and Daniele Micciancio. No new word from the NSA, CISA or ONCD, the UK, Germany or the other signatories.</li>
       <li id="u-2026-12-03-1044"><time datetime="2026-12-03T10:44:00-07:00">3 Dec 2026, 10:44 MST</time> Correction: we've now read the Australian Signals Directorate's blog in full. It's about Anthropic's lattice papers (last reviewed 2 December) and doesn't mention the NSA advisory; at 10:36 we'd reported it second-hand as a response to the advisory, as some coverage did. Replaced that with ASD's own words: keep migrating, accelerate for high-risk uses, build crypto agility, and "We should expect AI to find more of these weaknesses."</li>
       <li id="u-2026-12-03-1036"><time datetime="2026-12-03T10:36:00-07:00">3 Dec 2026, 10:36 MST</time> Added Cloudflare's "Project Quantum Leap", read in full: it moves its full post-quantum migration from 2029 to 2027 and speeds up post-quantum authentication, citing its own analysis and the joint statement. Added Germany's BSI (press release read in full; it sees no immediate, large-scale threat but advises a quick switch and warns timelines may have to be shortened), the NCSC's blog on crypto agility, and Australia's ASD (second-hand; its site blocked our download). Added Prince's later "We're not doomed" post, Rob Joyce's sceptical LinkedIn post ("There is no break of RSA"), Microsoft's and Apple's confirmation to Reuters that they signed, and the House request for a classified briefing (via Nextgov). No new word from the NSA, CISA or ONCD.</li>
       <li id="u-2026-12-02-2233"><time datetime="2026-12-02T22:33:00-07:00">2 Dec 2026, 22:33 MST</time> Added AWS's post, read in full: it backs the NSA guidance, says it has "already migrated a significant majority" of its API endpoints to post-quantum cryptography and is "accelerating" the rest, and tells customers mid-migration to "continue". It doesn't say whether AWS was briefed. No new word from the NSA, CISA or ONCD, and no new posts from the other signatories that we could find.</li>
@@ -513,6 +525,7 @@ ssh -o HostKeyAlgorithms=ssh-mldsa44-ed25519 you@server         # from the clien
     <h3>Analysis and reporting</h3>
     <ul class="sources">
       <li>Matthew Prince (Cloudflare CEO) on X, 2 Dec 2026, 20:25 and 20:41 MST: <a href="https://x.com/eastdakota/status/2128329678633287903">"Do not ignore this"</a>, <a href="https://x.com/eastdakota/status/2128333858798186982">"Assume anything that uses RSA or Elliptic Curve cryptography"</a>; 23:52 MST: <a href="https://x.com/eastdakota/status/2128381823898337691">"We're not doomed"</a></li>
+      <li>Heather Adkins (Google) on X, 2 Dec 2026, 20:21 MST: <a href="https://x.com/argvee/status/2128328632116670501">"The sooner organizations switch to post-quantum cryptography, the safer we’ll be"</a>; Sundar Pichai, 20:33 MST: <a href="https://x.com/sundarpichai/status/2128331825252823318">"Good to see the industry coming together"</a></li>
       <li>Rob Joyce on LinkedIn, 3 Dec 2026: <a href="https://www.linkedin.com/posts/rob-joyce-b43445116_people-are-reading-too-much-into-the-government-share-7534248929639444480-xmuw">"People are reading too much into the government advisories"</a> (read in full)</li>
       <li>Cloudflare on X, 2 Dec 2026: <a href="https://x.com/Cloudflare/status/2128329287031800088">first post of the statement (20:23 MST, names SpaceX)</a>, <a href="https://x.com/Cloudflare/status/2128331729010115041">second post (20:33 MST, eight companies)</a></li>
       <li>Filippo Valsorda, 2 Dec 2026: <a href="https://words.filippo.io/nsa-advisory/">"What to Make of the NSA Advisory"</a> (read in full)</li>
@@ -520,6 +533,7 @@ ssh -o HostKeyAlgorithms=ssh-mldsa44-ed25519 you@server         # from the clien
       <li>Reuters (Raphael Satter), 3 Dec 2026: <a href="https://www.internazionale.it/ultime-notizie-reuters/2026/12/03/do-not-ignore-this-big-tech-warns-world-to-adopt-advanced-encryption-as-ai-advances">"Big Tech sounds encryption alarm as AI fuels cryptosecurity fears"</a> (via Internazionale)</li>
       <li>SecurityWeek, 3 Dec 2026: <a href="https://www.securityweek.com/governments-tech-giants-urge-faster-transition-to-post-quantum-cryptography/">"Governments, Tech Giants Urge Faster Transition to Post-Quantum Cryptography"</a>; The Hacker News, 3 Dec 2026: <a href="https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html">"NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries"</a></li>
       <li>Nextgov/FCW: <a href="https://www.nextgov.com/cybersecurity/2026/12/anthropic-research-raises-questions-about-security-post-quantum-encryption/417476/">"Anthropic research raises questions about security of post-quantum encryption"</a> (on the briefing request)</li>
+      <li>Al Jazeera, 3 Dec 2026: <a href="https://www.aljazeera.com/economy/2026/12/3/tech-giants-urge-shift-to-post-quantum-encryption-after-us-govt-warning">"Tech giants urge shift to post-quantum encryption after US gov’t warning"</a> (Stehlé and Micciancio)</li>
       <li>Ryan Hurst, 2 Dec 2026: <a href="https://unmitigatedrisk.com/2026/12/why-the-nsa-wants-you-to-hurry/">"Why the NSA wants you to hurry"</a></li>
     </ul>
   </section>
