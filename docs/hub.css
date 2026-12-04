@@ -337,6 +337,9 @@ details.eli[open] summary { border-bottom: 1px solid var(--line); }
 .article-page .timeline .kind { margin-left: 6px; }
 .article-page sup { font-size: .7em; line-height: 0; vertical-align: super; }
 .update-log li:first-child { border-left-color: var(--yellow); }
+/* update-log.js folds all but the newest three entries; without JS they all show */
+.update-log.is-collapsed > li:nth-child(n+4) { display: none; }
+.log-toggle { margin-top: 10px; }
 .muted-note { color: var(--muted); font-size: .9rem; }
 .sources { display: grid; gap: 6px; padding-left: 1.2em; color: var(--muted); font-size: .92rem; }
 .sources a, .related-list a { overflow-wrap: anywhere; }

@@ -92,6 +92,9 @@ Where these rules conflict with an agent's defaults, these win.
   Briefs are in `plans/news/breaking/`.
 - Articles at `docs/news/breaking/<slug>/` with an update log
   (`<li id="u-YYYY-MM-DD-HHMM">`, newest first) and sources.
+  Pages load `docs/update-log.js` (`<script src="../../../update-log.js">`),
+  which folds all but the newest three entries behind a button; keep the log one
+  `<ol class="update-log">`, since `make-feed.py` reads it from the HTML.
 - Breaking stories go live only when the user says. Stamp times with the real
   local time (`TZ=America/Denver date`), in MST.
 - On every update: add an update-log entry, bump "last updated" in the article
