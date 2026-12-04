@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 03 Dec 2026 16:37:00 -0700</lastBuildDate>
+  <lastBuildDate>Thu, 03 Dec 2026 21:47:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-2147</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-2147</guid>
+    <pubDate>Thu, 03 Dec 2026 21:47:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added Australia's response to the advisory, read in full: the ASD "supports the US advisory position" and says frontier AI is "now also showing" it can find weaknesses in some traditional asymmetric cryptography. Our earlier line that Australia had only commented on the lattice papers is out of date and has been replaced. Added NBC News's report that an unnamed source says the findings came from one frontier AI lab and affect "curve25519 and P-256"; Poland's reported migration recommendation; Prime Minister Albanese on Five Eyes cooperation (reported); Thomas Ptacek's reaction; and a note on the Cryptography Incident Review Group, which hasn't commented on the advisory.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1637</link>
