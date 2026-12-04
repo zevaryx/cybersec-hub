@@ -20,7 +20,7 @@ const BREAKING = /*DATA*/[
     "status": "BREAKING",
     "title": "NSA: move to post-quantum cryptography now, after AI companies disclose new attacks",
     "url": "news/breaking/ecc-break/",
-    "updated": "2026-12-04 07:55 MST",
+    "updated": "2026-12-04 12:51 MST",
     "summary": "The NSA says immediately accelerate the move to post-quantum crypto: AI companies disclosed discoveries that affect some cryptography in use. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); eight tech companies back it, Chrome will distrust P-256 certificate authorities from March 2027, and Mozilla says the advance is in classical cryptanalysis. What's known, what to migrate first."
   },
   {

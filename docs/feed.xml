@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 07:55:00 -0700</lastBuildDate>
+  <lastBuildDate>Fri, 04 Dec 2026 12:51:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-1251</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-1251</guid>
+    <pubDate>Fri, 04 Dec 2026 12:51:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added France's ANSSI advisory of 4 December, read in full in French: no immediate practical implication as far as it knows, keep migrating, end-of-2030 deadline unchanged. Added The Record's account of the NCSC briefing (reported): the discovery is "new" and "valid", learned "through classified channels", and not expected to be usable by criminals. Added Adam Back's point that the advisory's exclusion of P-256 dates back to 2015. We checked five more sites against Chrome's P-256 cutoff: chatgpt.com, openai.com, api.anthropic.com, x.ai and www.fbi.gov all chain through a P-256 intermediate.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-0755</link>
