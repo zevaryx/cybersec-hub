@@ -226,12 +226,12 @@
   // --------------------------------------------------------------------------- protocols
   const PROTOCOLS = [
     { id: "tls", name: "Web servers, CDNs and load balancers (TLS)", status: "Browsers, CDNs and OpenSSL 3.5 offer or prefer X25519MLKEM768. About 15% of the origins Cloudflare connects to use it.", check: "Upgrade the TLS library, enable the hybrid group, test old clients and the devices in the middle, and check origin connections too." },
-    { id: "ssh", name: "SSH", status: "OpenSSH 10.0 (April 2025) defaults to mlkem768x25519-sha256 and sshd turns off finite-field DH.", check: "Upgrade clients and servers to 10.0 or later, and check network gear and embedded devices that ship their own SSH." },
+    { id: "ssh", name: "SSH", status: "OpenSSH 10.0 (April 2025) defaults to mlkem768x25519-sha256 and sshd turns off finite-field DH. OpenSSH 10.6 (October 2026) adds the hybrid signature ssh-mldsa44-ed25519.", check: "Upgrade clients and servers to 10.6 or later, rotate user and host keys to ssh-mldsa44-ed25519 (the December 2026 advisory flags EdDSA), and check network gear and embedded devices that ship their own SSH." },
     { id: "vpn", name: "IPsec VPNs and SASE", status: "Vendor-dependent. Cloudflare says post-quantum IPsec became generally available on 30 April 2026.", check: "Ask the vendor for a roadmap in writing. Start with site-to-site tunnels, which carry long-lived traffic." },
     { id: "chat", name: "Messaging and chat", status: "Signal and Apple iMessage use post-quantum key agreement (see Modern Messaging Protocols).", check: "Check what your enterprise chat and email vendors do for key agreement, and how stored messages are protected." },
     { id: "disk", name: "Disk, backup and database encryption", status: "AES at 128 bits or more is believed to meet NIST's lowest post-quantum category. The exposure is in how data keys are wrapped.", check: "Find where keys are wrapped with RSA or elliptic curves (KMS, backup tools, S/MIME) and plan a re-wrap." },
     { id: "sign", name: "Code signing and firmware", status: "The signatures that must last longest, and the verifiers that are hardest to change. NSA's CNSA 2.0 puts them first.", check: "List every verifier, who updates it and when. Plan a post-quantum-capable verifier for the next hardware revision." },
-    { id: "pki", name: "Certificates and internal PKI", status: "Browsers don't yet trust post-quantum certificates on the public web; Chrome's quantum-resistant root store is still under a draft policy (Cloudflare, 29 Sep 2026).", check: "Inventory certificates and CAs, avoid new long-lived classical roots, and plan an internal post-quantum hierarchy." },
+    { id: "pki", name: "Certificates and internal PKI", status: "Browsers don't yet trust post-quantum certificates on the public web. Chrome and Edge stop trusting CAs with ECDSA P-256 keys by 15 March 2027, and say Merkle Tree Certificates are coming early in 2027.", check: "Check every chain for a P-256 CA now. Use P-384 or RSA-3072 meanwhile (the advisory's stopgap), avoid new long-lived classical roots, and plan a post-quantum hierarchy." },
   ];
   function prInit() {
     let saved = []; try { saved = JSON.parse(store("pqc-protocols") || "[]"); } catch (e) { saved = []; }
@@ -420,7 +420,7 @@
       $("cl-score").textContent = `Score so far: ${clState.score} of ${clState.i + 1}`;
       if (last) {
         let m = `Final: ${clState.score} of ${P.CLAIMS.length}.`;
-        if (clState.score === P.CLAIMS.length) m += "  # eight for eight: you can sit through any quantum keynote now.";
+        if (clState.score === P.CLAIMS.length) m += "  # nine for nine: you can sit through any quantum keynote now, and the advisory briefing after it.";
         $("cl-score").textContent = m; $("cl-next").textContent = "Start again"; $("cl-next").hidden = false;
       } else { $("cl-next").textContent = "Next claim"; $("cl-next").hidden = false; }
     });

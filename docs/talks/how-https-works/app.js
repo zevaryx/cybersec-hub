@@ -157,7 +157,7 @@
     $("hs-desc").innerHTML = `${sp("c", sub)}. ${esc(desc)}`;
     const D = [
       () => `random        ${H(h.cr)}\nkey share     ${sp("y", cut(xhex(h.A), 24))}  ${sp("m", "(P-256 public point)")}\nsupported     X25519MLKEM768, X25519, P-256\nsite name     ${sp("bad", "example.com")}  ${sp("m", "← readable, unless ECH")}`,
-      () => `random        ${H(h.sr)}\nchosen group  P-256  ${sp("m", "(browsers usually get the X25519 + ML-KEM hybrid)")}\nkey share     ${sp("y", cut(xhex(h.B), 24))}`,
+      () => `random        ${H(h.sr)}\nchosen group  P-256  ${sp("m", "(real browsers usually get X25519MLKEM768; without it, Firefox now prefers P-384)")}\nkey share     ${sp("y", cut(xhex(h.B), 24))}`,
       () => `browser: its secret × server share = ${sp("ok", H(h.sharedA))}\nserver:  its secret × browser share = ${sp("ok", H(h.sharedB))}\n${L.equalBytes(h.sharedA, h.sharedB) ? sp("ok", "identical") : sp("bad", "mismatch")}\n\n${sp("m", "the network saw only the two public key shares")}`,
       () => `transcript hash    ${H(h.th1)}\nhandshake secret   ${H(h.hsSecret)}\nbrowser→server key ${H(h.cHs)}\nserver→browser key ${H(h.sHs)}\n${sp("m", 'HKDF labels: "derived", "c hs traffic", "s hs traffic", "key", "iv"')}`,
       () => `on the wire   ${sp("c", H(h.certEnc.ct, 28))} ${sp("m", `(${h.certEnc.ct.length} bytes, encrypted)`)}\n\nbrowser checks the chain:\n  example.com       signed by Neon Issuing CA 1  ${h.chainOk[0] ? sp("ok", "✓") : sp("bad", "✗")}\n  Neon Issuing CA 1 signed by Neon Root CA       ${h.chainOk[1] ? sp("ok", "✓") : sp("bad", "✗")}\n  Neon Root CA      in the browser's store       ${h.chainOk[2] ? sp("ok", "✓") : sp("bad", "✗")}\n  name matches, dates valid                      ${sp("ok", "✓")}`,
@@ -176,7 +176,7 @@
   // --------------------------------------------------------------------------- certificate slide
   function certs() {
     if (!hs) return;
-    const p = hs.pki, wrongName = $("cert-name").checked, expired = $("cert-expired").checked, noRoot = $("cert-root").checked, tamper = $("cert-tamper").checked;
+    const p = hs.pki, wrongName = $("cert-name").checked, expired = $("cert-expired").checked, noRoot = $("cert-root").checked, tamper = $("cert-tamper").checked, p256 = $("cert-p256").checked;
     // an expired certificate was genuinely signed; it's just old. Tampering changes the body after signing.
     if (expired && !p.oldLeaf) {
       p.oldLeaf = { ...p.leaf, notBefore: "2025-01-01", notAfter: "2025-07-20" };
@@ -191,21 +191,24 @@
     const nameOk = leaf.subject === site, rootOk = !noRoot;
     const row = (ok, text) => `${ok ? sp("ok", "✓") : sp("bad", "✗")} ${text}`;
     $("cert-chain").innerHTML =
-      `<div class="${rootOk ? "" : "bad"}"><b>Neon Root CA</b><small>${rootOk ? "in your browser's store" : "unknown to your browser"}</small></div><i>signs ↓</i>` +
-      `<div><b>Neon Issuing CA 1</b><small>intermediate</small></div><i>signs ↓</i>` +
+      `<div class="${rootOk && !p256 ? "" : "bad"}"><b>Neon Root CA</b><small>${rootOk ? "in your browser's store" : "unknown to your browser"}</small></div><i>signs ↓</i>` +
+      `<div class="${p256 ? "bad" : ""}"><b>Neon Issuing CA 1</b><small>intermediate${p256 ? ", ECDSA P-256 key" : ""}</small></div><i>signs ↓</i>` +
       `<div class="${sigOk && dateOk && nameOk ? "" : "bad"}"><b>example.com</b><small>valid ${esc(leaf.notBefore)} → ${esc(leaf.notAfter)}</small></div>`;
     $("cert-checks").innerHTML = `you're visiting   ${sp(wrongName ? "bad" : "y", site)}\n\n` +
       [row(nameOk, `name: the certificate is for example.com`), row(dateOk, `dates: today (${today}) is inside the validity period`),
         row(sigOk, `signature: the issuing CA really signed this certificate`), row(interOk, `signature: the root really signed the issuing CA`),
-        row(rootOk, `trust: the root is in your browser's store`)].join("\n");
+        row(rootOk, `trust: the root is in your browser's store`),
+        p256 ? row(false, `key type: the CAs use ECDSA P-256, distrusted from 15 Mar 2027`) : row(true, `key type: the CAs' P-256 keys are accepted (until 15 Mar 2027)`)].join("\n");
     const problems = [!nameOk && ["Wrong name", "NET::ERR_CERT_COMMON_NAME_INVALID", "This certificate is for a different site. You may be talking to an impostor."],
       !dateOk && ["Expired", "NET::ERR_CERT_DATE_INVALID", "The certificate has expired (or your device's clock is wrong)."],
       !sigOk && ["Tampered", "Certificate is not valid", "The signature doesn't match: the certificate was altered."],
-      !rootOk && ["Unknown issuer", "NET::ERR_CERT_AUTHORITY_INVALID", "Your browser doesn't trust whoever issued this certificate."]].filter(Boolean);
+      !rootOk && ["Unknown issuer", "NET::ERR_CERT_AUTHORITY_INVALID", "Your browser doesn't trust whoever issued this certificate."],
+      p256 && ["P-256 CA", "P-256 CA key (our label)", "Chrome and Edge distrust P-256 CA keys from 15 March 2027."]].filter(Boolean);
     $("cert-verdict").className = `verdict ${problems.length ? "warn" : "ok"}`;
     $("cert-verdict").innerHTML = problems.length
-      ? `<b>⚠ Your connection is not private</b>${problems.map(([t, code, d]) => `<p><span>${esc(code)}</span>${esc(d)}</p>`).join("")}` +
-        (problems.length === 4 ? `<p class="egg">Achievement unlocked: Certificate Chaos. Four problems at once: impressive.</p>` : "")
+      ? `<b>⚠ Your connection is not private</b>${problems.map(([t, code, d]) => problems.length === 5 ? `<p><span>${esc(code)}</span></p>` : `<p><span>${esc(code)}</span>${esc(d)}</p>`).join("")}` +
+        (problems.length === 4 ? `<p class="egg">Achievement unlocked: Certificate Chaos. Four problems at once: impressive.</p>` : "") +
+        (problems.length === 5 ? `<p class="egg">Achievement unlocked: Full House. Five problems, one certificate: even 2027 is against you.</p>` : "")
       : `<b>🔒 Connection is secure</b><p>The name matches, the dates are valid, every signature checks out, and the chain ends at a root you trust.</p>`;
   }
 
@@ -315,7 +318,7 @@
     buildHandshake();
     bind("hs-step", drawHandshake);
     click("hs-new", newConnection);
-    ["cert-name", "cert-expired", "cert-root", "cert-tamper"].forEach((id) => $(id).addEventListener("change", certs)); certs();
+    ["cert-name", "cert-expired", "cert-root", "cert-tamper", "cert-p256"].forEach((id) => $(id).addEventListener("change", certs)); certs();
     bind("rtt-ms", rtt);
     bind("rec-in", records); $("rec-pad").addEventListener("change", records);
     click("rec-tamper", () => { recTampered = !recTampered; $("rec-tamper").textContent = recTampered ? "Undo the flipped bit" : "Flip one bit on the way"; records(); });

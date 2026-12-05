@@ -368,7 +368,7 @@
       </ul>
       <h3>In transit</h3>
       <ul class="rules">
-        <li>TLS everywhere, including inside your network. Refuse plain HTTP in the policy itself (the <code>aws:SecureTransport</code> condition from the simulator).</li>
+        <li>TLS everywhere, including inside your network, with post-quantum key exchange where offered. Refuse plain HTTP in the policy itself (the <code>aws:SecureTransport</code> condition from the simulator).</li>
       </ul>
       <p class="src">Source: <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/default-encryption-faq.html" target="_blank" rel="noopener">AWS S3 default encryption FAQ</a></p>
     </div>
@@ -382,7 +382,7 @@
       <p class="note">Encryption at rest doesn't stop a <i>user who's allowed to read</i>. It moves the question back to identity: who can use the key? <a href="../crypto-101/">Crypto 101</a> explains the AES underneath.</p>
     </div>
   </div>
-  <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>Encryption at rest is table stakes and mostly automatic now. What it buys you depends on who can use the key: with a customer-managed key, revoking key access cuts off the data even if a bucket policy is wrong.</span></li><li><b class="next">Next</b><span>"Now the one that caught Capital One: the metadata service."</span></li></ul></div>
+  <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>Encryption at rest is table stakes and mostly automatic now. What it buys you depends on who can use the key: with a customer-managed key, revoking key access cuts off the data even if a bucket policy is wrong.</span></li><li><b class="tip">Tip</b><span>"Post-quantum key exchange where offered": the December 2026 NSA advisory's second step, after an inventory, is TLS 1.3 with post-quantum key exchange where available; for hybrids it points to RFC 10024, whose recommended option is X25519MLKEM768. AWS said on 2 December: "We’ve already migrated a significant majority of our API endpoints to support post-quantum cryptography and are accelerating our plans to complete this migration." Check your own load balancers and the hop from your CDN to your origin too. Encryption at rest is AES-256, and nothing in the advisory suggests symmetric crypto is affected. More in the Post-Quantum Migration talk.</span></li><li><b class="next">Next</b><span>"Now the one that caught Capital One: the metadata service."</span></li></ul></div>
 </section>
 
 <section class="slide" id="metadata" data-part="3" data-num="16">

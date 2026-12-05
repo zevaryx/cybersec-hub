@@ -76,7 +76,7 @@
       <p class="comment" id="hero-note"></p>
     </div>
   </div>
-  <div class="notes"><p class="time">~1 min</p><ul><li><b class="say">Say</b><span>Welcome. About 90 minutes, four parts, three checkpoints. We'll follow one request all the way through.</span></li><li><b class="show">Show</b><span>The terminal: with HTTPS, the network sees which site you visit, but not the page, your cookies or what's on it. Change https to http and watch everything become visible.</span></li><li><b class="tip">Eggs</b><span>Try http://anything, localhost, or example.com in the terminal; type "dns" on the DNS slide; open the café demo's /coffee page; break all four certificate checks; max out the latency slider; make 10 new connections. The console has a hint too.</span></li><li><b class="next">Next</b><span>"Here's the plan."</span></li></ul></div>
+  <div class="notes"><p class="time">~1 min</p><ul><li><b class="say">Say</b><span>Welcome. About 90 minutes, four parts, three checkpoints. We'll follow one request all the way through.</span></li><li><b class="show">Show</b><span>The terminal: with HTTPS, the network sees which site you visit, but not the page, your cookies or what's on it. Change https to http and watch everything become visible.</span></li><li><b class="tip">Eggs</b><span>Try http://anything, localhost, or example.com in the terminal; type "dns" on the DNS slide; open the café demo's /coffee page; break all four certificate checks, then apply the March 2027 rule too for a fifth; max out the latency slider; make 10 new connections. The console has a hint too.</span></li><li><b class="next">Next</b><span>"Here's the plan."</span></li></ul></div>
 </section>
 
 <!-- ======================================================================= ROADMAP -->
@@ -202,7 +202,7 @@
       <ul class="rules">
         <li><b>ECDH</b> (usually X25519): both sides mix their secret with the other's public share and reach the same value. Crypto 101's paint demo, for real.</li>
         <li><b>Fresh keys every connection</b>: steal the server's long-term key later and old recordings still stay locked (forward secrecy).</li>
-        <li><b>Hybrid with ML-KEM</b>: major browsers now combine X25519 with the post-quantum ML-KEM, so traffic recorded today stays safe from future quantum computers.</li>
+        <li><b>Hybrid with ML-KEM</b>: major browsers now combine X25519 with the post-quantum ML-KEM (X25519MLKEM768), so an attacker has to break both. That protects today's recordings from future quantum computers, and from any new weakness in the curve.</li>
       </ul>
     </div>
     <div class="stack">
@@ -216,10 +216,10 @@
           <tr><th>Shared session keys</th><td class="ok">yes</td><td>no</td><td class="ok">yes</td></tr>
         </tbody>
       </table></div>
-      <p class="note">The network sees both public shares, but turning them back into the secret is the hard puzzle from Crypto 101.</p>
+      <p class="note">The network sees both public shares, but turning them back into the secret is the hard puzzle from Crypto 101. Why the hybrid matters more since December 2026: <a href="../../news/breaking/ecc-break/">our breaking story</a>.</p>
     </div>
   </div>
-  <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>The key exchange is the paint-mixing idea from Crypto 101, done with elliptic curves.</span></li><li><b class="say">Say</b><span>Forward secrecy: every connection uses throwaway keys, so a stolen server key later can't unlock old traffic.</span></li><li><b class="say">Say</b><span>Hybrid post-quantum: browsers already send an ML-KEM share alongside X25519. Breaking the connection would need breaking both.</span></li></ul></div>
+  <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>The key exchange is the paint-mixing idea from Crypto 101, done with elliptic curves.</span></li><li><b class="say">Say</b><span>Forward secrecy: every connection uses throwaway keys, so a stolen server key later can't unlock old traffic.</span></li><li><b class="say">Say</b><span>Hybrid post-quantum: browsers already send an ML-KEM share alongside X25519. Breaking the connection would need breaking both.</span></li><li><b class="say">Say</b><span>December 2026: the NSA, CISA and the White House's cyber office urged an immediate move to post-quantum cryptography, because AI companies disclosed discoveries that affect "some cryptography currently in use". They haven't named the algorithms; the NSA's advisory flags curves other than P-384 and P-521, which includes X25519 and P-256. The same statement says it's not "an immediate and widespread threat". Either way, this hybrid is the fix the advisory points to: if X25519 turns out weaker than thought, ML-KEM still protects the session.</span></li><li><b class="tip">Tip</b><span>Don't say X25519 or P-256 is broken: that's inference (Filippo Valsorda) and unnamed sources, not an official statement. Former NSA official Rob Joyce calls it "a strategic call to arms", "not a tactical emergency". Details and sources: the hub's breaking article, linked under the table.</span></li></ul></div>
 </section>
 
 <section class="slide" id="certificates" data-part="2" data-num="10">
@@ -232,6 +232,7 @@
         <label class="check"><input type="checkbox" id="cert-expired"> The certificate has expired</label>
         <label class="check"><input type="checkbox" id="cert-root"> The root isn't in your browser's store</label>
         <label class="check"><input type="checkbox" id="cert-tamper"> Someone edited the certificate</label>
+        <label class="check"><input type="checkbox" id="cert-p256"> Apply Chrome's March 2027 rule (these CAs use P-256 keys)</label>
       </div>
       <div class="chainvis" id="cert-chain"></div>
     </div>
@@ -240,7 +241,7 @@
       <div class="verdict" id="cert-verdict"></div>
     </div>
   </div>
-  <div class="notes"><p class="time">~5 min</p><ul><li><b class="say">Say</b><span>The browser ships with a list of trusted root authorities. A root signs an intermediate, which signs the site's certificate. The browser checks every link, the name, and the dates.</span></li><li><b class="show">Show</b><span>Tick each problem one at a time and read the warning it causes. Then untick them all: padlock.</span></li><li><b class="say">Say</b><span>These signatures are real P-256 signatures, made fresh when the page loaded.</span></li></ul></div>
+  <div class="notes"><p class="time">~5 min</p><ul><li><b class="say">Say</b><span>The browser ships with a list of trusted root authorities. A root signs an intermediate, which signs the site's certificate. The browser checks every link, the name, and the dates.</span></li><li><b class="show">Show</b><span>Tick each problem one at a time and read the warning it causes. Then untick them all: padlock.</span></li><li><b class="say">Say</b><span>These signatures are real P-256 signatures, made fresh when the page loaded.</span></li><li><b class="show">Show</b><span>Tick "Apply Chrome's March 2027 rule": the same chain now fails, because both demo CAs have P-256 keys. Chrome intends to stop trusting CA keys that use ECDSA P-256 from 15 March 2027, and Microsoft Edge plans the same by that date. The rule is about the CA's key, not the site's own: sites under a P-256 CA need a new certificate, ideally from a P-384 or RSA chain.</span></li><li><b class="tip">Tip</b><span>The browsers' trigger is the NSA's December 2026 advisory; no one has officially said P-256 is broken. Real chains affected include Google Trust Services' WE1 and WE2 intermediates, and GTS has paused ECDSA issuance until it has P-384 intermediates. The demo's warning text is ours, not the browsers' wording.</span></li></ul></div>
 </section>
 
 <section class="slide" id="rtt" data-part="2" data-num="11">
@@ -262,7 +263,7 @@
     <ol class="checkpoint">
       <li><p>Why does the browser need a certificate at all, if the key exchange already creates a shared secret?</p><details><summary>Hint</summary><p>Who did you exchange keys with?</p></details><details class="answer"><summary>Answer</summary><p>Without it you could have a perfectly secret conversation with an impostor. The certificate and signature prove the other end is really the site.</p></details></li>
       <li><p>An attacker records your encrypted traffic today and steals the server's private key next year. Can they read today's traffic?</p><details><summary>Hint</summary><p>Which key encrypted the conversation?</p></details><details class="answer"><summary>Answer</summary><p>No, with forward secrecy: the session keys came from throwaway key shares that were deleted. The server's key only proves identity.</p></details></li>
-      <li><p>Why are browsers adding ML-KEM to the key exchange now, before big quantum computers exist?</p><details><summary>Hint</summary><p>Harvest now, decrypt later.</p></details><details class="answer"><summary>Answer</summary><p>Traffic recorded today could be decrypted later by a quantum computer. Adding ML-KEM now protects today's recordings.</p></details></li>
+      <li><p>Why are browsers adding ML-KEM to the key exchange now, before big quantum computers exist?</p><details><summary>Hint</summary><p>Harvest now, decrypt later.</p></details><details class="answer"><summary>Answer</summary><p>Traffic recorded today could be decrypted later by a quantum computer, or by a new attack on today's curves (the worry behind the NSA's December 2026 advisory). Adding ML-KEM now protects today's recordings.</p></details></li>
     </ol>
   </div>
   <div class="notes"><p class="time">5 min</p><ul><li><b class="show">Show</b><span>Pairs talk for 2 minutes, then share.</span></li><li><b class="say">Say</b><span>Q1 is the big one: encryption without authentication is a private chat with a stranger.</span></li><li><b class="tip">Tip</b><span>Timing: Part 2 should finish around minute 52.</span></li></ul></div>
@@ -394,7 +395,7 @@
       <pre class="term" id="inspect-out"></pre>
     </div>
   </div>
-  <div class="notes"><p class="time">~5 min</p><ul><li><b class="show">Show</b><span>Open this page's certificate live, and the developer tools' security view. Invite people with laptops to do the same.</span></li><li><b class="say">Say</b><span>Everything from today is on that screen: the protocol version, the hybrid key exchange, the cipher, and the certificate chain.</span></li><li><b class="tip">Tip</b><span>Menu names move between browser versions; rehearse with the browser you'll present on.</span></li></ul></div>
+  <div class="notes"><p class="time">~5 min</p><ul><li><b class="show">Show</b><span>Open this page's certificate live, and the developer tools' security view. Invite people with laptops to do the same.</span></li><li><b class="say">Say</b><span>Everything from today is on that screen: the protocol version, the hybrid key exchange, the cipher, and the certificate chain.</span></li><li><b class="tip">Tip</b><span>Menu names move between browser versions; rehearse with the browser you'll present on.</span></li><li><b class="say">Say</b><span>If you see plain X25519 or P-256 with no ML-KEM, that's a classical-only key exchange: the kind the NSA's December 2026 advisory says to move off.</span></li></ul></div>
 </section>
 
 <section class="slide" id="recap" data-part="4" data-num="20">
@@ -435,6 +436,7 @@
         <li><a href="https://tls13.xargs.org/" target="_blank" rel="noopener">The Illustrated TLS 1.3 Connection</a><span>Every byte of a real handshake, explained.</span></li>
         <li><a href="https://crt.sh/" target="_blank" rel="noopener">crt.sh</a><span>Search Certificate Transparency logs for any domain.</span></li>
         <li><a href="../crypto-101/">Crypto 101</a><span>The maths: key exchange, signatures, AES-GCM and hashing.</span></li>
+        <li><a href="../../news/breaking/ecc-break/">NSA: move to post-quantum cryptography now</a><span>Our breaking story: why the hybrid key exchange matters.</span></li>
       </ul>
       <p class="credit-big">Made by <a href="https://github.com/zevaryx" target="_blank" rel="noopener">zevaryx</a>. Free to reuse for your own talk: <a href="https://github.com/zevaryx/cybersec-hub" target="_blank" rel="noopener">github.com/zevaryx/cybersec-hub</a> (MIT licence).</p>
       <p class="fine">Educational only. Every demo runs in your browser with simplified message formats; nothing you type is sent anywhere.</p>

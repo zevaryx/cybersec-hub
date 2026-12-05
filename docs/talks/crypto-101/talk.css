@@ -177,3 +177,45 @@ input[type="color"] { width: 72px; height: 40px; padding: 2px; background: var(-
 
 /* thin scrollbars on the scrolling demo lists */
 .tiles-wrap, .brute, .alpha, .xor-rows { scrollbar-color: var(--line) var(--void); scrollbar-width: thin; }
+
+/* phones (scroll view): comparison tables, Vigenère tiles and XOR rows fit the screen without sideways scrolling */
+@media (max-width: 560px) {
+  /* tables: smaller type, tighter cells, and headers / row labels / tags may wrap at spaces */
+  .mode-scroll .grid-table { font-size: .8em; }
+  .mode-scroll .grid-table th, .mode-scroll .grid-table td { padding: 6px 5px; overflow-wrap: break-word; }
+  .mode-scroll .grid-table thead th { letter-spacing: .02em; }
+  .mode-scroll .grid-table tbody th { white-space: normal; }
+  .mode-scroll .grid-table .tag { white-space: normal; letter-spacing: .04em; }
+  /* wide five-column tables (.stack-sm: password hashing, modes): each row becomes a small card,
+     each cell labelled with its column name (data-label), verdict tag top right */
+  .mode-scroll .grid-table.stack-sm { display: block; font-size: .84em; }
+  .mode-scroll .stack-sm tbody { display: block; }
+  .mode-scroll .stack-sm thead { display: none; }
+  .mode-scroll .stack-sm tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); }
+  .mode-scroll .grid-table.stack-sm th, .mode-scroll .grid-table.stack-sm td { display: block; padding: 0; border: 0; }
+  .mode-scroll .stack-sm td { grid-column: 1 / -1; }
+  .mode-scroll .stack-sm td[data-label="Verdict"] { grid-column: 2; grid-row: 1; text-align: right; }
+  .mode-scroll .stack-sm td:not([data-label="Verdict"])::before {
+    content: attr(data-label); font: 600 .75em var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--cyan); margin-right: 6px;
+  }
+  /* Vigenère: each row's label sits above its tiles, so the tiles get the full width */
+  .mode-scroll .tiles, .mode-scroll .tiles tbody { display: block; }
+  .mode-scroll .tiles tr { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 6px; }
+  .mode-scroll .tiles th { flex: 0 0 100%; text-align: left; padding: 0; }
+  .mode-scroll .tiles td { flex: 1 1 0; min-width: 1.05em; max-width: 2em; width: auto; height: 1.9em; line-height: 1.9em; }
+  /* Caesar alphabet strip: the 26 columns may shrink below 1.4em */
+  .mode-scroll .alpha span { min-width: 0; }
+  /* XOR: narrower label column, bits share the width, and the note drops below the bits */
+  .mode-scroll .xor-row { grid-template-columns: 5.5ch repeat(8, minmax(0, 1fr)); gap: 3px; }
+  .mode-scroll .xor-row > em { grid-column: 2 / -1; padding-left: 0; white-space: normal; }
+}
+@media (max-width: 360px) {
+  /* narrow phones: smaller steps, so the unstacked tables' longest words ("ENCRYPTION", "Reversible?") still fit */
+  .mode-scroll .grid-table { font-size: .74em; }
+  .mode-scroll .grid-table th, .mode-scroll .grid-table td { padding: 6px 4px; }
+  .mode-scroll .grid-table thead th { letter-spacing: 0; }
+}
+@media (max-width: 340px) {
+  .mode-scroll .grid-table { font-size: .7em; }
+  .mode-scroll .grid-table th, .mode-scroll .grid-table td { padding: 5px 3px; }
+}

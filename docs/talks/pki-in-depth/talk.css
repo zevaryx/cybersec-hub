@@ -131,3 +131,8 @@ select { font: .85rem var(--mono); text-transform: none; letter-spacing: 0; colo
   .mode-scroll .bar { grid-template-columns: 7.5em minmax(0, 1fr) 3.8em; }
   .mode-scroll .prompt #hero-in { display: block; width: 100% !important; box-sizing: border-box; }
 }
+
+/* questions slide: room for a fifth "Keep going" link; an odd last link spans both columns */
+#questions .links { gap: 8px; }
+#questions .links li { padding: 8px 14px; gap: 2px; }
+#questions .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }

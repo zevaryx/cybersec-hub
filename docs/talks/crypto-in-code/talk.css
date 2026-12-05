@@ -179,3 +179,10 @@ sup { font-size: .7em; }
 .tf, .tf li { min-width: 0; } .tf button { min-width: 0; }
 .mode-scroll .ad-table, .mode-scroll .fm-table { display: block; overflow-x: auto; }
 @media (max-width: 560px) { .mode-scroll .ev-table th:nth-child(3), .mode-scroll .ev-table td:nth-child(3) { display: none; } }
+/* phones: the associated-data table was 17px too wide at 320; tighter cells let it fit without scrolling */
+@media (max-width: 400px) { .mode-scroll .ad-table th, .mode-scroll .ad-table td { padding: 6px 5px; } .mode-scroll .ad-table .btn-sm { padding-left: 8px; padding-right: 8px; } }
+
+/* questions slide: room for a fifth "Keep going" link; an odd last link spans both columns */
+#questions .links { gap: 8px; }
+#questions .links li { padding: 8px 14px; gap: 2px; }
+#questions .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }

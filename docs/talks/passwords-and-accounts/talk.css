@@ -133,3 +133,20 @@ select:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 1px v
 @media (prefers-reduced-motion: reduce) {
   .site.fall, .victim p, .fortress.pop { animation: none !important; }
 }
+/* phones: the two-factor ladder becomes one card per method, each answer labelled with its attack;
+   the attack buttons stay on top, so tapping one still highlights that answer in every card */
+@media (max-width: 560px) {
+  .mode-scroll .mfa, .mode-scroll .mfa thead, .mode-scroll .mfa tbody { display: block; }
+  .mode-scroll .mfa thead tr { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .mode-scroll .mfa thead th { display: block; padding: 0; border: 0; }
+  .mode-scroll .mfa thead th:first-child { display: none; }
+  .mode-scroll .mfa thead button { padding: 4px 8px; border-color: var(--line); }
+  .mode-scroll .mfa tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .mode-scroll .mfa tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
+  .mode-scroll .mfa tbody td { display: block; text-align: left; padding: 2px 4px; border: 0; }
+  .mode-scroll .mfa tbody td::before { display: block; font: .72em var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--cyan); }
+  .mode-scroll .mfa tbody td:nth-child(2)::before { content: "Password leaked"; }
+  .mode-scroll .mfa tbody td:nth-child(3)::before { content: "Look-alike site"; }
+  .mode-scroll .mfa tbody td:nth-child(4)::before { content: "SIM swap"; }
+  .mode-scroll .mfa tbody td:nth-child(5)::before { content: "Approval spam"; }
+}

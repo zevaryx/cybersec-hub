@@ -537,6 +537,7 @@
     ["4 Nov 2025", "Double Ratchet specification, revision 4.", ["ratchets"], "Specification", ""],
     ["11 May 2026", "End-to-end encrypted RCS between iPhone (iOS 26.5) and Android begins, as a beta.", ["groups"], "Beta", "mid"],
     ["11 Aug 2026", "Signal's automatic key verification: a key transparency log audited by Cloudflare and Trail of Bits.", ["verify"], "Shipped", "ok"],
+    ["2 Dec 2026", "NSA, CISA and the White House's cyber office urge an immediate move to post-quantum cryptography after AI companies disclose discoveries affecting \"some cryptography currently in use\". No algorithm officially named; Apple is among eight companies backing it.", ["pq"], "Advisory", "mid"],
   ];
   const TL_FILTERS = [["all", "All"], ["start", "Starting a chat"], ["ratchets", "Ratchets"], ["groups", "Groups and devices"], ["pq", "Post-quantum"], ["verify", "Verification"], ["meta", "Metadata"]];
   const tl = { cur: "all", seen: new Set(["all"]) };

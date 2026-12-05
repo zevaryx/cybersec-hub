@@ -187,3 +187,8 @@ button.chip.v-shor { border-color: rgba(255, 94, 136, .6); } button.chip.v-grove
   .mode-scroll .mosca th .chip { display: inline-block; margin: 0 0 0 8px; }
 }
 .est td a { white-space: nowrap; }
+
+/* questions slide: room for a fifth "Keep going" link; an odd last link spans both columns */
+#questions .links { gap: 8px; }
+#questions .links li { padding: 8px 14px; gap: 2px; }
+#questions .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }

@@ -195,3 +195,9 @@ input[type="range"] { width: 100%; }
   .mode-scroll .gr-table th, .mode-scroll .gr-table td { font-size: .8em; }
 }
 .mode-scroll .prompt #hero-in { display: block; width: 100% !important; box-sizing: border-box; }
+
+/* questions slide: room for a fifth "Keep going" link; an odd last link spans both columns */
+#questions .slide-body { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+#questions .links { gap: 8px; }
+#questions .links li { padding: 8px 14px; gap: 2px; }
+#questions .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }

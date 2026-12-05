@@ -650,7 +650,7 @@
       "Is it interactive? If it uses Fiat-Shamir, does the hash cover the whole statement and every commitment?",
       "Is there a trusted setup? Who ran it, and what happens if its secret leaked?",
       "Which proof system and library is it, and has it been independently reviewed?",
-      "What does it assume (discrete logs, pairings, hashes), and does it matter if quantum computers arrive?",
+      "What does it assume (discrete logs, pairings, hashes)? Does it matter if quantum computers arrive, or that NSA's December 2026 advisory flags pairings and most elliptic curves?",
       "Who produced the inputs, and could the prover lie about them?",
       "What still leaks around the proof: network address, timing, linkability between uses?",
     ];

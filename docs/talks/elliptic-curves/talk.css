@@ -149,3 +149,8 @@ select:focus, textarea:focus, input.mono:focus, input[type="number"]:focus { out
   .mode-scroll .mi-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .mode-scroll .tm-pips { text-align: left; }
 }
+
+/* questions slide: room for a fifth "Keep going" link; an odd last link spans both columns */
+#questions .links { gap: 8px; }
+#questions .links li { padding: 8px 14px; gap: 2px; }
+#questions .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }

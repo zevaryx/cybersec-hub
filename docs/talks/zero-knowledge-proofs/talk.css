@@ -52,7 +52,9 @@ input[type="range"] { width: 100%; }
 .meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cyan), var(--ok)); transition: width .25s; }
 
 /* the cave */
-.cave-svg { width: 100%; max-height: 13.5em; }
+.cave-svg { width: 100%; max-height: 10.6em; }
+/* cave slide: an empty note would still take a grid gap */
+#cv-note:empty { display: none; }
 .cave-svg .tun { fill: none; stroke: var(--line); stroke-width: 28; stroke-linejoin: round; }
 .cave-svg .tun-in { fill: none; stroke: var(--void); stroke-width: 22; stroke-linejoin: round; }
 .cave-svg .door { fill: var(--pink); opacity: .85; }
@@ -150,3 +152,9 @@ input[type="range"] { width: 100%; }
 .mode-scroll .sy-table th, .mode-scroll .sy-table td { overflow-wrap: break-word; }
 .mode-scroll .sy-table td { font-size: .68em; }
 .mode-slides #gc-log { max-height: 5.6em; }
+
+/* questions slide: room for a fifth "Keep going" link; an odd last link spans both columns */
+#questions .slide-body { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+#questions .links { gap: 8px; }
+#questions .links li { padding: 8px 14px; gap: 2px; }
+#questions .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }

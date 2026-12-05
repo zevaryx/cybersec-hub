@@ -13,6 +13,7 @@ input.short-mid { max-width: 14ch; }
   position: relative; display: grid; gap: 4px; align-content: start; padding: 16px 18px 16px 22px; text-decoration: none; color: var(--fg);
   background: rgba(21, 18, 51, .7); border: 1px solid var(--line); margin-right: -1px; transition: border-color .2s, box-shadow .2s;
 }
+.journey a:last-child { margin-right: 0; }   /* the -1px overlap only joins neighbours; on the last box it poked 1px out of the grid */
 .journey a:hover { border-color: var(--cyan); box-shadow: 0 0 16px var(--cyan-glow); z-index: 1; }
 .journey a b { font: 700 1.6em var(--mono); color: var(--pink); }
 .journey a span { font-weight: 600; }
@@ -144,3 +145,19 @@ input.short-mid { max-width: 14ch; }
   .mode-scroll #hs-new { white-space: normal; }
   .mode-scroll .controls label.grow { flex-basis: 100%; }
 }
+
+/* phones (scroll view): the title terminal and the comparison tables fit the screen */
+.hero-term { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 560px) {
+  .mode-scroll .grid-table { font-size: .8em; }
+  .mode-scroll .grid-table th, .mode-scroll .grid-table td { padding: 6px 5px; overflow-wrap: break-word; }
+  .mode-scroll .grid-table thead th { letter-spacing: .02em; }
+  .mode-scroll .grid-table tbody th { white-space: normal; }
+  .mode-scroll .leaks td.vis, .mode-scroll .leaks td.hid { white-space: normal; }
+}
+
+/* questions slide: five "Keep going" links in the two-column grid; tighter boxes keep it on one slide,
+   and the odd one out spans both columns */
+#questions .links { gap: 8px; }
+#questions .links li { padding: 8px 14px; gap: 2px; }
+#questions .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }

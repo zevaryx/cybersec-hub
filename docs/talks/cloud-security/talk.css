@@ -132,5 +132,7 @@ select { font: .9rem var(--mono); text-transform: none; letter-spacing: 0; color
   .mode-scroll .roadmap-4, .mode-scroll .habits-grid, .mode-scroll .org-kids { grid-template-columns: minmax(0, 1fr); }
   .mode-scroll .net-table { font-size: .8em; }
   .mode-scroll .log-table { font-size: .68em; }
-  .mode-scroll .log-table th, .mode-scroll .log-table td { padding: 6px 5px; }
+  .mode-scroll .log-table th, .mode-scroll .log-table td { padding: 6px 5px; overflow-wrap: break-word; }
+  .mode-scroll .log-table thead th { letter-spacing: .02em; }
+  .mode-scroll .log-table tbody th { white-space: normal; }
 }

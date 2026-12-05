@@ -323,7 +323,7 @@
       const n = boxes.filter((b) => b.checked).length;
       store(IC_KEY, JSON.stringify(Object.fromEntries(boxes.map((b) => [b.dataset.k, b.checked]))));
       const note = $("ic-note"); note.className = "comment";
-      if (n === boxes.length) { note.textContent = "# all eight: a boring, well-run CA. In PKI, that's the highest compliment."; note.classList.add("ok"); }
+      if (n === boxes.length) { note.textContent = "# all nine: a boring, well-run CA. In PKI, that's the highest compliment."; note.classList.add("ok"); }
       else if (!n) note.textContent = "# tick what your organisation already does. They're saved in this browser only.";
       else note.textContent = `# ${n} of ${boxes.length}. The unticked ones are your roadmap.`;
     };

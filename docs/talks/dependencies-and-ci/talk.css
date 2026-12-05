@@ -168,3 +168,6 @@ mark.bad { background: var(--bad); } mark.y { background: var(--yellow); } mark.
 .mode-scroll .prompt #hero-in { display: block; width: 100% !important; box-sizing: border-box; }
 .mode-scroll .title-copy h1 { overflow-x: clip; }
 @media (max-width: 360px) { .mode-scroll .slide-end .big-q { font-size: 2.1em; } }
+
+/* title slide: the two-line eyebrow, wrapped title and lede left the stack a pixel or two taller than the slide at the shared 20px gap */
+.slide-title .title-copy { gap: 16px; }

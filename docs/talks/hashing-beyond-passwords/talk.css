@@ -138,10 +138,11 @@ mark.bad { background: var(--bad); } mark.y { background: var(--yellow); } mark.
 
 /* pin checker */
 .pn-out { max-height: 40em; overflow: auto; font-size: .7em; }
-.pn-out li > span { display: grid; gap: 1px; }
-.pn-out li i { margin: 0; font-size: .85em; }
+.pn-out li > span { display: block; }
+/* kind and line share a row; the explanation goes underneath */
+.pn-out li i { margin: 0 8px 0 0; font-size: .85em; }
 .pn-out li code { color: var(--cyan); margin: 0; }
-.pn-out li em { font-style: normal; color: var(--muted); }
+.pn-out li em { display: block; font-style: normal; color: var(--muted); }
 
 /* chooser */
 .ch-detail { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--cyan); background: rgba(21, 18, 51, .7); font-size: .88em; line-height: 1.45; }
@@ -180,3 +181,8 @@ mark.bad { background: var(--bad); } mark.y { background: var(--yellow); } mark.
   .mode-scroll .mk-box::before { top: -10px; height: 10px; }
   .mode-scroll .mk-n { gap: 10px; }
 }
+
+/* questions slide: room for a fifth "Keep going" link; an odd last link spans both columns */
+#questions .links { gap: 8px; }
+#questions .links li { padding: 8px 14px; gap: 2px; }
+#questions .links li:last-child:nth-child(odd) { grid-column: 1 / -1; }

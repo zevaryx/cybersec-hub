@@ -431,14 +431,14 @@
 <section class="slide" id="password-hashing" data-part="2" data-num="14">
   <header class="slide-head"><p class="eyebrow">// HASHING 05</p><h2>Hashing methods for storing passwords</h2></header>
   <div class="slide-body stack">
-    <div class="table-wrap"><table class="grid-table" id="slow-table">
+    <div class="table-wrap"><table class="grid-table stack-sm" id="slow-table">
       <thead><tr><th>Method</th><th>How it slows attackers</th><th>Recommended setting</th><th>Verdict</th><th>On this device</th></tr></thead>
       <tbody>
-        <tr><th>SHA-256 / MD5</th><td>It doesn't: it is built to be fast</td><td>Never use alone for passwords</td><td><span class="tag tag-bad">Avoid</span></td><td data-bench="sha256">–</td></tr>
-        <tr><th>PBKDF2</th><td>Repeats the hash many times</td><td>600,000+ repeats (HMAC-SHA256)</td><td><span class="tag tag-y">Okay</span></td><td data-bench="pbkdf2">–</td></tr>
-        <tr><th>bcrypt</th><td>Deliberately slow; each +1 doubles the work</td><td>cost 10 or higher; 72-byte password limit</td><td><span class="tag tag-ok">Good</span></td><td data-bench="bcrypt">–</td></tr>
-        <tr><th>scrypt</th><td>Needs lots of memory for each guess</td><td>Use your library's recommended settings</td><td><span class="tag tag-ok">Good</span></td><td data-bench="scrypt">–</td></tr>
-        <tr><th>Argon2id</th><td>Needs lots of memory and time</td><td>at least 19 MiB, 2 passes, 1 thread</td><td><span class="tag tag-c">Best</span></td><td data-bench="argon2">–</td></tr>
+        <tr><th>SHA-256 / MD5</th><td data-label="How it slows attackers">It doesn't: it is built to be fast</td><td data-label="Recommended setting">Never use alone for passwords</td><td data-label="Verdict"><span class="tag tag-bad">Avoid</span></td><td data-label="On this device" data-bench="sha256">–</td></tr>
+        <tr><th>PBKDF2</th><td data-label="How it slows attackers">Repeats the hash many times</td><td data-label="Recommended setting">600,000+ repeats (HMAC-SHA256)</td><td data-label="Verdict"><span class="tag tag-y">Okay</span></td><td data-label="On this device" data-bench="pbkdf2">–</td></tr>
+        <tr><th>bcrypt</th><td data-label="How it slows attackers">Deliberately slow; each +1 doubles the work</td><td data-label="Recommended setting">cost 10 or higher; 72-byte password limit</td><td data-label="Verdict"><span class="tag tag-ok">Good</span></td><td data-label="On this device" data-bench="bcrypt">–</td></tr>
+        <tr><th>scrypt</th><td data-label="How it slows attackers">Needs lots of memory for each guess</td><td data-label="Recommended setting">Use your library's recommended settings</td><td data-label="Verdict"><span class="tag tag-ok">Good</span></td><td data-label="On this device" data-bench="scrypt">–</td></tr>
+        <tr><th>Argon2id</th><td data-label="How it slows attackers">Needs lots of memory and time</td><td data-label="Recommended setting">at least 19 MiB, 2 passes, 1 thread</td><td data-label="Verdict"><span class="tag tag-c">Best</span></td><td data-label="On this device" data-bench="argon2">–</td></tr>
       </tbody>
     </table></div>
     <div class="controls"><button type="button" class="btn" id="bench-run">Time them on this device</button><span class="note" id="bench-status"></span></div>
@@ -631,14 +631,14 @@ make t passes over it</pre><span>Needs lots of memory for every guess, so graphi
       <div class="card"><b>CBC: chain each block to the last</b><div class="chain chain-sm"><span>P1 ⊕ IV</span><i></i><span class="hot">E<sub>K</sub></span><i></i><span>C1</span><i></i><span>P2 ⊕ C1</span><i></i><span class="hot">E<sub>K</sub></span></div><span>Each block is mixed with the previous encrypted block first. The first block uses a random starting value (IV).</span></div>
       <div class="card"><b>CTR / GCM: encrypt a counter</b><div class="chain chain-sm"><span>nonce ‖ ctr</span><i></i><span class="hot c">E<sub>K</sub></span><i></i><span>⊕ P<sub>i</sub></span><i></i><span>C<sub>i</sub></span></div><span>A counter is encrypted to make a scrambled stream that is combined with the message. GCM also adds a tamper check.</span></div>
     </div>
-    <div class="table-wrap"><table class="grid-table">
+    <div class="table-wrap"><table class="grid-table stack-sm" id="modes-table">
       <thead><tr><th>Mode</th><th>Parallel (fast)?</th><th>Needs IV / nonce?</th><th>Tamper check?</th><th>Verdict</th></tr></thead>
       <tbody>
-        <tr><th>ECB</th><td>Yes</td><td>No</td><td>No</td><td><span class="tag tag-bad">Never use: leaks patterns</span></td></tr>
-        <tr><th>CBC</th><td>No (decrypting: yes)</td><td>Yes: random IV</td><td>No</td><td><span class="tag tag-y">Old; needs a separate check</span></td></tr>
-        <tr><th>CTR</th><td>Yes</td><td>Yes: unique nonce</td><td>No</td><td><span class="tag tag-y">OK, but add a tamper check</span></td></tr>
-        <tr><th>GCM</th><td>Yes</td><td>Yes: unique nonce</td><td>Yes</td><td><span class="tag tag-c">Recommended default</span></td></tr>
-        <tr><th>XTS</th><td>Yes</td><td>Yes: sector number</td><td>No</td><td><span class="tag">Only for disk encryption</span></td></tr>
+        <tr><th>ECB</th><td data-label="Parallel (fast)?">Yes</td><td data-label="Needs IV / nonce?">No</td><td data-label="Tamper check?">No</td><td data-label="Verdict"><span class="tag tag-bad">Never use: leaks patterns</span></td></tr>
+        <tr><th>CBC</th><td data-label="Parallel (fast)?">No (decrypting: yes)</td><td data-label="Needs IV / nonce?">Yes: random IV</td><td data-label="Tamper check?">No</td><td data-label="Verdict"><span class="tag tag-y">Old; needs a separate check</span></td></tr>
+        <tr><th>CTR</th><td data-label="Parallel (fast)?">Yes</td><td data-label="Needs IV / nonce?">Yes: unique nonce</td><td data-label="Tamper check?">No</td><td data-label="Verdict"><span class="tag tag-y">OK, but add a tamper check</span></td></tr>
+        <tr><th>GCM</th><td data-label="Parallel (fast)?">Yes</td><td data-label="Needs IV / nonce?">Yes: unique nonce</td><td data-label="Tamper check?">Yes</td><td data-label="Verdict"><span class="tag tag-c">Recommended default</span></td></tr>
+        <tr><th>XTS</th><td data-label="Parallel (fast)?">Yes</td><td data-label="Needs IV / nonce?">Yes: sector number</td><td data-label="Tamper check?">No</td><td data-label="Verdict"><span class="tag">Only for disk encryption</span></td></tr>
       </tbody>
     </table></div>
   </div>
@@ -762,14 +762,14 @@ make t passes over it</pre><span>Needs lots of memory for every guess, so graphi
   <div class="slide-body cols-2">
     <div class="stack">
       <div class="vs"><b>RSA</b><span>Hard problem: factoring a huge number</span><span>Simple idea, supported everywhere</span><span>Large keys (2048 to 3072 bits), slow to generate</span><span>Keys must keep growing as attacks improve</span></div>
-      <div class="vs vs-c"><b>ECC</b><span>Hard problem: reversing curve point math</span><span>Small, fast keys: 256 bits is about as strong as RSA-3072</span><span>Great for phones, IoT devices and web connections</span><span>Easy to get wrong: bad curves, reused random numbers</span></div>
+      <div class="vs vs-c"><b>ECC</b><span>Hard problem: reversing curve point math</span><span>Small, fast keys: 256 bits is about as strong as RSA-3072, by publicly known attacks</span><span>Great for phones, IoT devices and web connections</span><span>Easy to get wrong: bad curves, reused random numbers</span></div>
     </div>
     <div class="stack">
       <h3>Key size for the same strength (NIST)</h3>
       <div class="keybars" id="keybars"></div>
     </div>
   </div>
-  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>RSA rests on factoring a huge number. ECC rests on reversing curve maths.</span></li><li><b class="show">Show</b><span>The chart: for the same strength, ECC keys are far smaller. 256-bit ECC is about as strong as 3072-bit RSA.</span></li><li><b class="say">Say</b><span>That&#x27;s why phones and websites prefer ECC, though it&#x27;s easier to get wrong: bad curves, reused random numbers.</span></li></ul></div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>RSA rests on factoring a huge number. ECC rests on reversing curve maths.</span></li><li><b class="show">Show</b><span>The chart: for the same strength, ECC keys are far smaller. 256-bit ECC is about as strong as 3072-bit RSA.</span></li><li><b class="say">Say</b><span>That&#x27;s why phones and websites prefer ECC, though it&#x27;s easier to get wrong: bad curves, reused random numbers.</span></li><li><b class="tip">Tip</b><span>If asked about the news: in December 2026 the NSA flagged elliptic curves other than P-384 and P-521 for replacement, after AI companies disclosed discoveries it hasn't described. Nobody official has said 256-bit curves are broken; the comparison here is for publicly known attacks. Part 5 covers it.</span></li></ul></div>
 </section>
 
 <!-- ======================================================================= 27 RSA -->
@@ -892,11 +892,11 @@ make t passes over it</pre><span>Needs lots of memory for every guess, so graphi
     <p class="note" id="ecdh-result"></p>
     <div class="cards-3">
       <div class="card"><b>Fresh keys</b><span>Using fresh keys each time (ECDHE) keeps old messages safe even if a key leaks later.</span></div>
-      <div class="card"><b>Curves to use</b><span>X25519 / Ed25519, or NIST P-256 and P-384, are common, trusted choices.</span></div>
+      <div class="card"><b>Curves to use</b><span>X25519 and P-256 are the most common. Since December 2026, prefer the hybrid X25519MLKEM768 (Part 5), or P-384 where you can&#x27;t.</span></div>
       <div class="card card-bad"><b>Known pitfall</b><span>Reusing the random number in an ECDSA signature leaks the private key (Sony PS3 hack). Shown two slides on.</span></div>
     </div>
   </div>
-  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>The same idea with a curve. Alice sends A = a·G, Bob sends B = b·G.</span></li><li><b class="show">Show</b><span>Press &quot;New toy secrets&quot;: both compute the same point, (ab)·G.</span></li><li><b class="show">Show</b><span>Press &quot;Run it on NIST P-256&quot;: the real curve with 256-bit secrets agrees too, in milliseconds.</span></li><li><b class="say">Say</b><span>Use fresh keys each time (ECDHE), so a later leak can&#x27;t unlock old messages.</span></li></ul></div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>The same idea with a curve. Alice sends A = a·G, Bob sends B = b·G.</span></li><li><b class="show">Show</b><span>Press &quot;New toy secrets&quot;: both compute the same point, (ab)·G.</span></li><li><b class="show">Show</b><span>Press &quot;Run it on NIST P-256&quot;: the real curve with 256-bit secrets agrees too, in milliseconds.</span></li><li><b class="say">Say</b><span>Use fresh keys each time (ECDHE), so a later leak can&#x27;t unlock old messages.</span></li><li><b class="say">Say</b><span>On the curves card: in December 2026 the NSA told organisations to flag "elliptic curves other than P-384 or P-521" and move to post-quantum, citing undisclosed discoveries by AI companies. Which curves are affected hasn't been said officially; cryptographers suspect the 256-bit ones. Hence the hybrid, and P-384 as Mozilla&#x27;s fallback. P-256 is still fine for this demo: it&#x27;s teaching code.</span></li></ul></div>
 </section>
 
 <!-- ======================================================================= 31 SIGNATURES -->
@@ -963,7 +963,7 @@ make t passes over it</pre><span>Needs lots of memory for every guess, so graphi
 Or try a real one.</pre>
     </div>
   </div>
-  <div class="notes"><p class="time">~3 min</p><ul><li><b class="say">Say</b><span>Signatures have a big everyday use: passkeys, which replace passwords.</span></li><li><b class="show">Show</b><span>Press 1. Your device makes a key pair just for this site. The bank stores only the public key.</span></li><li><b class="show">Show</b><span>Press 2. The bank sends a random challenge, your device signs it, and the bank checks it with the public key. No password is sent or stored.</span></li><li><b class="show">Show</b><span>Press 3. A look-alike site relays the challenge, but your device has no passkey for it. Even if tricked, the signature names the fake site, so the real bank rejects it.</span></li><li><b class="tip">Tip</b><span>Optional: "Create a real passkey" makes a genuine one with your OS prompt (fingerprint, face or PIN). Press it again to log in: the screen shows the signed origin and challenge, and the talk&#x27;s own P-256 code checks the signature. Rehearse it first, and delete "Crypto 101 demo" from your password manager afterwards.</span></li><li><b class="ask">Ask</b><span>Compare with Part 2: what does an attacker get from a leaked database now? <em>Answer: Only public keys. They can check signatures but can&#x27;t make them, so there&#x27;s nothing to crack.</em></span></li><li><b class="next">Next</b><span>&quot;Time for the last checkpoint.&quot;</span></li></ul></div>
+  <div class="notes"><p class="time">~3 min</p><ul><li><b class="say">Say</b><span>Signatures have a big everyday use: passkeys, which replace passwords.</span></li><li><b class="show">Show</b><span>Press 1. Your device makes a key pair just for this site. The bank stores only the public key.</span></li><li><b class="show">Show</b><span>Press 2. The bank sends a random challenge, your device signs it, and the bank checks it with the public key. No password is sent or stored.</span></li><li><b class="show">Show</b><span>Press 3. A look-alike site relays the challenge, but your device has no passkey for it. Even if tricked, the signature names the fake site, so the real bank rejects it.</span></li><li><b class="tip">Tip</b><span>Optional: "Create a real passkey" makes a genuine one with your OS prompt (fingerprint, face or PIN). Press it again to log in: the screen shows the signed origin and challenge, and the talk&#x27;s own P-256 code checks the signature. Rehearse it first, and delete "Crypto 101 demo" from your password manager afterwards.</span></li><li><b class="tip">Tip</b><span>If asked: most passkeys use P-256, one of the curves the NSA&#x27;s December 2026 advisory flags, and there are no post-quantum passkeys yet. Keep using them: they still beat passwords by a long way.</span></li><li><b class="ask">Ask</b><span>Compare with Part 2: what does an attacker get from a leaked database now? <em>Answer: Only public keys. They can check signatures but can&#x27;t make them, so there&#x27;s nothing to crack.</em></span></li><li><b class="next">Next</b><span>&quot;Time for the last checkpoint.&quot;</span></li></ul></div>
 </section>
 
 <!-- ======================================================================= 32 CHECKPOINT 4 -->
@@ -992,7 +992,7 @@ Or try a real one.</pre>
             <tr><th>SHA-256</th><td>Grover helps very little</td><td><span class="tag tag-ok">Still fine</span></td></tr>
           </tbody>
         </table></div>
-        <p class="note">Browsers already combine today's key exchange (X25519) with ML-KEM for protection now.</p>
+        <p class="note">Browsers already combine today's key exchange (X25519) with ML-KEM. In December 2026 the NSA urged everyone to move now, citing undisclosed AI-lab discoveries about "some cryptography currently in use" (<a href="../../news/breaking/ecc-break/">the story</a>).</p>
       </div>
       <div class="std-grid">
         <div><b>ML-KEM</b><small>FIPS 203</small><span>Key exchange, from CRYSTALS-Kyber</span></div>
@@ -1002,7 +1002,7 @@ Or try a real one.</pre>
       </div>
     </div>
   </div>
-  <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>A large quantum computer could run Shor&#x27;s algorithm, which breaks RSA and ECC.</span></li><li><b class="say">Say</b><span>Symmetric crypto survives: Grover&#x27;s algorithm only halves key strength, so use AES-256.</span></li><li><b class="say">Say</b><span>&quot;Harvest now, decrypt later&quot;: traffic recorded today could be decrypted years from now. That&#x27;s why the switch is already happening.</span></li><li><b class="say">Say</b><span>NIST&#x27;s new standards: ML-KEM for key exchange, ML-DSA and SLH-DSA for signatures. Browsers already pair X25519 with ML-KEM.</span></li></ul></div>
+  <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>A large quantum computer could run Shor&#x27;s algorithm, which breaks RSA and ECC.</span></li><li><b class="say">Say</b><span>Symmetric crypto survives: Grover&#x27;s algorithm only halves key strength, so use AES-256.</span></li><li><b class="say">Say</b><span>&quot;Harvest now, decrypt later&quot;: traffic recorded today could be decrypted years from now. That&#x27;s why the switch is already happening.</span></li><li><b class="say">Say</b><span>NIST&#x27;s new standards: ML-KEM for key exchange, ML-DSA and SLH-DSA for signatures. Browsers already pair X25519 with ML-KEM.</span></li><li><b class="say">Say</b><span>And a second reason since December 2026. The NSA, CISA and the White House&#x27;s cyber office said AI companies "have disclosed discoveries that impact the security of some cryptography currently in use", and urged an immediate move to post-quantum. They haven&#x27;t said which algorithms; cryptographers suspect the 256-bit elliptic curves, but that&#x27;s inference. They also say it&#x27;s not "an immediate and widespread threat", and a former NSA official calls it "not a tactical emergency". The fix is the same one: the hybrid your browser already uses. NIST says it "remains confident" in ML-KEM and ML-DSA.</span></li><li><b class="tip">Check</b><span>December 2026 facts: the hub&#x27;s breaking story (ecc-break), which read the NSA press release, the joint statement, the advisory and NIST&#x27;s statement in full.</span></li></ul></div>
 </section>
 
 <!-- ======================================================================= 34 LATTICES -->
@@ -1083,13 +1083,13 @@ Or try a real one.</pre>
       <div><dt>Issued to</dt><dd>The site's name. It must match the address bar.</dd><small>Authentication</small></div>
       <div><dt>Issued by</dt><dd>The certificate authority (CA) that vouches for it.</dd><small>Part 4 · signatures</small></div>
       <div><dt>Valid from / to</dt><dd>Usually a few months; sites renew automatically.</dd><small>Expired = browser warning</small></div>
-      <div><dt>Public key</dt><dd>The site's key: ECDSA P-256 or RSA 2048+.</dd><small>Part 4 · RSA and ECC</small></div>
+      <div><dt>Public key</dt><dd>The site's key: ECDSA or RSA.</dd><small>Part 4 · RSA and ECC</small></div>
       <div><dt>Signature</dt><dd>The CA's signature over a hash of everything above.</dd><small>Parts 2 and 4</small></div>
       <div><dt>Fingerprint</dt><dd>A SHA-256 hash of the whole certificate.</dd><small>Part 2 · hashing</small></div>
       <div><dt>The file itself</dt><dd>Usually stored as Base64 text between BEGIN and END lines (PEM).</dd><small>Part 1 · encoding</small></div>
     </dl>
   </div>
-  <div class="notes"><p class="time">~3 min</p><ul><li><b class="show">Show</b><span>Open this page&#x27;s certificate in your own browser, live, using the steps on the left. Invite people with laptops to do the same.</span></li><li><b class="say">Say</b><span>Walk the fields on the right: who it&#x27;s for, who signed it, the dates, the public key, the CA&#x27;s signature, the fingerprint. Each one comes from an earlier part of the talk.</span></li><li><b class="say">Say</b><span>The chain: a root CA built into your browser signs an intermediate, which signs the site. Your browser checks every signature.</span></li><li><b class="ask">Ask</b><span>What happens if the certificate is for a different name, or has expired? <em>Answer: The browser shows a full-page warning. Don&#x27;t click through it.</em></span></li><li><b class="next">Next</b><span>&quot;The website hides your data from the network. What about from the server itself?&quot;</span></li></ul></div>
+  <div class="notes"><p class="time">~3 min</p><ul><li><b class="show">Show</b><span>Open this page&#x27;s certificate in your own browser, live, using the steps on the left. Invite people with laptops to do the same.</span></li><li><b class="say">Say</b><span>Walk the fields on the right: who it&#x27;s for, who signed it, the dates, the public key, the CA&#x27;s signature, the fingerprint. Each one comes from an earlier part of the talk.</span></li><li><b class="say">Say</b><span>The chain: a root CA built into your browser signs an intermediate, which signs the site. Your browser checks every signature.</span></li><li><b class="say">Say</b><span>Look at the key types while you&#x27;re there. Many sites still use ECDSA P-256 or RSA-2048. Since December 2026 Let&#x27;s Encrypt recommends P-384 or RSA-3072, and Chrome and Edge will stop trusting certificate authorities whose own key is ECDSA P-256 by 15 March 2027. If the intermediate in your chain shows P-256, that site needs a new certificate.</span></li><li><b class="ask">Ask</b><span>What happens if the certificate is for a different name, or has expired? <em>Answer: The browser shows a full-page warning. Don&#x27;t click through it.</em></span></li><li><b class="next">Next</b><span>&quot;The website hides your data from the network. What about from the server itself?&quot;</span></li></ul></div>
 </section>
 
 <!-- ======================================================================= E2EE -->
@@ -1120,9 +1120,9 @@ Or try a real one.</pre>
     <div><b>Hash is not encrypt</b><span>A hash is a one-way fingerprint. Encryption is reversible with the key.</span></div>
     <div><b>Store passwords properly</b><span>Drop MD5 and SHA-1. Use Argon2id or bcrypt with a unique salt, plus a pepper.</span></div>
     <div><b>Use AES-256-GCM</b><span>It detects tampering. Never use ECB, and never reuse a nonce.</span></div>
-    <div><b>Asymmetric for keys</b><span>Use RSA (2048+ bits, with padding) or ECC to share keys and sign.</span></div>
+    <div><b>Asymmetric for keys</b><span>Share keys with hybrid ML-KEM. Sign with RSA-3072+ or P-384 until ML-DSA is ready.</span></div>
     <div><b>Built on hard puzzles</b><span>RSA, ECC and post-quantum schemes each rest on a puzzle that is easy one way and hopeless to reverse.</span></div>
-    <div><b>Plan for quantum</b><span>List where you use crypto, be ready to swap it, try hybrid ML-KEM, and prefer AES-256.</span></div>
+    <div><b>Go post-quantum</b><span>Move now: list where you use crypto, turn on hybrid ML-KEM, be ready to swap, prefer AES-256.</span></div>
   </div>
   <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Read the six cards quickly.</span></li><li><b class="ask">Ask</b><span>Have each table name the one takeaway they&#x27;ll remember. <em>Answer: Any of the six.</em></span></li></ul></div>
 </section>
@@ -1149,7 +1149,7 @@ Or try a real one.</pre>
         <li><b>Serious Cryptography</b><span>A book by Jean-Philippe Aumasson on how modern crypto works.</span></li>
       </ul>
       <p class="credit-big">Made by <a href="https://github.com/zevaryx" target="_blank" rel="noopener">zevaryx</a>. Free to reuse for your own talk: the source is at <a href="https://github.com/zevaryx/cybersec-hub" target="_blank" rel="noopener">github.com/zevaryx/cybersec-hub</a> (MIT licence).</p>
-      <p class="fine">Educational only: the ciphers here are written from scratch to show each step. Real software should use the Web Crypto API or a vetted library. Everything runs in your browser; nothing you type is sent anywhere. Password-hash timings use <a href="https://github.com/Daninet/hash-wasm" target="_blank" rel="noopener">hash-wasm</a> (MIT).</p>
+      <p class="fine">Educational only: the ciphers here are written from scratch to show each step. Real software should use the Web Crypto API or a vetted library. Everything runs in your browser; nothing you type is sent anywhere. Post-quantum facts checked 4 December 2026. Password-hash timings use <a href="https://github.com/Daninet/hash-wasm" target="_blank" rel="noopener">hash-wasm</a> (MIT).</p>
     </div>
   </div>
   <div class="notes"><p class="time">~2 min or more</p><ul><li><b class="say">Say</b><span>Open the floor. Anything from today, or anything they were too shy to ask earlier.</span></li><li><b class="tip">Tip</b><span>Press O to jump to any slide, or rerun a demo on request.</span></li><li><b class="say">Say</b><span>Point at the QR codes: the left one keeps the deck, with every demo, online. The right one opens GitHub Discussions for questions after the talk, or they can email.</span></li><li><b class="say">Say</b><span>The resources on the right go further.</span></li></ul></div>

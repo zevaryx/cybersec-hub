@@ -39,7 +39,7 @@
   }
 
   // =========================================================================== the title terminal: where does it stand today?
-  // Wording follows the RFCs and advisories named in "src"; checked 9 November 2026.
+  // Wording follows the RFCs and advisories named in "src"; checked 9 November 2026, curve and post-quantum rows 4 December 2026.
   const STATUS = [
     { id: "sslv2", names: ["ssl 2.0", "sslv2", "ssl2", "ssl 2"], label: "SSL 2.0", verdict: "Prohibited", tone: "bad", when: "March 2011",
       why: "RFC 6176 requires that TLS clients and servers never negotiate SSL 2.0. DROWN (2016) showed that merely supporting it endangers servers that share a key.", src: "RFC 6176; drownattack.com" },
@@ -47,8 +47,8 @@
       why: "RFC 7568 requires that SSLv3 not be used, after POODLE (2014). The RFC also prohibits falling back to it.", src: "RFC 7568" },
     { id: "tls10", names: ["tls 1.0", "tls1.0", "tls 10", "tls10", "tls 1.1", "tls1.1", "tls 11", "tls11", "tls 1", "tls"], label: "TLS 1.0 and 1.1", verdict: "Deprecated", tone: "bad", when: "March 2021",
       why: "RFC 8996 formally deprecates them and moves them to Historic. RFC 9325 (2022) says implementations must not negotiate them.", src: "RFC 8996; RFC 9325" },
-    { id: "tls12", names: ["tls 1.2", "tls1.2", "tls 12", "tls12"], label: "TLS 1.2", verdict: "Still fine, with care", tone: "ok", when: "RFC 9325, 2022",
-      why: "RFC 9325 recommends supporting TLS 1.2 and 1.3, with forward secrecy and AEAD cipher suites, and none of the legacy items on this list.", src: "RFC 9325" },
+    { id: "tls12", names: ["tls 1.2", "tls1.2", "tls 12", "tls12"], label: "TLS 1.2", verdict: "Only where 1.3 isn't possible", tone: "y", when: "NSA advisory, December 2026",
+      why: "RFC 9325 (2022) allows it with forward secrecy and AEAD cipher suites. The NSA's December 2026 advisory says move to TLS 1.3, where hybrid post-quantum key exchange lives, and use TLS 1.2 only where 1.3 isn't possible. Without a hybrid, Mozilla recommends P-384 key exchange.", src: "RFC 9325; NSA PP-26-4956; Mozilla" },
     { id: "tls13", names: ["tls 1.3", "tls1.3", "tls 13", "tls13"], label: "TLS 1.3", verdict: "Current", tone: "ok", when: "August 2018",
       why: "RFC 8446. It removed static RSA and Diffie-Hellman suites, compression and every non-AEAD cipher, and added a downgrade sentinel in the server's random value.", src: "RFC 8446" },
     { id: "rc4", names: ["rc4"], label: "RC4 in TLS", verdict: "Prohibited", tone: "bad", when: "February 2015",
@@ -71,6 +71,14 @@
       why: "The Fluhrer, Mantin and Shamir attack on RC4's key scheduling (2001) was turned into a practical WEP key recovery the same year. WPA (2003) and WPA2 (2004) replaced it.", src: "Fluhrer, Mantin, Shamir 2001; Stubblefield, Ioannidis, Rubin 2001; Wi-Fi Alliance history (sources differ on exact dates)" },
     { id: "dualec", names: ["dual_ec", "dual ec", "dual_ec_drbg", "dualec", "dual ec drbg"], label: "Dual_EC_DRBG", verdict: "Withdrawn", tone: "bad", when: "2013 to 2015",
       why: "NIST's September 2013 bulletin recommended that it no longer be used; SP 800-90A Rev. 1 (June 2015) formally withdraws it.", src: "NIST SP 800-90 historical information; NIST SP 800-90A Rev. 1" },
+    { id: "ecc256", names: ["p-256", "p256", "p 256", "secp256r1", "prime256v1", "x25519", "curve25519", "ed25519", "eddsa", "es256"], label: "256-bit elliptic curves (P-256, X25519, Ed25519)", verdict: "Flagged: plan to move off", tone: "y", when: "December 2026",
+      why: "The NSA's advisory lists elliptic curves other than P-384 or P-521, and EdDSA, for replacement, after AI companies disclosed discoveries affecting \"some cryptography currently in use\". No algorithm is officially named, and the US agencies say it's not \"an immediate and widespread threat\". Chrome and Edge plan to stop trusting P-256 CA keys from 15 March 2027. For key exchange, use the hybrid X25519MLKEM768.", src: "NSA advisory PP-26-4956; ONCD/NSA/CISA joint statement; Chrome; Microsoft Edge" },
+    { id: "stopgap", names: ["p-384", "p384", "p 384", "secp384r1", "rsa-3072", "rsa 3072", "rsa3072", "rsa-4096", "rsa 4096", "rsa4096"], label: "P-384 and RSA-3072 or larger", verdict: "Approved stopgap", tone: "ok", when: "CNSA 1.0",
+      why: "The NSA's December 2026 advisory names RSA-3072 and P-384 as the base size for roots while you move to post-quantum. Let's Encrypt now recommends P-384 or RSA-3072 certificates. Plan beyond them: post-quantum is the destination.", src: "NSA advisory PP-26-4956; Let's Encrypt" },
+    { id: "rsa2048", names: ["rsa-2048", "rsa 2048", "rsa2048", "rsa"], label: "RSA-2048", verdict: "Legacy only", tone: "y", when: "December 2026",
+      why: "The NSA advisory's footnote: \"2K may be required for legacy support in certain instances.\" Otherwise use RSA-3072 or larger, or post-quantum.", src: "NSA advisory PP-26-4956" },
+    { id: "pqc", names: ["ml-kem", "mlkem", "ml kem", "ml-dsa", "mldsa", "ml dsa", "kyber", "dilithium", "pqc", "post-quantum", "post quantum", "x25519mlkem768"], label: "ML-KEM and ML-DSA (post-quantum)", verdict: "Current: the destination", tone: "ok", when: "NIST FIPS 203 and 204",
+      why: "NIST's post-quantum standards for key exchange and signatures. On 3 December 2026 NIST said it \"remains confident\" in them; the NSA's advisory says move to them now. Hybrids such as X25519MLKEM768 pair one with a classical curve.", src: "NIST statement, 3 Dec 2026; NSA advisory PP-26-4956" },
     { id: "gcm", names: ["aes-gcm", "aes gcm", "gcm", "chacha20-poly1305", "chacha20", "aead"], label: "AEAD (AES-GCM, ChaCha20-Poly1305)", verdict: "Current", tone: "ok", when: "TLS 1.3 requires it",
       why: "Authenticated encryption is what TLS 1.3 allows. The nonce rules still apply: see Using Crypto Correctly in Code.", src: "RFC 8446" },
   ];
@@ -367,7 +375,7 @@
     flame: { prevent: "Retire MD5 and SHA-1 everywhere, including odd corners, and inventory every CA and key purpose.", detect: "Certificate Transparency and monitoring (these came after 2012) and alerts on unexpected signing certificates.", limit: "Restrict key usage on intermediates, and be ready to revoke trust quickly." },
     poodle: { prevent: "Disable SSL 3.0 and move to AEAD suites; use the fallback signal while you can't.", detect: "Regular scans of your own servers for legacy protocols and cipher suites.", limit: "Forward secrecy and short sessions reduce what one broken session exposes." },
     robot: { prevent: "Disable RSA key exchange (TLS_RSA_*) and patch the TLS stack; answer every failure the same way.", detect: "Test your servers and appliances with published checkers; watch vendor advisories.", limit: "Forward secrecy, so a recorded session can't be decrypted later." },
-    downgrade: { prevent: "Remove export suites and SSLv2; use unique 2048-bit Diffie-Hellman groups or ECDHE; support TLS 1.3.", detect: "Scan for legacy protocols on every service, mail servers and appliances included.", limit: "Never share a private key between a modern server and one that still speaks SSLv2." },
+    downgrade: { prevent: "Remove export suites and SSLv2; use ECDHE (today, with a post-quantum hybrid such as X25519MLKEM768) or Diffie-Hellman groups of 3072 bits or more (CNSA 1.0); support TLS 1.3.", detect: "Scan for legacy protocols on every service, mail servers and appliances included.", limit: "Never share a private key between a modern server and one that still speaks SSLv2." },
     sweet32: { prevent: "Stop negotiating 3DES and Blowfish; prefer 128-bit block ciphers.", detect: "Scan cipher lists, including VPNs and embedded devices.", limit: "Cap the data under one key: renegotiate or reconnect." },
     crime: { prevent: "Don't compress secrets together with attacker-controlled text; turn TLS compression off.", detect: "Review pages that reflect input next to a token, and the compression settings.", limit: "Per-request tokens or masking, and hiding the length." },
     krack: { prevent: "Specify and test state: retransmitted and replayed handshake messages, not only the happy path.", detect: "Inventory Wi-Fi clients and access points so you know what needs patching.", limit: "HTTPS or a VPN over Wi-Fi: a second layer so one broken link isn't everything." },
@@ -375,7 +383,7 @@
   };
 
   const AUDIT = [
-    "I know which library, chip or service generates each of our keys, and which version.",
+    "I know which library, chip or service generates each of our keys, which version, and which algorithm.",
     "Key generation uses the operating system's secure generator, and a test shows two runs give different keys.",
     "When a vendor publishes a key-generation advisory, we can scan our public keys for the pattern.",
     "Our TLS configuration has no SSL 2.0 or 3.0 and no TLS 1.0 or 1.1, and we've checked every service, not just the website.",
