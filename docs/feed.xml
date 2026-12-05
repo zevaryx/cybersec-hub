@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 04 Dec 2026 20:48:00 -0700</lastBuildDate>
+  <lastBuildDate>Sat, 05 Dec 2026 15:06:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-05-1506</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-05-1506</guid>
+    <pubDate>Sat, 05 Dec 2026 15:06:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added four more governments, each read in full: India's CERT-In (a "Critical" advisory telling site operators to check chains for P-256), Singapore's CSA (timelines "remain unchanged"), New Zealand's NCSC ("not advising organisations to take urgent action") and Poland's national migration plan of 3 December, in Polish, which replaces our earlier second-hand line and doesn't itself mention AI. Added the House subcommittee hearing on frontier AI and encryption set for 10 December, and Reuters' report that the White House and AI-accord companies "reiterated" the threat isn't "immediate and widespread".</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-2048</link>
