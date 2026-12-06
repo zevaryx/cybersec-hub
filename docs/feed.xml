@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 05 Dec 2026 17:33:00 -0700</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 13:28:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-06-1328</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-06-1328</guid>
+    <pubDate>Sun, 06 Dec 2026 13:28:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added Chrome's notice to certificate authorities, read in full: the 15 March date "could" move earlier and other algorithms, "including for subscriber certificates", could follow, and 90-day certificates from P-256 CAs issued from 15 December will break before they expire. Google Trust Services, read in full, will revoke all its P-256 intermediates within 90 days and has switched its default to RSA. Added the European Commission ("we share the assessment"), from its own briefing transcript; Bitsight's count of P-256 in new certificates; OpenSSH's unreleased switch of its default key type to P-384, checked in its commits; and, read in full on X, Nadim Kobeissi and Jonas Nick on why the curves look weakened rather than broken, and Chris Krebs's correction of his earlier post.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-05-1733</link>
@@ -126,7 +134,7 @@
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1911</guid>
     <pubDate>Wed, 02 Dec 2026 19:11:00 -0700</pubDate>
     <category>Breaking</category>
-    <description>First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named. The NSA says immediately accelerate the move to post-quantum crypto: OpenAI and Anthropic now confirm their researchers found weaknesses in some cryptography in use, not in the post-quantum standards. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); nine tech companies back it, Chrome and Edge will distrust P-256 certificate authorities from March 2027, NIST promises a faster deprecation timeline, and Mozilla says the advance is in classical cryptanalysis. What's known, what to migrate first.</description>
+    <description>First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named. The NSA says immediately accelerate the move to post-quantum crypto: OpenAI and Anthropic now confirm their researchers found weaknesses in some cryptography in use, not in the post-quantum standards. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); nine tech companies back it, Chrome and Edge will distrust P-256 certificate authorities from March 2027 (Chrome warns it may go further), NIST promises a faster deprecation timeline, and Mozilla says the advance is in classical cryptanalysis. What's known, what to migrate first.</description>
   </item>
   <item>
     <title>Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>
