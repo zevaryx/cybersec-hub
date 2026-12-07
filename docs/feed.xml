@@ -6,8 +6,24 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 06 Dec 2026 13:28:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 10:42:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-07-1042</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-07-1042</guid>
+    <pubDate>Mon, 07 Dec 2026 10:42:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added Reuters' report, read in full via CNBC, that the NSA is weighing security clearances, limits on commercial users and a first look at findings for AI cryptography research, and that Google paused such work in November and Anthropic in October; unnamed sources, labelled reported. Added XDA's finding that Chrome moved its configuration-signing key to a hybrid P-256 and ML-DSA-44 key on 21 November, which we confirmed in Chromium's code review; why is not public. Added Windows' reported 23 February 2027 date for dropping P-256 roots, via CTLogs, and Damien Miller's note that OpenSSH 10.7 is "due within a few weeks". Sam Altman's comment is second-hand, via TNW.</description>
+  </item>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-06-1740</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-06-1740</guid>
+    <pubDate>Sun, 06 Dec 2026 17:40:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added a speculation callout on how much weaker the curves might be: Alfred Menezes's guess of a cube-root attack, about 2^85 operations for P-256 and 2^128 for P-384, and Neil Madden's reading of it ("No. At least not on the basis of the above speculation"), with his advice to move to 384-bit curves or larger as a stopgap. Both read in full; both call it speculation. Added Scott Aaronson's reading of the labs' statement, which he thinks most likely concerns some subset of elliptic-curve cryptography, RSA and Diffie-Hellman, and OpenAI's denial of a P=BQP rumour. No new statements from governments or the signatories since our last update; NIST's revised timeline is still to come.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-06-1328</link>
