@@ -55,7 +55,10 @@ for b in json.loads(m.group(1)):
     entries.sort(key=lambda e: datetime.fromisoformat(e[1]))
     for n, (eid, iso, body) in enumerate(entries):
         last = n == len(entries) - 1
-        st = 'ARCHIVED' if (b['status'] == 'RETIRED' and last) else b.get('feedStatus', b['status'])   # older items keep their status
+        old = b.get('feedStatus', b['status'])   # older items keep their status
+        if 'statusSince' in b and datetime.fromisoformat(iso) >= datetime.fromisoformat(b['statusSince']):
+            old = b['status']                     # entries from the status change on use the new status
+        st = 'ARCHIVED' if (b['status'] == 'RETIRED' and last) else old
         title = f"{st}: {b['title']}" if n == 0 else f"UPDATE · {st}: {b['title']}"
         items.append(dict(title=title, link=f'{url}#{eid}', guid=f'{url}#{eid}', date=datetime.fromisoformat(iso),
                           desc=(text(body) + ' ' + b['summary']) if n == 0 else text(body), cat='Breaking'))

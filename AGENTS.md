@@ -99,6 +99,11 @@ Where these rules conflict with an agent's defaults, these win.
   local time (`TZ=America/Denver date`), in MST.
 - On every update: add an update-log entry, bump "last updated" in the article
   and `updated` in `breaking.js`, rebuild the feed, run the page probe.
+- When updates slow but the story still matters, move it from BREAKING to
+  DEVELOPING: set `status` to DEVELOPING, `feedStatus` to BREAKING and
+  `statusSince` to the ISO time of the log entry that announces the change (so
+  earlier feed items keep their titles), and change the page's banner chip and
+  text ("This story is still developing.").
 - When a story settles: write it up as a standalone story, set the breaking
   entry to RETIRED with `feedStatus` keeping its old status, change the live
   page's banner to ARCHIVED with a link to the article, add a final "Archived"
