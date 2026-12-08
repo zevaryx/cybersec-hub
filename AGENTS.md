@@ -103,7 +103,10 @@ Where these rules conflict with an agent's defaults, these win.
   DEVELOPING: set `status` to DEVELOPING, `feedStatus` to BREAKING and
   `statusSince` to the ISO time of the log entry that announces the change (so
   earlier feed items keep their titles), and change the page's banner chip and
-  text ("This story is still developing.").
+  text ("This story is still developing."). Update the link previews too:
+  "Breaking:" in `<title>`, the description and `og:title`, the `og:image:alt`,
+  and regenerate `og-image.png` with `tools/page-probe/make-og.sh` and the new
+  status, adding a `?v=` to the `og:image` URL so Discord and others refetch it.
 - When a story settles: write it up as a standalone story, set the breaking
   entry to RETIRED with `feedStatus` keeping its old status, change the live
   page's banner to ARCHIVED with a link to the article, add a final "Archived"
