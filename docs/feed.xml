@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 07 Dec 2026 10:42:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 18:52:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-07-1852</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-07-1852</guid>
+    <pubDate>Mon, 07 Dec 2026 18:52:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added Axios co-founder Jim VandeHei's column of 6 December, read in full: the labs haven't cracked encryption but believe they "plausibly COULD if they threw enough compute at it", and the NSA reviews unreleased models "more thoroughly than publicly known"; no named sources, labelled reported. Added Christopher Soghoian's case for letting briefed cryptographers and NIST speak, Nicholas Weaver's reading ("significant but not catastrophic"), Representative Thomas Massie's backdoor claim with the caveat that nothing public supports it, and the labs' line that "systems earn trust by surviving repeated attempts to break them". No new statements from the government or the signatories.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-07-1042</link>
