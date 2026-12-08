@@ -24,7 +24,7 @@ const BREAKING = /*DATA*/[
     "statusSince": "2026-12-08T10:28:00-07:00",
     "title": "NSA: move to post-quantum cryptography now, after AI companies disclose new attacks",
     "url": "news/breaking/ecc-break/",
-    "updated": "2026-12-08 10:28 MST",
+    "updated": "2026-12-08 16:38 MST",
     "summary": "The NSA says immediately accelerate the move to post-quantum crypto: OpenAI and Anthropic now confirm their researchers found weaknesses in some cryptography in use, not in the post-quantum standards. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); nine tech companies back it, Chrome and Edge will distrust P-256 certificate authorities from March 2027 (Chrome warns it may go further), NIST promises a faster deprecation timeline, and Mozilla says the advance is in classical cryptanalysis. What's known, what to migrate first."
   },
   {

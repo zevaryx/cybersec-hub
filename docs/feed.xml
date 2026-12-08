@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 10:28:00 -0700</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 16:38:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-08-1638</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-08-1638</guid>
+    <pubDate>Tue, 08 Dec 2026 16:38:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added the New York Times' report of 7 December, read in full via the Philadelphia Inquirer: unnamed sources say the discoveries "involve a serious mathematical attack on elliptic curve cryptography", found by Anthropic in October and largely replicated by OpenAI in November, and that it "appeared to only affect a weaker version of ECC". Officially, no algorithm has been named. Added Anthropic's Usage Policy change barring Claude from developing new attacks on widely used cryptography, and Microsoft president Brad Smith's call for limits on AI "designed to break encryption", both read in full. The Cryptography Incident Review Group has published nothing since its 30 November statement.</description>
+  </item>
   <item>
     <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-08-1028</link>
