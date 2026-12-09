@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 08 Dec 2026 16:38:00 -0700</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 12:46:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1246</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1246</guid>
+    <pubDate>Wed, 09 Dec 2026 12:46:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>First published. Read in full: Huntress's report with its 9 December update, Field Effect's report, Searchlight Cyber's announcement and full write-up, VulnCheck's analysis, watchTowr's page, Microsoft's advisory, Azure WAF rules and Exchange team post, CISA's KEV entry and NVD's record. GreyNoise, Previdian and Blackpoint numbers are via BleepingComputer. The hunting queries and scripts are ours, written from the published indicators and from what we've seen first-hand on affected servers: attackers printing environment variables, searching config files for API tokens and reading AWS credential files. A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, with hundreds of servers hit. Install the December .NET Framework update, not just the Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic and Sigma, and PowerShell checks.</description>
+  </item>
   <item>
     <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-08-1638</link>

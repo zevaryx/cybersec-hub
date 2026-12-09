@@ -18,6 +18,14 @@
 // is drawn before first paint. An empty list draws nothing and takes no space.
 const BREAKING = /*DATA*/[
   {
+    "id": "nemesiis",
+    "status": "BREAKING",
+    "title": "NemesIIS: Windows web servers running ASP.NET are being taken over with one request",
+    "url": "news/breaking/nemesiis/",
+    "updated": "2026-12-09 12:46 MST",
+    "summary": "A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, with hundreds of servers hit. Install the December .NET Framework update, not just the Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic and Sigma, and PowerShell checks."
+  },
+  {
     "id": "ecc-break",
     "status": "DEVELOPING",
     "feedStatus": "BREAKING",

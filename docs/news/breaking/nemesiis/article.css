@@ -1,0 +1,47 @@
+/* nemesiis: page-specific styles, scoped to this article */
+.article-page .short-box.urgent { border-left-color: var(--bad); box-shadow: inset 4px 0 0 var(--bad); }
+.article-page .short-box.urgent h2 { color: var(--bad); }
+
+.article-page ol.rules.numbered { list-style: decimal; padding-left: 1.4em; }
+.article-page ol.rules.numbered > li { padding-left: .3em; }
+.article-page ol.rules.numbered > li::before { content: none; }
+
+.article-page tr.row-bad td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
+.article-page .patch-table a[href*="support.microsoft.com"] { white-space: nowrap; }
+.article-page .ioc-table td:first-child { min-width: 6em; white-space: nowrap; }
+.article-page .ioc-table td:nth-child(2) { min-width: 18em; overflow-wrap: anywhere; }
+.article-page .ioc-table code, .article-page .rules code, .article-page p code { overflow-wrap: anywhere; }
+
+/* code blocks: a copy button sits above each one (added by app.js) */
+.article-page .code-wrap { position: relative; margin-bottom: 16px; }
+.article-page .copy-btn {
+  position: absolute; top: 6px; right: 6px; padding: 2px 9px; cursor: pointer;
+  font: 600 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase;
+  color: var(--cyan); background: var(--void); border: 1px solid var(--cyan);
+}
+.article-page .copy-btn:hover, .article-page .copy-btn:focus-visible { color: var(--void); background: var(--cyan); }
+.article-page .code-wrap .code { padding-top: 30px; }
+
+.article-page .checker { display: grid; gap: 8px; max-width: 860px; padding: 14px; border: 1px solid var(--line); background: var(--panel); }
+.article-page .checker label { font: 600 .78rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan); }
+.article-page .checker textarea {
+  width: 100%; min-width: 0; box-sizing: border-box; resize: vertical; padding: 10px;
+  font: .85rem/1.45 var(--mono); color: var(--fg); background: var(--void); border: 1px solid var(--line);
+}
+.article-page .checker textarea:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+.article-page .checker output { display: block; min-height: 1.5em; font: .95rem/1.55 var(--sans, inherit); overflow-wrap: anywhere; }
+.article-page .checker output ul { margin: 6px 0 0; padding-left: 1.2em; }
+.article-page .checker output b { color: var(--fg); }
+.article-page .checker output[data-level="bad"] { color: var(--bad); }
+.article-page .checker output[data-level="mid"] { color: var(--yellow); }
+.article-page .checker output[data-level="ok"] { color: var(--ok); }
+.article-page .checker output[data-level="info"] { color: var(--muted); }
+
+/* timeline: scheduled (future) items get hollow yellow diamonds and yellow badges (cyan already means "reported") */
+.article-page [data-kind="scheduled"] { --k: var(--yellow); }
+.article-page .timeline.future li::before { background: var(--void); border: 2px solid var(--yellow); box-shadow: none; box-sizing: border-box; }
+
+/* phones: let the patch table shrink so the update numbers stay on screen */
+@media (max-width: 700px) {
+  .article-page .patch-table td, .article-page .patch-table th { min-width: 0; padding-left: 6px; padding-right: 6px; }
+}
