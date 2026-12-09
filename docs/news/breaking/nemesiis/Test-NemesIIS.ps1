@@ -200,6 +200,23 @@ foreach ($p in $payloads) {
     Bad "$($p.FullName)  $($p.LastWriteTime)  ($what)"
 }
 if (-not $payloads.Count) { Good 'No svchost.?????.exe in System32, no Public\nvm.exe, no ProgramData\b.bat' }
+# Huntress, second update: whoami output in Temp\KB<digits>.tmp, and a cryptominer as Temp\svchost.exe with nm-helper.exe
+$kbFiles = @(Get-ChildItem -LiteralPath $temp -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^KB\d+\.tmp$' })
+foreach ($k in $kbFiles) {
+    $first = (Get-Content -LiteralPath $k.FullName -TotalCount 1 -ErrorAction SilentlyContinue) -join ''
+    Bad "$($k.FullName)  $($k.LastWriteTime): Huntress saw whoami output saved under this kind of name. First line: '$($first.Substring(0, [Math]::Min(80, $first.Length)))'"
+}
+$miner = @(foreach ($n in 'svchost.exe', 'nm-helper.exe') { $f = Join-Path $temp $n; if (Test-Path -LiteralPath $f) { Get-Item -LiteralPath $f -Force } })
+foreach ($m in $miner) { Bad "$($m.FullName)  $($m.LastWriteTime): Huntress saw a cryptominer under this name. The real svchost.exe only runs from System32." }
+$payloads += $kbFiles + $miner
+if (-not ($kbFiles.Count + $miner.Count)) { Good "No KB<digits>.tmp output files, svchost.exe or nm-helper.exe in $temp" }
+foreach ($c in 'C:\cygwin', 'C:\cygwin64') {
+    if (Test-Path -LiteralPath $c) {
+        $ci = Get-Item -LiteralPath $c -Force
+        if ($ci.CreationTime -ge $Since) { Bad "$c was created $($ci.CreationTime). Huntress saw attackers install Cygwin." }
+        else { Info "$c exists (created $($ci.CreationTime), before $($Since.ToString('d MMM'))): probably yours." }
+    }
+}
 # Rapid7 saw attackers read the auto-generated machine key from here, to get back in after a patch.
 $autoKeys = 'HKLM:\SOFTWARE\Microsoft\ASP.NET\4.0.30319.0\AutoGenKeys'
 if (Test-Path -LiteralPath $autoKeys) {
@@ -260,6 +277,8 @@ $found = 0
 $stagerHits = 0
 # Bitdefender and Rapid7: the stager's script name, its PowerShell switches, and its encoded opening ("<# Validate cluster")
 $stager = 'Wmdrb|-OutPutFormat\s+Text\s+-Encod|PAAjACAAVgBhAGwAaQBkAGEAdABlACAAYwBsAHUAcwB0AGUAcgAg'
+# Huntress's second update: tools seen after exploitation, from any parent
+$later = 'Invoke-ConPtyShell|\\Temp\\svchost\.exe|nm-helper\.exe|\\Temp\\KB\d+\.tmp'
 $start = @($Since, $LoaderSince) | Sort-Object | Select-Object -First 1
 $sources = @(
     @{ Log = 'Security'; Id = 4688; Parent = 'ParentProcessName'; Child = 'NewProcessName'; Cmd = 'CommandLine' },
@@ -282,6 +301,11 @@ foreach ($src in $sources) {
             if ($stagerHits -le 25) { Bad "$($e.TimeCreated)  Cobalt Strike stager (Bitdefender, Rapid7), started by $(Split-Path -Leaf ([string]$data[$src.Parent])): $($data[$src.Cmd])" }
             continue
         }
+        if (([string]$data[$src.Cmd] + ' ' + [string]$data[$src.Child]) -match $later) {
+            $stagerHits++
+            if ($stagerHits -le 25) { Bad "$($e.TimeCreated)  tool from Huntress's second update ('$($Matches[0])'), started by $(Split-Path -Leaf ([string]$data[$src.Parent])): $($data[$src.Cmd])" }
+            continue
+        }
         if ($e.TimeCreated -lt $Since) { continue }
         if ($data[$src.Parent] -notmatch '\\w3wp\.exe$') { continue }
         $child = Split-Path -Leaf ([string]$data[$src.Child])
@@ -295,7 +319,7 @@ foreach ($src in $sources) {
 }
 if ($found -eq 0) { Good 'No shells or discovery tools started by w3wp.exe in the events available. Check your EDR too: process auditing is often off.' }
 elseif ($found -gt 25) { Warn "$found in all; showing the first 25." }
-if ($stagerHits -eq 0) { Good "No stager command lines in process events since $($LoaderSince.ToString('d MMM'))" }
+if ($stagerHits -eq 0) { Good "No stager or later-tool command lines in process events since $($LoaderSince.ToString('d MMM'))" }
 elseif ($stagerHits -gt 25) { Warn "$stagerHits stager events in all; showing the first 25." }
 
 # PowerShell script block logging (4104) records the script even when it runs only in memory.
@@ -305,7 +329,7 @@ try {
     $sb = @(Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-PowerShell/Operational'; Id = 4104; StartTime = $start } -ErrorAction Stop)
     foreach ($e in $sb) {
         $msg = [string]$e.Message
-        if ($msg -match 'Wmdrb|AmsiUtils|amsiInitFailed|AmsiScanBuffer') {
+        if ($msg -match 'Wmdrb|AmsiUtils|amsiInitFailed|AmsiScanBuffer|Invoke-ConPtyShell') {
             $sbHits++
             if ($sbHits -le 25) { Bad "$($e.TimeCreated)  script block with '$($Matches[0])' (stager name or AMSI tampering), event record $($e.RecordId)" }
         } elseif ($msg -match '<# Validate cluster') {
@@ -345,7 +369,7 @@ elseif ($persist -gt 25) { Warn "$persist in all; showing the first 25." }
 # ------------------------------------------------------------------ 7. Live
 Head '7. Live: connections and processes right now'
 $liveBad = 0
-$iocHostIps = '38.33.129.162', '38.33.135.99', '212.83.162.37', '149.104.111.71'
+$iocHostIps = '38.33.129.162', '38.33.135.99', '212.83.162.37', '149.104.111.71', '129.226.91.205', '38.102.85.181', '45.39.198.18'
 function Test-PublicIP([string]$ip) {
     if ($ip -match '^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0$|::1?$|fe80:|fc|fd)') { return $false }
     return $ip -match '^\d+\.\d+\.\d+\.\d+$|:'
@@ -355,7 +379,10 @@ foreach ($pr in @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue)) 
 foreach ($c in @(Get-NetTCPConnection -ErrorAction SilentlyContinue | Where-Object { $_.State -in 'Established', 'SynSent' })) {
     $pn = if ($procs.ContainsKey([int]$c.OwningProcess)) { $procs[[int]$c.OwningProcess].Name } else { "PID $($c.OwningProcess)" }
     $why = $null
-    if ($c.RemoteAddress -like '38.33.137.*' -or $c.RemoteAddress -in $iocHostIps) { $why = 'a published payload or Cobalt Strike server' }
+    if ($c.RemoteAddress -like '38.33.137.*' -or $c.RemoteAddress -in $iocHostIps) { $why = 'a published payload, shell or Cobalt Strike server' }
+    elseif ($c.RemoteAddress -eq '169.254.169.254' -and $pn -match '^(w3wp|cmd|powershell|pwsh|curl)\.exe$') {
+        Warn "$pn -> 169.254.169.254: the cloud metadata service. Huntress saw attackers ask it for credentials; sites that use a managed identity do this by design."
+    }
     elseif ($c.RemotePort -eq 21053) { $why = 'port 21053, the Cobalt Strike port' }
     elseif ($c.RemotePort -eq 4999 -and $pn -match '^(powershell|pwsh|sqlps)\.exe$') { $why = 'PowerShell on port 4999' }
     elseif ($pn -ieq 'werfault.exe' -and (Test-PublicIP $c.RemoteAddress)) { $why = 'werfault.exe talking to the internet, where Rapid7 says the beacon runs' }
@@ -363,6 +390,10 @@ foreach ($c in @(Get-NetTCPConnection -ErrorAction SilentlyContinue | Where-Obje
 }
 $services = ($procs.Values | Where-Object { $_.Name -ieq 'services.exe' } | Select-Object -First 1).ProcessId
 foreach ($pr in $procs.Values) {
+    if ($pr.ExecutablePath -match '\\Windows\\Temp\\(svchost|nm-helper)\.exe$') {
+        $liveBad++; Bad "$($pr.ExecutablePath) is running (PID $($pr.ProcessId)): Huntress saw a cryptominer under this name. $($pr.CommandLine)"
+        continue
+    }
     if ($pr.Name -ieq 'svchost.exe' -and $pr.CommandLine -match '-k\s+wksvc' -and $pr.ParentProcessId -ne $services) {
         $liveBad++; Bad "svchost.exe -k wksvc (PID $($pr.ProcessId)) started by $(if ($procs.ContainsKey([int]$pr.ParentProcessId)) { $procs[[int]$pr.ParentProcessId].Name } else { "PID $($pr.ParentProcessId)" }), not services.exe: the beacon's 32-bit host"
     } elseif ($pr.Name -ieq 'svchost.exe' -and $pr.ExecutablePath -match '\\SysWOW64\\') {
