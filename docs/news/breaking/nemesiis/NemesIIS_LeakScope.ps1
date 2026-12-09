@@ -17,6 +17,8 @@
     S3  AWS credential files in user and service profiles
     S4  API tokens in recognisable formats (AWS access key IDs, Anthropic, OpenAI,
         Google, Hugging Face, GitHub and Slack) in the same files as S1
+    MK  ASP.NET's auto-generated machine keys, and which app pool each belongs to.
+        Rapid7 saw attackers dump them to get back in after a patch (9 Dec 2026)
     ID  the account each running app pool uses (Huntress saw attackers run whoami)
   It reports where a secret is and how long its value is. It never shows the value.
 
@@ -211,6 +213,60 @@ foreach ($d in $awsDirs) {
     }
 }
 
+# ------------------------------------------------------------------ MK: auto-generated machine keys
+# Rapid7 (9 Dec 2026) saw attackers run "reg query HKLM\SOFTWARE\Microsoft\ASP.NET\4.0.30319.0\AutoGenKeys /s".
+# ASP.NET keeps one auto-generated key per account there, in a subkey named after the account's SID; accounts
+# with a loaded profile keep theirs in HKU\<SID>\Software\Microsoft\ASP.NET\<version> instead. A site that sets
+# its own <machineKey> in web.config doesn't use these (S1 finds those).
+$poolBySid = @{}
+foreach ($p in $pools) {
+    $acct = switch ($p.Type) {
+        'ApplicationPoolIdentity' { "IIS APPPOOL\$($p.Name)" }
+        'SpecificUser' { $p.User }
+        'LocalSystem' { 'NT AUTHORITY\SYSTEM' }
+        'NetworkService' { 'NT AUTHORITY\NETWORK SERVICE' }
+        'LocalService' { 'NT AUTHORITY\LOCAL SERVICE' }
+        default { $null }
+    }
+    if (-not $acct) { continue }
+    try { $psid = ([System.Security.Principal.NTAccount]$acct).Translate([System.Security.Principal.SecurityIdentifier]).Value } catch { continue }
+    if ($poolBySid.ContainsKey($psid)) { $poolBySid[$psid] += ", $($p.Name)" } else { $poolBySid[$psid] = $p.Name }
+}
+function Get-KeyOwner([string]$Sid) {
+    $who = try { ([System.Security.Principal.SecurityIdentifier]$Sid).Translate([System.Security.Principal.NTAccount]).Value } catch { 'unresolved: a deleted app pool or account?' }
+    $use = if ($poolBySid.ContainsKey($Sid)) { "used by app pool(s): $($poolBySid[$Sid])" } else { 'no current app pool runs as this account' }
+    return $who, $use
+}
+function Get-KeyAge($RegKey) {
+    $v = $RegKey.GetValue('AutoGenKeyCreationTime')
+    try {
+        if ($v -is [byte[]] -and $v.Length -ge 8) { $v = [BitConverter]::ToInt64($v, 0) }
+        if ($v -is [long] -or $v -is [int]) { return ', created ' + [DateTime]::FromFileTimeUtc([long]$v).ToString('yyyy-MM-dd HH:mm') + ' UTC' }
+    } catch { }
+    return ''
+}
+$mkFound = 0
+foreach ($ver in '4.0.30319.0', '2.0.50727.0') {
+    foreach ($hive in 'SOFTWARE', 'SOFTWARE\WOW6432Node') {
+        $r = "HKLM:\$hive\Microsoft\ASP.NET\$ver\AutoGenKeys"
+        foreach ($k in @(Get-ChildItem -LiteralPath $r -ErrorAction SilentlyContinue)) {
+            $mkFound++
+            $who, $use = Get-KeyOwner $k.PSChildName
+            Add-Result 'MK' "$r\$($k.PSChildName)" $who "auto-generated machine key, $use$(Get-KeyAge $k) (value not shown)" 'n/a'
+        }
+    }
+}
+foreach ($u in @(Get-ChildItem 'Registry::HKEY_USERS' -ErrorAction SilentlyContinue | Where-Object { $_.PSChildName -match '^S-1-5-' -and $_.PSChildName -notlike '*_Classes' })) {
+    foreach ($ver in '4.0.30319.0', '2.0.50727.0') {
+        $k = Get-Item -LiteralPath "Registry::HKEY_USERS\$($u.PSChildName)\Software\Microsoft\ASP.NET\$ver" -ErrorAction SilentlyContinue
+        if (-not $k -or -not ($k.GetValueNames() -match '^AutoGenKey')) { continue }
+        $mkFound++
+        $who, $use = Get-KeyOwner $u.PSChildName
+        Add-Result 'MK' "HKU\$($u.PSChildName)\Software\Microsoft\ASP.NET\$ver" $who "auto-generated machine key in a loaded profile, $use$(Get-KeyAge $k) (value not shown)" 'n/a'
+    }
+}
+if (-not $mkFound) { $problems.Add('No auto-generated machine keys found. Profiles that are not loaded right now are not checked; S1 lists keys set in config files.') }
+
 # ------------------------------------------------------------------ output
 $name = 'NemesIIS_LeakScope_{0}_{1}.csv' -f $env:COMPUTERNAME, (Get-Date -Format 'yyyyMMdd_HHmm')
 $out = Join-Path $OutDir $name
@@ -220,4 +276,5 @@ Write-Host "Scanned $scanned file(s) under $($roots.Count) site path(s) and the 
 if ($problems.Count) { Write-Host "$($problems.Count) problem(s):" -ForegroundColor Yellow; $problems | ForEach-Object { Write-Host "  $_" } }
 Write-Host "`nSaved: $out" -ForegroundColor Green
 Write-Host 'If this server was exploited: rotate every S2 secret, every S1/S3/S4 secret that a listed account can read,' -ForegroundColor Yellow
-Write-Host 'and everything on a server whose pool runs as SYSTEM. Rotate machine keys after patching, not before.' -ForegroundColor Yellow
+Write-Host 'and everything on a server whose pool runs as SYSTEM. Regenerate every MK machine key, and any set in config files,' -ForegroundColor Yellow
+Write-Host 'after patching, not before: Rapid7 saw attackers steal them to get back in after a patch.' -ForegroundColor Yellow

@@ -6,15 +6,23 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 09 Dec 2026 12:46:00 -0700</lastBuildDate>
+  <lastBuildDate>Wed, 09 Dec 2026 13:50:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1350</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1350</guid>
+    <pubDate>Wed, 09 Dec 2026 13:50:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Attackers have moved past testing. Added Bitdefender's report (attempted Mallox ransomware deployments, a Cobalt Strike campaign from 38.33.137.0/24, a print-spooler escalation, its indicator list and hashes) and Rapid7's (the beacon's settings, and attackers stealing ASP.NET machine keys to get back in after a patch). New indicator rows and checker rules. New queries: the stager from any parent back to 25 November (Bitdefender saw the loader on SQL Servers without IIS), PowerShell script blocks, the beacon in proxy and firewall logs, named pipes, and an iis2bleed log pattern; three new Sigma rules, Suricata rules from Rapid7's beacon settings, and links to Bitdefender's osquery queries. Test-NemesIIS.ps1 now checks payload files and hashes, the stager from any parent, script blocks, new accounts, tasks and services, and live connections and beacon-shaped processes; NemesIIS_LeakScope.ps1 maps ASP.NET's auto-generated machine keys to app pools. The machine-key advice is now: regenerate it if the server was exploited at all. Added the UK NCSC's and Canada's alerts, CERT-EU's advisory with an iis2bleed log pattern, and a link to Kevin Beaumont's Defender queries. Read in full: Bitdefender's advisory and indicator file, Rapid7's post, CERT-EU's and Beazley's advisories, the NCSC and Canadian alerts, Microsoft's advisory data (still "Exploited: No"). We couldn't open the NHS England and Turkish alerts.</description>
+  </item>
   <item>
     <title>BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1246</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1246</guid>
     <pubDate>Wed, 09 Dec 2026 12:46:00 -0700</pubDate>
     <category>Breaking</category>
-    <description>First published. Read in full: Huntress's report with its 9 December update, Field Effect's report, Searchlight Cyber's announcement and full write-up, VulnCheck's analysis, watchTowr's page, Microsoft's advisory, Azure WAF rules and Exchange team post, CISA's KEV entry and NVD's record. GreyNoise, Previdian and Blackpoint numbers are via BleepingComputer. The hunting queries and scripts are ours, written from the published indicators and from what we've seen first-hand on affected servers: attackers printing environment variables, searching config files for API tokens and reading AWS credential files. A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, with hundreds of servers hit. Install the December .NET Framework update, not just the Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic and Sigma, and PowerShell checks.</description>
+    <description>First published. Read in full: Huntress's report with its 9 December update, Field Effect's report, Searchlight Cyber's announcement and full write-up, VulnCheck's analysis, watchTowr's page, Microsoft's advisory, Azure WAF rules and Exchange team post, CISA's KEV entry and NVD's record. GreyNoise, Previdian and Blackpoint numbers are via BleepingComputer. The hunting queries and scripts are ours, written from the published indicators and from what we've seen first-hand on affected servers: attackers printing environment variables, searching config files for API tokens and reading AWS credential files. A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, with hundreds of servers hit, attempted ransomware, Cobalt Strike, and stolen machine keys that survive patching. Install the December .NET Framework update, not just the Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks.</description>
   </item>
   <item>
     <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>

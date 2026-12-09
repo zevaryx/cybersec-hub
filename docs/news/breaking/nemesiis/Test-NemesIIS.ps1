@@ -4,32 +4,48 @@
   and the published signs of exploitation. Read-only; changes nothing.
 
 .DESCRIPTION
-  Five checks, each reported separately:
+  Seven checks, each reported separately:
     1. Patch   - the December 2026 .NET Framework update (Microsoft's KB list) and
                  System.Web.dll builds against Microsoft's fixed build numbers.
     2. Config  - sites that use legacy path handling, which the public exploits rely on.
-    3. Files   - output files and tools named in Huntress's and Field Effect's reports,
-                 and recently changed .aspx/.ashx/.asmx/.config files in each site.
+    3. Files   - output files, tools and payloads named in Huntress's, Field Effect's,
+                 Bitdefender's and Rapid7's reports (including the Mallox ransomware
+                 file names and hashes), ASP.NET auto-generated machine keys, and
+                 recently changed .aspx/.ashx/.asmx/.config files in each site.
     4. Logs    - IIS (W3C) and HTTP.sys (HTTPERR) logs since 8 Dec 2026, matched against
                  Huntress's published request patterns.
     5. Events  - process creation events (Security 4688 and Sysmon 1) where w3wp.exe
-                 started a shell or a discovery tool.
+                 started a shell or a discovery tool, the Cobalt Strike stager from ANY
+                 parent since -LoaderSince (Bitdefender saw it on SQL Servers without IIS
+                 from late November), and PowerShell script blocks (4104) with the
+                 stager's markers or AMSI tampering.
+    6. Persistence - new local accounts (4720), scheduled tasks (4698) and services
+                 (7045) since -Since, for you to review.
+    7. Live    - current connections to the published servers and ports, werfault.exe
+                 with an internet connection, and svchost.exe -k wksvc with the wrong
+                 parent: how a Cobalt Strike beacon running in memory shows up.
   A clean result is not proof of a clean server: logs roll over, auditing may be off,
   and Field Effect has seen payloads that run only in memory.
 
 .PARAMETER Since
   Start of the window for files, logs and events. Default: 8 Dec 2026, the patch date.
 
+.PARAMETER LoaderSince
+  Start of the window for the stager and script-block checks. Default: 25 Nov 2026,
+  before Bitdefender first saw the loader. Reading weeks of 4688 and 4104 events can
+  take several minutes on a busy server.
+
 .NOTES
   Run elevated, in Windows PowerShell 5.1 or PowerShell 7, on each IIS server.
   Source: https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/
-  Patterns: Huntress (9 Dec 2026), Field Effect (9 Dec 2026). Fixed builds: Microsoft's
+  Patterns: Huntress, Field Effect, Bitdefender and Rapid7 (all 9 Dec 2026). Fixed builds: Microsoft's
   Security Update Guide for CVE-2026-142748, revision 2 (9 Dec 2026).
 #>
 #Requires -RunAsAdministrator
 [CmdletBinding()]
 param(
     [datetime]$Since = '2026-12-08',
+    [datetime]$LoaderSince = '2026-11-25',
     [int]$MaxLogHitsShown = 20
 )
 
@@ -169,6 +185,27 @@ foreach ($n in 'gp.exe', 'GodPotato-NET4.exe') {
     $f = Join-Path $temp $n
     if (Test-Path -LiteralPath $f) { Bad "$f exists (Huntress saw GodPotato saved as C:\Windows\Temp\gp.exe)" }
 }
+# Bitdefender: Mallox ransomware as System32\svchost.<5 random characters>.exe, a dropper saved as
+# C:\Users\Public\nvm.exe, and a self-deleting C:\ProgramData\b.bat.
+$badHashes = @{
+    '0C1ABD84493B0F6B8599C643FDFA448C3F48B50035F2DF16E09F4D1F803E39B7' = 'Mallox ransomware (Bitdefender)'
+    '56813D5B3E613D332CB471B1A777C111A87CB16BFA568A23B639F7BC16B17666' = 'dropper nvm.exe (Bitdefender)'
+}
+$payloads = @(Get-ChildItem -LiteralPath (Join-Path $env:windir 'System32') -File -Force -Filter 'svchost.*.exe' -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -cmatch '^svchost\.[A-Za-z0-9]{5}\.exe$' })
+$payloads += @(foreach ($f in (Join-Path $env:PUBLIC 'nvm.exe'), (Join-Path $env:ProgramData 'b.bat')) { if (Test-Path -LiteralPath $f) { Get-Item -LiteralPath $f -Force } })
+foreach ($p in $payloads) {
+    $h = (Get-FileHash -LiteralPath $p.FullName -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash
+    $what = if ($h -and $badHashes.ContainsKey($h)) { "hash matches $($badHashes[$h])" } else { 'name matches Bitdefender''s report; hash not on its list' }
+    Bad "$($p.FullName)  $($p.LastWriteTime)  ($what)"
+}
+if (-not $payloads.Count) { Good 'No svchost.?????.exe in System32, no Public\nvm.exe, no ProgramData\b.bat' }
+# Rapid7 saw attackers read the auto-generated machine key from here, to get back in after a patch.
+$autoKeys = 'HKLM:\SOFTWARE\Microsoft\ASP.NET\4.0.30319.0\AutoGenKeys'
+if (Test-Path -LiteralPath $autoKeys) {
+    $n = @(Get-ChildItem -LiteralPath $autoKeys -ErrorAction SilentlyContinue).Count
+    Info "ASP.NET has auto-generated machine keys for $n account(s) under $autoKeys. Rapid7 saw attackers copy these; if this server was exploited, regenerate them."
+}
 foreach ($s in $sites) {
     foreach ($root in $s.Paths) {
         if (-not (Test-Path -LiteralPath $root)) { continue }
@@ -185,7 +222,7 @@ foreach ($s in $sites) {
 
 # ------------------------------------------------------------------ 4. Logs
 Head "4. Logs: IIS and HTTP.sys since $($Since.ToString('d MMM yyyy'))"
-Info 'Patterns from Huntress''s IoC table, widened to match URL-encoded HTTPERR lines. IIS logs spaces as +. Status codes do not tell you whether an attempt worked.'
+Info 'Patterns from Huntress''s IoC table and Bitdefender''s report, widened to match URL-encoded HTTPERR lines. IIS logs spaces as +. Status codes do not tell you whether an attempt worked.'
 $patterns = [ordered]@{
     'exploit path start (/: then a curly quote and ,1)' = '/:(\u201D|%E2%80%9D|\u00E2\u20AC.?),1\)'
     'VB initializer and Response object'              = 'Shared(?:[+\s]|%20)Sub(?:[+\s]|%20)New.*HttpContext\.Current\.Response'
@@ -193,6 +230,7 @@ $patterns = [ordered]@{
     'dot segments to the WinSxS WebAdmin page'        = '(/\.\.\.){7,8}/Windows/WinSxS/[^/]*aspnet_webadmin_b03f5f7f11d50a3a[^/]*/default\.aspx'
     'read-back of an o_ output file'                  = 'o_[a-z0-9]{6}\.txt'
     'NEMESIIS-RCE marker'                             = 'NEMESIIS-RCE'
+    'full-width quote or paragraph separator, encoded' = '%EF%BC%82|%E2%80%A9'
 }
 $logDirs = @($sites | ForEach-Object { $_.LogDir }) + (Join-Path $env:windir 'System32\LogFiles\HTTPERR') | Select-Object -Unique
 $totalHits = 0
@@ -216,16 +254,20 @@ if ($totalHits -gt $MaxLogHitsShown) { Warn "$totalHits matches in all; showing 
 if (-not (Test-Path -LiteralPath (Join-Path $env:windir 'System32\LogFiles\HTTPERR'))) { Info 'No HTTPERR folder found. HTTP.sys rejects many malformed requests before IIS logs them.' }
 
 # ------------------------------------------------------------------ 5. Events
-Head "5. Events: w3wp.exe starting shells or discovery tools since $($Since.ToString('d MMM yyyy'))"
-$children = 'cmd.exe|powershell.exe|pwsh.exe|whoami.exe|hostname.exe|ipconfig.exe|tasklist.exe|netstat.exe|net.exe|net1.exe|route.exe|certutil.exe|systeminfo.exe|nltest.exe|findstr.exe'
+Head "5. Events: w3wp.exe children since $($Since.ToString('d MMM yyyy')); the stager and script blocks since $($LoaderSince.ToString('d MMM yyyy'))"
+$children = 'cmd.exe|powershell.exe|pwsh.exe|whoami.exe|hostname.exe|ipconfig.exe|tasklist.exe|netstat.exe|net.exe|net1.exe|route.exe|certutil.exe|systeminfo.exe|nltest.exe|findstr.exe|sqlps.exe'
 $found = 0
+$stagerHits = 0
+# Bitdefender and Rapid7: the stager's script name, its PowerShell switches, and its encoded opening ("<# Validate cluster")
+$stager = 'Wmdrb|-OutPutFormat\s+Text\s+-Encod|PAAjACAAVgBhAGwAaQBkAGEAdABlACAAYwBsAHUAcwB0AGUAcgAg'
+$start = @($Since, $LoaderSince) | Sort-Object | Select-Object -First 1
 $sources = @(
     @{ Log = 'Security'; Id = 4688; Parent = 'ParentProcessName'; Child = 'NewProcessName'; Cmd = 'CommandLine' },
     @{ Log = 'Microsoft-Windows-Sysmon/Operational'; Id = 1; Parent = 'ParentImage'; Child = 'Image'; Cmd = 'CommandLine' }
 )
 foreach ($src in $sources) {
     try {
-        $ev = @(Get-WinEvent -FilterHashtable @{ LogName = $src.Log; Id = $src.Id; StartTime = $Since } -ErrorAction Stop)
+        $ev = @(Get-WinEvent -FilterHashtable @{ LogName = $src.Log; Id = $src.Id; StartTime = $start } -ErrorAction Stop)
     } catch {
         if ($_.Exception.Message -match 'No events were found') { Info "$($src.Log) $($src.Id): no events since $($Since.ToString('d MMM'))" }
         else { Info "$($src.Log) $($src.Id): not available ($($_.Exception.Message.Trim()))" }
@@ -235,6 +277,12 @@ foreach ($src in $sources) {
     foreach ($e in $ev) {
         $data = @{}
         foreach ($n in ([xml]$e.ToXml()).Event.EventData.Data) { $data[$n.Name] = $n.'#text' }
+        if ([string]$data[$src.Cmd] -match $stager) {
+            $stagerHits++
+            if ($stagerHits -le 25) { Bad "$($e.TimeCreated)  Cobalt Strike stager (Bitdefender, Rapid7), started by $(Split-Path -Leaf ([string]$data[$src.Parent])): $($data[$src.Cmd])" }
+            continue
+        }
+        if ($e.TimeCreated -lt $Since) { continue }
         if ($data[$src.Parent] -notmatch '\\w3wp\.exe$') { continue }
         $child = Split-Path -Leaf ([string]$data[$src.Child])
         if ($child -ieq 'vbc.exe') { $vbc++; continue }
@@ -247,10 +295,87 @@ foreach ($src in $sources) {
 }
 if ($found -eq 0) { Good 'No shells or discovery tools started by w3wp.exe in the events available. Check your EDR too: process auditing is often off.' }
 elseif ($found -gt 25) { Warn "$found in all; showing the first 25." }
+if ($stagerHits -eq 0) { Good "No stager command lines in process events since $($LoaderSince.ToString('d MMM'))" }
+elseif ($stagerHits -gt 25) { Warn "$stagerHits stager events in all; showing the first 25." }
+
+# PowerShell script block logging (4104) records the script even when it runs only in memory.
+$sbHits = 0
+$sbWarn = 0
+try {
+    $sb = @(Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-PowerShell/Operational'; Id = 4104; StartTime = $start } -ErrorAction Stop)
+    foreach ($e in $sb) {
+        $msg = [string]$e.Message
+        if ($msg -match 'Wmdrb|AmsiUtils|amsiInitFailed|AmsiScanBuffer') {
+            $sbHits++
+            if ($sbHits -le 25) { Bad "$($e.TimeCreated)  script block with '$($Matches[0])' (stager name or AMSI tampering), event record $($e.RecordId)" }
+        } elseif ($msg -match '<# Validate cluster') {
+            $sbWarn++
+            if ($sbWarn -le 25) { Warn "$($e.TimeCreated)  script block starting '<# Validate cluster', the stager's opening comment. Failover-cluster admin scripts can match; check it. Event record $($e.RecordId)" }
+        }
+    }
+    if ($sbHits + $sbWarn -eq 0) { Good "No matching PowerShell script blocks in $($sb.Count) event(s) since $($start.ToString('d MMM'))" }
+} catch {
+    if ($_.Exception.Message -match 'No events were found') { Info 'PowerShell 4104: no script block events. Script block logging may be off; turn it on.' }
+    else { Info "PowerShell 4104: not available ($($_.Exception.Message.Trim()))" }
+}
+
+# ------------------------------------------------------------------ 6. Persistence
+Head "6. Persistence: new accounts, scheduled tasks and services since $($Since.ToString('d MMM yyyy'))"
+Info 'Bitdefender says to check these after exploitation. Not every entry is bad: confirm each one is yours.'
+$persist = 0
+foreach ($q in @(
+        @{ Log = 'Security'; Id = 4720; What = 'local account created'; Fields = 'TargetUserName', 'SubjectUserName' },
+        @{ Log = 'Security'; Id = 4698; What = 'scheduled task created'; Fields = 'TaskName', 'SubjectUserName' },
+        @{ Log = 'System'; Id = 7045; What = 'service installed'; Fields = 'ServiceName', 'ImagePath', 'AccountName' })) {
+    try { $ev = @(Get-WinEvent -FilterHashtable @{ LogName = $q.Log; Id = $q.Id; StartTime = $Since } -ErrorAction Stop) }
+    catch {
+        if ($_.Exception.Message -notmatch 'No events were found') { Info "$($q.Log) $($q.Id): not available ($($_.Exception.Message.Trim()))" }
+        continue
+    }
+    foreach ($e in $ev) {
+        $data = @{}
+        foreach ($n in ([xml]$e.ToXml()).Event.EventData.Data) { $data[$n.Name] = $n.'#text' }
+        $persist++
+        if ($persist -le 25) { Warn "$($e.TimeCreated)  $($q.What): $(($q.Fields | ForEach-Object { "$_=$($data[$_])" }) -join '  ')" }
+    }
+}
+if ($persist -eq 0) { Good 'No new local accounts, scheduled tasks or services recorded. 4698 needs "Audit Other Object Access Events" turned on.' }
+elseif ($persist -gt 25) { Warn "$persist in all; showing the first 25." }
+
+# ------------------------------------------------------------------ 7. Live
+Head '7. Live: connections and processes right now'
+$liveBad = 0
+$iocHostIps = '38.33.129.162', '38.33.135.99', '212.83.162.37', '149.104.111.71'
+function Test-PublicIP([string]$ip) {
+    if ($ip -match '^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0$|::1?$|fe80:|fc|fd)') { return $false }
+    return $ip -match '^\d+\.\d+\.\d+\.\d+$|:'
+}
+$procs = @{}
+foreach ($pr in @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue)) { $procs[[int]$pr.ProcessId] = $pr }
+foreach ($c in @(Get-NetTCPConnection -ErrorAction SilentlyContinue | Where-Object { $_.State -in 'Established', 'SynSent' })) {
+    $pn = if ($procs.ContainsKey([int]$c.OwningProcess)) { $procs[[int]$c.OwningProcess].Name } else { "PID $($c.OwningProcess)" }
+    $why = $null
+    if ($c.RemoteAddress -like '38.33.137.*' -or $c.RemoteAddress -in $iocHostIps) { $why = 'a published payload or Cobalt Strike server' }
+    elseif ($c.RemotePort -eq 21053) { $why = 'port 21053, the Cobalt Strike port' }
+    elseif ($c.RemotePort -eq 4999 -and $pn -match '^(powershell|pwsh|sqlps)\.exe$') { $why = 'PowerShell on port 4999' }
+    elseif ($pn -ieq 'werfault.exe' -and (Test-PublicIP $c.RemoteAddress)) { $why = 'werfault.exe talking to the internet, where Rapid7 says the beacon runs' }
+    if ($why) { $liveBad++; Bad "$pn -> $($c.RemoteAddress):$($c.RemotePort) ($($c.State)): $why" }
+}
+$services = ($procs.Values | Where-Object { $_.Name -ieq 'services.exe' } | Select-Object -First 1).ProcessId
+foreach ($pr in $procs.Values) {
+    if ($pr.Name -ieq 'svchost.exe' -and $pr.CommandLine -match '-k\s+wksvc' -and $pr.ParentProcessId -ne $services) {
+        $liveBad++; Bad "svchost.exe -k wksvc (PID $($pr.ProcessId)) started by $(if ($procs.ContainsKey([int]$pr.ParentProcessId)) { $procs[[int]$pr.ParentProcessId].Name } else { "PID $($pr.ParentProcessId)" }), not services.exe: the beacon's 32-bit host"
+    } elseif ($pr.Name -ieq 'svchost.exe' -and $pr.ExecutablePath -match '\\SysWOW64\\') {
+        Warn "svchost.exe running from SysWOW64 (PID $($pr.ProcessId)): $($pr.CommandLine). Rapid7's beacon uses that path."
+    } elseif ($pr.Name -ieq 'werfault.exe' -and $pr.CreationDate -and $pr.CreationDate -lt (Get-Date).AddMinutes(-10)) {
+        Warn "werfault.exe (PID $($pr.ProcessId)) has been running since $($pr.CreationDate). Error reporting rarely runs that long; the beacon can hide in it. Command line: $($pr.CommandLine)"
+    }
+}
+if ($liveBad -eq 0) { Good 'No connections to the published servers or ports, and no beacon-shaped processes, right now. A beacon that sleeps between check-ins can be missed: run this again later.' }
 
 # ------------------------------------------------------------------ summary
 Head 'Summary'
 if ($unpatched) { Bad "$unpatched System.Web.dll file(s) below the fixed build: install the December 2026 .NET Framework update and restart." }
-if ($totalHits -or $found -or $oFiles.Count) { Bad 'Signs of exploitation. Treat the server as compromised: isolate it, keep the logs and o_ files, rotate secrets and machine keys, and consider a rebuild.' }
+if ($totalHits -or $found -or $oFiles.Count -or $payloads.Count -or $stagerHits -or $sbHits -or $liveBad) { Bad 'Signs of exploitation. Treat the server as compromised: isolate it, keep the logs and o_ files, rotate secrets, regenerate machine keys (Rapid7 saw them stolen), and consider a rebuild.' }
 if ($problems.Count) { Warn "$($problems.Count) check(s) could not run fully:"; $problems | ForEach-Object { Info $_ } }
 Info 'Also install the December cumulative update for Windows: it fixes the separate HTTP.sys flaw CVE-2026-145705 ("iis2bleed").'
