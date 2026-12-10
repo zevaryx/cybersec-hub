@@ -80,7 +80,10 @@ Where these rules conflict with an agent's defaults, these win.
 - **Round-up publish day** is the last day of the month (or the Friday before,
   if that's a weekend). Until then: don't link it, don't commit it with other
   work. On publish day, regenerate its og-image.
-- **News plan files:** never edit the user's story list above the `---` line.
+- **News plan files:** monthly round-ups are planned in
+  `plans/news/YYYY/MM/YYYY-MM.md` from `plans/news/monthly-template.md`; the
+  rules (Articles is the user's list, suggestions go in Dig Deeper, notes below
+  the `---`) are in `plans/AGENTS.md`.
 - News index entries: `<li class="talk" data-date="YYYY-MM-DD"
   data-published="ISO time" data-kind="roundup|story">`. The front page
   features the latest news article of either kind.
