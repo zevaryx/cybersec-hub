@@ -22,8 +22,8 @@ const BREAKING = /*DATA*/[
     "status": "BREAKING",
     "title": "NemesIIS: Windows web servers running ASP.NET are being taken over with one request",
     "url": "news/breaking/nemesiis/",
-    "updated": "2026-12-09 14:58 MST",
-    "summary": "A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, with more than 1,500 servers hit, attempted ransomware, Cobalt Strike, and stolen machine keys that survive patching. Install the December .NET Framework update, not just the Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks."
+    "updated": "2026-12-10 10:40 MST",
+    "summary": "A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, and Microsoft now confirms it: more than 3,000 servers hit, attempted ransomware, Cobalt Strike, web shells and stolen machine keys that survive patching. Install the December .NET Framework update, not just the Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks."
   },
   {
     "id": "ecc-break",
@@ -32,8 +32,8 @@ const BREAKING = /*DATA*/[
     "statusSince": "2026-12-08T10:28:00-07:00",
     "title": "NSA: move to post-quantum cryptography now, after AI companies disclose new attacks",
     "url": "news/breaking/ecc-break/",
-    "updated": "2026-12-08 16:38 MST",
-    "summary": "The NSA says immediately accelerate the move to post-quantum crypto: OpenAI and Anthropic now confirm their researchers found weaknesses in some cryptography in use, not in the post-quantum standards. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); nine tech companies back it, Chrome and Edge will distrust P-256 certificate authorities from March 2027 (Chrome warns it may go further), NIST promises a faster deprecation timeline, and Mozilla says the advance is in classical cryptanalysis. What's known, what to migrate first."
+    "updated": "2026-12-10 10:40 MST",
+    "summary": "The NSA says immediately accelerate the move to post-quantum crypto: OpenAI and Anthropic now confirm their researchers found weaknesses in some cryptography in use, not in the post-quantum standards. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); nine tech companies back it, Chrome and Edge will distrust P-256 certificate authorities from March 2027 (Chrome warns it may go further), NIST promises a faster deprecation timeline, Mozilla says the advance is in classical cryptanalysis, and the New York Times reports the labs priced an attack at hundreds of millions to billions of dollars. What's known, what to migrate first."
   },
   {
     "id": "pqc-break",
