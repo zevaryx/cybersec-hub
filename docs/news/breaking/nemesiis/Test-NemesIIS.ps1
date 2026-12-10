@@ -9,9 +9,10 @@
                  System.Web.dll builds against Microsoft's fixed build numbers.
     2. Config  - sites that use legacy path handling, which the public exploits rely on.
     3. Files   - output files, tools and payloads named in Huntress's, Field Effect's,
-                 Bitdefender's and Rapid7's reports (including the Mallox ransomware
-                 file names and hashes), ASP.NET auto-generated machine keys, and
-                 recently changed .aspx/.ashx/.asmx/.config files in each site.
+                 Bitdefender's and Rapid7's reports (including the Mallox ransomware,
+                 the security-tool killer, the Python implant and their hashes), web
+                 shell names (_vti_??????.aspx, w????????.aspx), ASP.NET auto-generated
+                 machine keys, and recently changed .aspx/.ashx/.asmx/.config files.
     4. Logs    - IIS (W3C) and HTTP.sys (HTTPERR) logs since 8 Dec 2026, matched against
                  Huntress's published request patterns.
     5. Events  - process creation events (Security 4688 and Sysmon 1) where w3wp.exe
@@ -19,8 +20,10 @@
                  parent since -LoaderSince (Bitdefender saw it on SQL Servers without IIS
                  from late November), and PowerShell script blocks (4104) with the
                  stager's markers or AMSI tampering.
-    6. Persistence - new local accounts (4720), scheduled tasks (4698) and services
-                 (7045) since -Since, for you to review.
+    6. Persistence - the published scheduled tasks, Run values and Defender exclusion,
+                 then new local accounts (4720), scheduled tasks (4698) and services
+                 (7045) since -Since, for you to review. Also whether Field Effect's
+                 event 4663 detection is set up, and any hits.
     7. Live    - current connections to the published servers and ports, werfault.exe
                  with an internet connection, and svchost.exe -k wksvc with the wrong
                  parent: how a Cobalt Strike beacon running in memory shows up.
@@ -38,8 +41,9 @@
 .NOTES
   Run elevated, in Windows PowerShell 5.1 or PowerShell 7, on each IIS server.
   Source: https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/
-  Patterns: Huntress, Field Effect, Bitdefender and Rapid7 (all 9 Dec 2026). Fixed builds: Microsoft's
-  Security Update Guide for CVE-2026-142748, revision 2 (9 Dec 2026).
+  Patterns: Huntress (through its 10 Dec update and indicator file), Field Effect (through Update 6,
+  10 Dec), Bitdefender and Rapid7 (9 Dec 2026). Fixed builds: Microsoft's Security Update Guide for
+  CVE-2026-142748, revision 2.1 (9 Dec 2026).
 #>
 #Requires -RunAsAdministrator
 [CmdletBinding()]
@@ -190,6 +194,26 @@ foreach ($n in 'gp.exe', 'GodPotato-NET4.exe') {
 $badHashes = @{
     '0C1ABD84493B0F6B8599C643FDFA448C3F48B50035F2DF16E09F4D1F803E39B7' = 'Mallox ransomware (Bitdefender)'
     '56813D5B3E613D332CB471B1A777C111A87CB16BFA568A23B639F7BC16B17666' = 'dropper nvm.exe (Bitdefender)'
+    'F004643FE2538EAE4051661E0A567498D46C81C934BF0E0A8EA2ED454E39CC41' = 'TDGate nw.exe (Field Effect, Huntress)'
+    '848B00A1917641C94C516F7DF6F76CD15430067227FDCB8DBEFB75645C8F2259' = 'cve.exe (Field Effect)'
+    '64E12790CE9C2034A88F5AB07BBCE5FF7F44A0709E06B908A52DF239B0AB8CDB' = 'side-loaded WINMM.dll (Field Effect)'
+    'A976F0D51770B827DC18A34203D5553D09C95834183E8A614B648CE5F8963E01' = 'config_oegzvp.tmp (Field Effect)'
+    '0D3F761873A729132988C52770E8AA379724E582BF37FC917C07E05BED1A7FA3' = 'miner config tesst.json (Huntress)'
+    '1A7E72BA208A6BF250530FF5B7796FDA7AA23FB7DB9DDCDE0F894675B48529C0' = 'recovery-stage.ps1 (Huntress)'
+    '1E2D3265E4B6EB47F79A5B0AA7C81E809ACE78F302B328054DCE44BE4E11E96' = 'Administrator_svc.ps1 (Huntress)'
+    '29034AFDC04C9BA19B0C14C4F62AC3ADECEBD161366F4DCB511F170B47BC4FAA' = 'netsrv.exe miner (Huntress)'
+    '30F1D6969E87AFD2412BE26DCD1BF2327345A76F718C40BDDD5691F6123D28A2' = 'netsrv.exe miner (Huntress)'
+    '3759C83512FB5E5012177285393A5DDCC3B221CA426373DA997D5DD7DC029ADB' = 'miner install script (Huntress)'
+    '5CA0E85CCAE777EE3E0FFCF3588BC7FE03229753F4E9E49331426EF7A28C1257' = 'file from the NukeRAT host (Huntress)'
+    '7AE476E5512CFC5A1B8E43047FFD4E9D04B0E5D4BA80DB5E1C0F3C99F655EBFE' = 'FinalNimAgent.exe (Huntress)'
+    '904F2BA6D5A4D7D1987170F87D21B6D8C2CB32DC17BB2A3576E168EA2FD6DBB9' = 'EfsRuntime.cs.gz (Huntress)'
+    '90A17FD47FE1042CD86AE32FBA8D9A5CCDEF6162578D9C384FE534112700FB64' = 'Invoke-ConPtyShell.ps1 (Huntress)'
+    '92E0EF107B8F1091B57D552075417D246CB2ECE5ABEF48C85DA58D63C4BB7BBD' = 'TDGate loader script (Field Effect, Huntress)'
+    '99D8CAC47B4375CC521D625FDBB3EF80DD735FB0B698C79B5D43DAC1FB974820' = 'ASPX web shell (Huntress)'
+    '9A8E9D587B570D4074F1C8317B163AA8D0C566EFD88F294D9D85BC7776352A28' = 'GodPotato (Huntress)'
+    '9B37D451A5FF56A337A5398713326E98B07F70C672E3A1FD642DFC68A016D97B' = 'Rust miner dropper (Huntress)'
+    'A07B4C8CB8C9703EA2A93E02F8E37C18B2C1DED8A01C35061ABC8AAFD6749636' = 'payload (Huntress)'
+    'A50D9954C0A50E5804065A8165B18571048160200249766BFA2F75D03C8CB6D0' = 'svchost.exe malware (Huntress)'
 }
 $payloads = @(Get-ChildItem -LiteralPath (Join-Path $env:windir 'System32') -File -Force -Filter 'svchost.*.exe' -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -cmatch '^svchost\.[A-Za-z0-9]{5}\.exe$' })
@@ -217,11 +241,43 @@ foreach ($c in 'C:\cygwin', 'C:\cygwin64') {
         else { Info "$c exists (created $($ci.CreationTime), before $($Since.ToString('d MMM'))): probably yours." }
     }
 }
+# Huntress's third and fourth updates and Field Effect's updates 4-6: payloads, persistence files and the Python implant.
+$tempDirs = @($temp, (Join-Path $env:windir 'System32\config\systemprofile\AppData\Local\Temp')) +
+    @(Get-ChildItem -LiteralPath (Split-Path $env:PUBLIC) -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { Join-Path $_.FullName 'AppData\Local\Temp' })
+$later = @()
+foreach ($f in (Join-Path $env:ProgramData 'winsvc.exe'), (Join-Path $env:PUBLIC 'AGHelper_x64.exe'),
+                (Join-Path $env:ProgramData 'Microsoft\Windows\Start Menu\Programs\StartUp\WinComponent.lnk'),
+                (Join-Path $env:ProgramData 'netsvc')) {
+    if (Test-Path -LiteralPath $f) { $later += Get-Item -LiteralPath $f -Force }
+}
+foreach ($d in $tempDirs | Select-Object -Unique) {
+    if (-not (Test-Path -LiteralPath $d)) { continue }
+    $later += @(Get-ChildItem -LiteralPath $d -Force -ErrorAction SilentlyContinue | Where-Object {
+        $_.Name -in 'svc.exe', 'p.ps1', 's.b64', 'winsvc.exe', 'iis2.exe', 'm15.dll', 'netsvc.exe', 'EdgeComponentStaging', 'avkiller_2d.zip' -or
+        $_.Name -like 'hdbnljaf*' -or $_.Name -match '^nmx_[0-9a-f]{8}\.txt$' })
+    # Field Effect: zoom.exe and WINMM.dll in a W<number> folder under Temp (DLL side-loading)
+    $later += @(Get-ChildItem -LiteralPath $d -Directory -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^W\d+$' } |
+        ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -in 'zoom.exe', 'WINMM.dll' } })
+}
+# Huntress: the Python implant's Startup scripts, per user
+foreach ($u in @(Get-ChildItem -LiteralPath (Split-Path $env:PUBLIC) -Directory -Force -ErrorAction SilentlyContinue)) {
+    $st = Join-Path $u.FullName 'AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup'
+    if (Test-Path -LiteralPath $st) {
+        $later += @(Get-ChildItem -LiteralPath $st -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -ieq 'MicrosoftEdgeUpdate.cmd' -or $_.Name -match '^[0-9a-f]{8}_svc\.cmd$' })
+    }
+}
+foreach ($l in $later) {
+    $h = if (-not $l.PSIsContainer) { (Get-FileHash -LiteralPath $l.FullName -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash }
+    $what = if ($h -and $badHashes.ContainsKey($h)) { "hash matches $($badHashes[$h])" } else { 'name matches Huntress''s or Field Effect''s reports' }
+    Bad "$($l.FullName)  $($l.LastWriteTime)  ($what)"
+}
+$payloads += $later
+if (-not $later.Count) { Good 'None of the payload, persistence or implant files from Huntress''s and Field Effect''s later updates' }
 # Rapid7 saw attackers read the auto-generated machine key from here, to get back in after a patch.
 $autoKeys = 'HKLM:\SOFTWARE\Microsoft\ASP.NET\4.0.30319.0\AutoGenKeys'
 if (Test-Path -LiteralPath $autoKeys) {
     $n = @(Get-ChildItem -LiteralPath $autoKeys -ErrorAction SilentlyContinue).Count
-    Info "ASP.NET has auto-generated machine keys for $n account(s) under $autoKeys. Rapid7 saw attackers copy these; if this server was exploited, regenerate them."
+    Info "ASP.NET has auto-generated machine keys for $n account(s) under $autoKeys. Rapid7 saw attackers copy these, and Huntress saw them stolen from memory; if this server was exploited, regenerate them, even after patching."
 }
 foreach ($s in $sites) {
     foreach ($root in $s.Paths) {
@@ -231,6 +287,15 @@ foreach ($s in $sites) {
             Where-Object { $_.LastWriteTime -ge $Since -and $_.Extension -match '^\.(aspx|ashx|asmx|asax|config|cshtml|vbhtml|dll)$' })
         if ($errs) { Note "[$($s.Name)] $($errs.Count) folder(s) under $root could not be read" }
         $probe = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force -Filter 'zz_probe.txt' -ErrorAction SilentlyContinue)
+        # Huntress: _vti_<6 hex>.aspx in subfolders; Field Effect: w<8 hex>.aspx in the web root. Patching doesn't remove them.
+        $shells = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force -Filter '*.aspx' -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^(_vti_[0-9a-f]{6}|w[0-9a-f]{8})\.aspx$' })
+        foreach ($w in $shells) {
+            $h = (Get-FileHash -LiteralPath $w.FullName -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash
+            $note = if ($h -and $badHashes.ContainsKey($h)) { "hash matches $($badHashes[$h])" } else { 'name matches a published web shell pattern' }
+            Bad "[$($s.Name)] possible web shell: $($w.FullName)  $($w.LastWriteTime)  ($note). Patching doesn't remove it."
+            $payloads += $w
+        }
         if ($probe.Count) { Bad "[$($s.Name)] zz_probe.txt found (Field Effect's writable-directory probe): $($probe.FullName -join ', ')" }
         if ($changed.Count) { Warn "[$($s.Name)] $($changed.Count) code or config file(s) under $root changed since $($Since.ToString('d MMM')). Check each one is yours:"; $changed | Sort-Object LastWriteTime | Select-Object -First 25 | ForEach-Object { Info "$($_.LastWriteTime)  $($_.FullName)" } }
         else { Good "[$($s.Name)] no code or config changes under $root since $($Since.ToString('d MMM'))" }
@@ -248,6 +313,7 @@ $patterns = [ordered]@{
     'read-back of an o_ output file'                  = 'o_[a-z0-9]{6}\.txt'
     'NEMESIIS-RCE marker'                             = 'NEMESIIS-RCE'
     'full-width quote or paragraph separator, encoded' = '%EF%BC%82|%E2%80%A9'
+    'request to a web shell name (_vti_ or w + hex)'  = '/(_vti_[0-9a-f]{6}|w[0-9a-f]{8})\.aspx'
 }
 $logDirs = @($sites | ForEach-Object { $_.LogDir }) + (Join-Path $env:windir 'System32\LogFiles\HTTPERR') | Select-Object -Unique
 $totalHits = 0
@@ -272,13 +338,13 @@ if (-not (Test-Path -LiteralPath (Join-Path $env:windir 'System32\LogFiles\HTTPE
 
 # ------------------------------------------------------------------ 5. Events
 Head "5. Events: w3wp.exe children since $($Since.ToString('d MMM yyyy')); the stager and script blocks since $($LoaderSince.ToString('d MMM yyyy'))"
-$children = 'cmd.exe|powershell.exe|pwsh.exe|whoami.exe|hostname.exe|ipconfig.exe|tasklist.exe|netstat.exe|net.exe|net1.exe|route.exe|certutil.exe|systeminfo.exe|nltest.exe|findstr.exe|sqlps.exe'
+$children = 'cmd.exe|powershell.exe|pwsh.exe|whoami.exe|hostname.exe|ipconfig.exe|tasklist.exe|netstat.exe|net.exe|net1.exe|route.exe|certutil.exe|systeminfo.exe|nltest.exe|findstr.exe|sqlps.exe|netsh.exe|curl.exe|schtasks.exe|arp.exe'
 $found = 0
 $stagerHits = 0
 # Bitdefender and Rapid7: the stager's script name, its PowerShell switches, and its encoded opening ("<# Validate cluster")
 $stager = 'Wmdrb|-OutPutFormat\s+Text\s+-Encod|PAAjACAAVgBhAGwAaQBkAGEAdABlACAAYwBsAHUAcwB0AGUAcgAg'
-# Huntress's second update: tools seen after exploitation, from any parent
-$later = 'Invoke-ConPtyShell|\\Temp\\svchost\.exe|nm-helper\.exe|\\Temp\\KB\d+\.tmp'
+# Huntress's and Field Effect's later updates: tools and markers seen after exploitation, from any parent
+$laterCmd = 'Invoke-ConPtyShell|\\Temp\\svchost\.exe|nm-helper\.exe|\\Temp\\KB\d+\.tmp|ENDNMSS|NEMESIIS-END|NEMESIIS-CMD|__NEMESIIS_DONE__|ARTEX-P5-|avkiller|WinWatchdog|WinComponent|EdgeComponentStaging|MicrosoftEdgeUpdateTask[0-9a-f]{4}|45\.86\.68\.64|45\.248\.9\.172|179\.43\.175\.22|nemesiis2026|ProgramData\\netsvc|\\ProgramData\\winsvc\.exe|AGHelper_x64\.exe|\biis2\.exe|certutil[^\r\n]*-decode[^\r\n]*\.aspx|set /p=[A-Za-z0-9+/=]{20,}'
 $start = @($Since, $LoaderSince) | Sort-Object | Select-Object -First 1
 $sources = @(
     @{ Log = 'Security'; Id = 4688; Parent = 'ParentProcessName'; Child = 'NewProcessName'; Cmd = 'CommandLine' },
@@ -301,9 +367,9 @@ foreach ($src in $sources) {
             if ($stagerHits -le 25) { Bad "$($e.TimeCreated)  Cobalt Strike stager (Bitdefender, Rapid7), started by $(Split-Path -Leaf ([string]$data[$src.Parent])): $($data[$src.Cmd])" }
             continue
         }
-        if (([string]$data[$src.Cmd] + ' ' + [string]$data[$src.Child]) -match $later) {
+        if (([string]$data[$src.Cmd] + ' ' + [string]$data[$src.Child]) -match $laterCmd) {
             $stagerHits++
-            if ($stagerHits -le 25) { Bad "$($e.TimeCreated)  tool from Huntress's second update ('$($Matches[0])'), started by $(Split-Path -Leaf ([string]$data[$src.Parent])): $($data[$src.Cmd])" }
+            if ($stagerHits -le 25) { Bad "$($e.TimeCreated)  later tool or marker from Huntress or Field Effect ('$($Matches[0])'), started by $(Split-Path -Leaf ([string]$data[$src.Parent])): $($data[$src.Cmd])" }
             continue
         }
         if ($e.TimeCreated -lt $Since) { continue }
@@ -329,9 +395,9 @@ try {
     $sb = @(Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-PowerShell/Operational'; Id = 4104; StartTime = $start } -ErrorAction Stop)
     foreach ($e in $sb) {
         $msg = [string]$e.Message
-        if ($msg -match 'Wmdrb|AmsiUtils|amsiInitFailed|AmsiScanBuffer|Invoke-ConPtyShell') {
+        if ($msg -match 'Wmdrb|AmsiUtils|amsiInitFailed|AmsiScanBuffer|Invoke-ConPtyShell|ARTEX-P5-|avkiller|WinWatchdog|45\.86\.68\.64|nemesiis2026|EdgeComponentStaging') {
             $sbHits++
-            if ($sbHits -le 25) { Bad "$($e.TimeCreated)  script block with '$($Matches[0])' (stager name or AMSI tampering), event record $($e.RecordId)" }
+            if ($sbHits -le 25) { Bad "$($e.TimeCreated)  script block with '$($Matches[0])' (stager, AMSI tampering, or a later script from Huntress or Field Effect), event record $($e.RecordId)" }
         } elseif ($msg -match '<# Validate cluster') {
             $sbWarn++
             if ($sbWarn -le 25) { Warn "$($e.TimeCreated)  script block starting '<# Validate cluster', the stager's opening comment. Failover-cluster admin scripts can match; check it. Event record $($e.RecordId)" }
@@ -345,6 +411,44 @@ try {
 
 # ------------------------------------------------------------------ 6. Persistence
 Head "6. Persistence: new accounts, scheduled tasks and services since $($Since.ToString('d MMM yyyy'))"
+$persistBad = 0
+# Field Effect: tasks WinComponent, WinUpdate, WinWatchdog running winsvc.exe; Huntress: MicrosoftEdgeUpdateTask<4 hex>.
+# Microsoft Edge's own tasks are named MicrosoftEdgeUpdateTaskMachineCore/UA, so they don't match.
+try {
+    foreach ($t in @(Get-ScheduledTask -ErrorAction Stop | Where-Object { $_.TaskName -in 'WinComponent', 'WinUpdate', 'WinWatchdog' -or $_.TaskName -match '^MicrosoftEdgeUpdateTask[0-9a-f]{4}$' })) {
+        $act = ($t.Actions | ForEach-Object { "$($_.Execute) $($_.Arguments)".Trim() }) -join '; '
+        $persistBad++; Bad "Scheduled task $($t.TaskPath)$($t.TaskName) runs '$act': the name matches Field Effect's or Huntress's reports"
+    }
+} catch { Note "Could not list scheduled tasks: $($_.Exception.Message)" }
+$runKeys = @('HKLM:\Software\Microsoft\Windows\CurrentVersion\Run') +
+    @(Get-ChildItem -LiteralPath 'Registry::HKEY_USERS' -ErrorAction SilentlyContinue | ForEach-Object { "Registry::$($_.Name)\Software\Microsoft\Windows\CurrentVersion\Run" })
+foreach ($k in $runKeys) {
+    $v = (Get-ItemProperty -LiteralPath $k -Name 'WinComponent' -ErrorAction SilentlyContinue).WinComponent
+    if ($v) { $persistBad++; Bad "Run value WinComponent = '$v' under $k (Field Effect's persistence script)" }
+}
+try {
+    $excl = @((Get-MpPreference -ErrorAction Stop).ExclusionPath) | Where-Object { $_ -match 'ProgramData\\netsvc' }
+    if ($excl) { $persistBad++; Bad "Microsoft Defender excludes $($excl -join ', '): Huntress saw a miner add this exclusion" }
+} catch { Info "Could not read Defender exclusions ($($_.Exception.Message.Trim())). Check for C:\ProgramData\netsvc by hand." }
+if (-not $persistBad) { Good 'No WinComponent, WinUpdate, WinWatchdog or MicrosoftEdgeUpdateTask<hex> tasks, no WinComponent Run value, no netsvc Defender exclusion' }
+
+# Field Effect: event 4663 for w3wp.exe reading the WinSxS default.aspx the public exploit targets. Only exists if a
+# ReadData audit entry was set on that file beforehand, so report whether it is.
+$webAdmin = @(Get-ChildItem -LiteralPath (Join-Path $env:windir 'WinSxS') -Directory -Filter '*aspnet_webadmin*' -ErrorAction SilentlyContinue |
+    ForEach-Object { Join-Path $_.FullName 'default.aspx' } | Where-Object { Test-Path -LiteralPath $_ })
+$audited = @($webAdmin | Where-Object { try { @((Get-Acl -LiteralPath $_ -Audit -ErrorAction Stop).Audit).Count -gt 0 } catch { $false } })
+if ($webAdmin.Count -and $audited.Count -lt $webAdmin.Count) {
+    Info "Field Effect's event 4663 detection is not set up on $($webAdmin.Count - $audited.Count) of $($webAdmin.Count) WinSxS default.aspx file(s): no audit entry. See the article's 4663 section to set it up."
+}
+if ($audited.Count) {
+    try {
+        $a4663 = @(Get-WinEvent -FilterHashtable @{ LogName = 'Security'; Id = 4663; StartTime = $Since } -ErrorAction Stop | Where-Object {
+            $_.Message -match 'w3wp\.exe' -and $_.Message -match 'aspnet_webadmin' -and $_.Message -match 'default\.aspx' })
+        foreach ($e in $a4663 | Select-Object -First 10) { $persistBad++; Bad "$($e.TimeCreated)  4663: w3wp.exe read the WinSxS default.aspx (Field Effect's exploit detection), event record $($e.RecordId)" }
+        if (-not $a4663.Count) { Good "Audited WinSxS default.aspx: no 4663 reads by w3wp.exe since $($Since.ToString('d MMM'))" }
+    } catch { if ($_.Exception.Message -notmatch 'No events were found') { Info "Security 4663: not available ($($_.Exception.Message.Trim()))" } else { Good 'Audited WinSxS default.aspx: no 4663 events' } }
+}
+
 Info 'Bitdefender says to check these after exploitation. Not every entry is bad: confirm each one is yours.'
 $persist = 0
 foreach ($q in @(
@@ -369,7 +473,9 @@ elseif ($persist -gt 25) { Warn "$persist in all; showing the first 25." }
 # ------------------------------------------------------------------ 7. Live
 Head '7. Live: connections and processes right now'
 $liveBad = 0
-$iocHostIps = '38.33.129.162', '38.33.135.99', '212.83.162.37', '149.104.111.71', '129.226.91.205', '38.102.85.181', '45.39.198.18'
+$iocHostIps = '38.33.129.162', '38.33.135.99', '212.83.162.37', '149.104.111.71', '129.226.91.205', '38.102.85.181', '45.39.198.18',
+    '179.43.175.22', '45.248.9.172', '45.86.68.64', '134.255.225.217', '38.242.137.130', '180.71.194.241', '59.96.60.100',
+    '104.243.43.115', '149.56.17.168', '132.243.175.158'
 function Test-PublicIP([string]$ip) {
     if ($ip -match '^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0$|::1?$|fe80:|fc|fd)') { return $false }
     return $ip -match '^\d+\.\d+\.\d+\.\d+$|:'
@@ -394,6 +500,10 @@ foreach ($pr in $procs.Values) {
         $liveBad++; Bad "$($pr.ExecutablePath) is running (PID $($pr.ProcessId)): Huntress saw a cryptominer under this name. $($pr.CommandLine)"
         continue
     }
+    if ($pr.ExecutablePath -match '\\EdgeComponentStaging\\|\\Temp\\W\d+\\zoom\.exe$|\\ProgramData\\winsvc\.exe$|\\netsvc\.exe$|\\Temp\\svc\.exe$|\\AGHelper_x64\.exe$') {
+        $liveBad++; Bad "$($pr.ExecutablePath) is running (PID $($pr.ProcessId)): matches Huntress's or Field Effect's later updates. $($pr.CommandLine)"
+        continue
+    }
     if ($pr.Name -ieq 'svchost.exe' -and $pr.CommandLine -match '-k\s+wksvc' -and $pr.ParentProcessId -ne $services) {
         $liveBad++; Bad "svchost.exe -k wksvc (PID $($pr.ProcessId)) started by $(if ($procs.ContainsKey([int]$pr.ParentProcessId)) { $procs[[int]$pr.ParentProcessId].Name } else { "PID $($pr.ParentProcessId)" }), not services.exe: the beacon's 32-bit host"
     } elseif ($pr.Name -ieq 'svchost.exe' -and $pr.ExecutablePath -match '\\SysWOW64\\') {
@@ -407,6 +517,6 @@ if ($liveBad -eq 0) { Good 'No connections to the published servers or ports, an
 # ------------------------------------------------------------------ summary
 Head 'Summary'
 if ($unpatched) { Bad "$unpatched System.Web.dll file(s) below the fixed build: install the December 2026 .NET Framework update and restart." }
-if ($totalHits -or $found -or $oFiles.Count -or $payloads.Count -or $stagerHits -or $sbHits -or $liveBad) { Bad 'Signs of exploitation. Treat the server as compromised: isolate it, keep the logs and o_ files, rotate secrets, regenerate machine keys (Rapid7 saw them stolen), and consider a rebuild.' }
+if ($totalHits -or $found -or $oFiles.Count -or $payloads.Count -or $stagerHits -or $sbHits -or $liveBad -or $persistBad) { Bad 'Signs of exploitation. Treat the server as compromised: isolate it, keep the logs and o_ files, rotate secrets, regenerate machine keys even if patched (Rapid7 and Huntress saw them stolen), sign everyone out, and consider a rebuild. Web shells and scheduled tasks survive the patch: remove them.' }
 if ($problems.Count) { Warn "$($problems.Count) check(s) could not run fully:"; $problems | ForEach-Object { Info $_ } }
 Info 'Also install the December cumulative update for Windows: it fixes the separate HTTP.sys flaw CVE-2026-145705 ("iis2bleed").'
