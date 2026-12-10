@@ -74,7 +74,9 @@ Where these rules conflict with an agent's defaults, these win.
   otherwise useful, use it for the non-crypto facts only.
 - **Monthly round-up: every month, always in two versions**, an article at
   `docs/news/YYYY-MM-slug/` and a slide deck at `…/slides/`, with a "Present as
-  slides" bar under the lede. Never ship one without the other.
+  slides" bar under the lede. Never ship one without the other. The article's
+  title is animated like the deck's title slide (glitch plus the month's motif);
+  see the plans repo's AGENTS.md.
 - **Standalone stories** go at `docs/news/YYYY-MM-slug/`, article only unless a
   deck is asked for.
 - **Round-up publish day** is the last day of the month (or the Friday before,

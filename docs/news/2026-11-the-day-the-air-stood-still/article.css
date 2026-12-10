@@ -28,3 +28,38 @@
 .article-page .stat-row b { display: block; font: 700 1.25rem/1.2 var(--mono); color: var(--cyan); margin-bottom: 4px; }
 
 .article-page code { overflow-wrap: anywhere; }
+
+/* animated title, matching the deck's title slide (shared .glitch from deck.css, sized for the article heading) */
+.article-page .article-title .glitch { font-size: 1em; line-height: 1.1; letter-spacing: inherit; text-transform: none; text-shadow: inherit; display: inline-block; }
+
+/* the deck's contrail: a plane flies in under "Stood Still", stops, and a departures-board "HELD" tag lights up. Plays once, then stays still. */
+.article-page .article-title .still { position: relative; display: inline-block; padding-bottom: .55em; white-space: nowrap; }
+.article-page .flight { position: absolute; left: 0; right: 0; bottom: 0; height: .5em; pointer-events: none; }
+.article-page .flight .trail {
+  position: absolute; left: 0; top: 50%; width: 62%; height: 2px; margin-top: -1px; transform-origin: 0 50%;
+  background: linear-gradient(90deg, rgba(0, 240, 255, 0), rgba(0, 240, 255, .35) 40%, rgba(0, 240, 255, .9));
+  box-shadow: 0 0 8px rgba(0, 240, 255, .45);
+  transform: scaleX(0); animation: trail 2.6s cubic-bezier(.25, .7, .3, 1) .4s forwards;
+}
+.article-page .flight .plane {
+  position: absolute; top: 50%; left: 62%; width: .65em; height: .65em; margin: -.325em 0 0 -4px;
+  fill: var(--cyan); filter: drop-shadow(0 0 6px rgba(0, 240, 255, .7));
+  transform: rotate(90deg); animation: fly 2.6s cubic-bezier(.25, .7, .3, 1) .4s backwards;
+}
+.article-page .flight .held {
+  position: absolute; top: 50%; left: calc(62% + .6em); transform: translateY(-50%);
+  font: 700 max(10px, .22em)/1 var(--mono); font-style: normal; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--yellow); background: rgba(7, 6, 15, .85); border: 1px solid currentColor; padding: .35em .45em .3em .6em;
+  text-shadow: 0 0 6px rgba(255, 210, 63, .6); white-space: nowrap;
+  opacity: 0; animation: held-on .01s linear 3s forwards, held-blink 1.2s steps(2, jump-none) 3s 3;
+}
+@keyframes trail { to { transform: scaleX(1); } }
+@keyframes fly { from { left: 0; opacity: 0; } 10% { opacity: 1; } to { left: 62%; } }
+@keyframes held-on { to { opacity: 1; } }
+@keyframes held-blink { 0% { opacity: .25; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .article-page .flight .trail, .article-page .flight .plane, .article-page .flight .held { animation: none; }
+  .article-page .flight .trail { transform: none; }
+  .article-page .flight .held { opacity: 1; }
+}
+@media print { .article-page .flight .trail { transform: none; } .article-page .flight .held { opacity: 1; } .article-page .flight * { animation: none; } }

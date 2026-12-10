@@ -169,3 +169,6 @@
   .article-page .bingo-slot { position: sticky; top: 16px; }
 }
 .article-page .article-sec > .rules, .article-page .article-sec > .timeline { margin-bottom: 16px; }
+
+/* animated title, matching the deck's title slide (shared .glitch from deck.css, sized for the article heading) */
+.article-page .article-title .glitch { font-size: 1em; line-height: 1.1; letter-spacing: inherit; text-transform: none; text-shadow: inherit; display: inline-block; }
