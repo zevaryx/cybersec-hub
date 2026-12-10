@@ -47,6 +47,7 @@
       <li><a href="#short">The short version</a></li>
       <li><a href="#affected">Am I affected?</a></li>
       <li><a href="#patch">The patches, by Windows version</a> <span class="kind" data-kind="verified">Microsoft</span></li>
+      <li><a href="#oob">CVE-2026-105519: a second exploited IIS flaw</a> <span class="kind" data-kind="verified">Microsoft</span></li>
       <li><a href="#stopgap">If you can't patch today</a></li>
       <li><a href="#seen">What attackers are doing</a></li>
       <li><a href="#iocs">Indicators of compromise</a></li>
@@ -55,7 +56,7 @@
       <li><a href="#check">Check a log line or command line</a></li>
       <li><a href="#compromised">If you find signs of compromise</a></li>
       <li><a href="#how">How it works</a></li>
-      <li><a href="#iis2bleed">iis2bleed: the other IIS bug this month</a></li>
+      <li><a href="#iis2bleed">iis2bleed: a third IIS bug this month</a></li>
       <li><a href="#ai">Found with AI</a></li>
       <li><a href="#timeline">Timeline</a></li>
       <li><a href="#updates">Update log</a></li>
@@ -71,6 +72,7 @@
         <li><b>Being exploited now.</b> CISA added it to its Known Exploited Vulnerabilities catalog on 9 December and gave federal agencies until <b>12 December</b>. Microsoft's advisory now says so too: "Microsoft had reliable evidence of observed attacks" (revision 2.1). Huntress has "seen 3,004 servers (in about 2,724 organizations under 1,581 partners) impacted by NemesIIS exploitation", up from 1,579 the evening before; Field Effect, watchTowr and VulnCheck report attacks too, and GreyNoise and Blackpoint have, according to BleepingComputer. The UK's NCSC and Canada's Cyber Centre have issued alerts. A proof of concept and a full technical write-up are public.</li>
         <li><b>It has moved past testing.</b> Bitdefender has seen "multiple attempted ransomware deployments" (Mallox, running as SYSTEM) and cryptomining. Rapid7 has seen Cobalt Strike installed, and attackers <b>copying the server's ASP.NET machine key</b> "to establish persistence after a patch". Huntress has seen an attacker with a live shell on a <b>domain controller</b> checking the settings of SentinelOne's rollback feature, which it calls a common step before ransomware. Since then: web shells that survive patching, a Python implant on "more than 100 hosts" that finds its command server through the Ethereum blockchain, a script that tries to disable security tools and sets up six kinds of persistence, and a small DLL that steals the machine key from memory on Remote Desktop gateways.</li>
         <li><b>The fix is the .NET Framework update, plus a restart.</b> It's a separate update from Windows' monthly cumulative update. Field Effect warns that servers that got only the Windows update "remain vulnerable". Until the server restarts, the old code stays loaded. <a href="#patch">The updates, by version.</a></li>
+        <li><b>Now patch a second exploited IIS flaw too.</b> On 10 December Microsoft released an emergency out-of-band Windows update for <b>CVE-2026-105519</b>, an IIS flaw it found while investigating NemesIIS. Microsoft says it's being exploited and was publicly disclosed. It only matters for apps that use ASP.NET Forms authentication with access rules set in their configuration, but it's a Windows update, separate from the .NET one: install both, then restart. CISA's deadline is <b>13 December</b>. <a href="#oob">Details.</a></li>
         <li><b>Windows Server 2012 and 2012 R2: no fix listed.</b> Microsoft's table has none, the researchers say 2012 is vulnerable, and Field Effect has seen 2012 R2 servers exploited. Take them off the internet.</li>
         <li><b>ASP.NET Core and .NET 5 or later are not affected.</b> Only classic ASP.NET on the .NET Framework.</li>
         <li><b>Can't patch today?</b> Put a web application firewall rule in front (Microsoft, Akamai and others have published them), take admin portals off the internet, and turn off legacy path handling where your apps allow it. These buy time; none is a fix.</li>
@@ -128,6 +130,41 @@
       <li><b>Unused IIS?</b> If a server has IIS on but hosts nothing, Huntress suggests stopping or disabling the W3SVC service.</li>
       <li><b>Server 2012 and 2012 R2:</b> Microsoft's update table lists no fix for these versions. Searchlight says Windows Server 2012 to 2025 are vulnerable, and Field Effect saw affected servers "from Windows Server 2012 R2 to Windows Server 2022". If you still run one with IIS, take it off the internet and plan to retire it; ESU customers should ask Microsoft directly.</li>
     </ul>
+  </section>
+
+  <section id="oob" class="article-sec" aria-labelledby="oob-h">
+    <h2 id="oob-h">CVE-2026-105519: a second exploited IIS flaw <span class="kind" data-kind="verified">Microsoft, CISA, read in full</span></h2>
+    <p>Two days after NemesIIS, on 10 December, Microsoft shipped an emergency <b>out-of-band</b> update for a different IIS flaw. Its advisory calls it an "improper resolution of path equivalence" (CWE-41) that "allows an unauthorized attacker to execute code over a network", rated <b>Critical</b>, CVSS 8.1, with <b>"Exploited: Yes"</b> and <b>"Publicly disclosed: Yes"</b>. Microsoft hasn't said where it was disclosed, when exploitation started or who's behind it. CISA added it to its Known Exploited Vulnerabilities catalog the same day, with a deadline of 13 December.</p>
+    <p>It's related to NemesIIS only by how it was found. A Microsoft spokesperson told BleepingComputer: "During our investigation of CVE-2026-142748, we identified a separate vulnerability affecting Internet Information Services (IIS)." <span class="kind" data-kind="reported">via BleepingComputer</span></p>
+    <h3>Am I affected?</h3>
+    <p>Microsoft's advisory: "Successful exploitation requires an affected application to use <b>ASP.NET Forms authentication and configuration-based access restrictions</b> on a protected endpoint. These administrator-controlled settings are not present in every deployment." That means a site whose <code>web.config</code> has <code>&lt;authentication mode="Forms"&gt;</code> and uses <code>&lt;authorization&gt;</code> rules (for example <code>&lt;deny users="?" /&gt;</code>) to keep visitors out of some pages. In that case an attacker with no account "could bypass application access restrictions, expose sensitive information, provide access to protected functionality, cause a denial of service, or, in the worst case, allow remote code execution", depending on what the protected pages do. <a href="#scripts">Our script</a> now lists sites set up this way.</p>
+    <p>Patch anyway if you're not sure: Microsoft says to update every affected system, starting with internet-facing IIS servers and those hosting sensitive or business-critical applications.</p>
+    <h3>The out-of-band updates</h3>
+    <p>From Microsoft's <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519">Security Update Guide</a> entry (revision 1, read through its public API on 10 December). The fixed build is the Windows version; check it with <code>winver</code> or our script.</p>
+    <div class="table-wrap">
+      <table class="pred-table patch-table">
+        <thead><tr><th scope="col">Windows</th><th scope="col">Update</th><th scope="col">Fixed build</th></tr></thead>
+        <tbody>
+          <tr><td>Server 2025</td><td><a href="https://support.microsoft.com/help/5143580">KB5143580</a>; Hotpatch <a href="https://support.microsoft.com/help/5143588">KB5143588</a></td><td>26100.34034; Hotpatch 26100.33922</td></tr>
+          <tr><td>Server 2022 (including Hotpatch)</td><td><a href="https://support.microsoft.com/help/5143584">KB5143584</a></td><td>20348.6019</td></tr>
+          <tr><td>Server 2019, Windows 10 1809</td><td><a href="https://support.microsoft.com/help/5143582">KB5143582</a></td><td>17763.9625</td></tr>
+          <tr><td>Server 2016, Windows 10 1607</td><td><a href="https://support.microsoft.com/help/5143581">KB5143581</a></td><td>14393.9784</td></tr>
+          <tr><td>Windows 11 24H2, 25H2 and 26H2</td><td><a href="https://support.microsoft.com/help/5143579">KB5143579</a>; Hotpatch <a href="https://support.microsoft.com/help/5143587">KB5143587</a></td><td>26100, 26200 or 26300 .10251; Hotpatch .10187</td></tr>
+          <tr><td>Windows 11 26H1</td><td><a href="https://support.microsoft.com/help/5143578">KB5143578</a></td><td>28000.3782</td></tr>
+          <tr><td>Windows 10 21H2 and 22H2</td><td><a href="https://support.microsoft.com/help/5143583">KB5143583</a></td><td>19044.7943, 19045.7943</td></tr>
+          <tr class="row-bad"><td>Server 2012 and 2012 R2</td><td>none listed</td><td>none</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="rules">
+      <li><b>Restart.</b> Microsoft: "You are not protected until the restart is complete."</li>
+      <li><b>It doesn't replace the .NET Framework update.</b> Microsoft says the out-of-band update is cumulative: "If you have not yet installed the latest Patch Tuesday security update, installing the applicable cumulative out-of-band update provides both sets of fixes and requires only one restart." That covers December's Windows update. Microsoft's own guidance still says to "install the latest Windows and .NET Framework security updates". BleepingComputer reports the out-of-band update also includes the NemesIIS fix; Microsoft's text doesn't say that, so <b>install both</b> and let <a href="#scripts">the script</a> check each.</li>
+      <li><b>Server 2012 and 2012 R2:</b> no fix listed for this one either.</li>
+      <li><b>Can't patch yet?</b> Microsoft's only stopgap is for sites already behind <b>Azure Front Door</b>: a custom WAF rule "designed to block exploitation". It "reduces exposure and does not replace the security update", and "configuration changes and perimeter security controls aren't substitutes".</li>
+      <li><b>Machine keys again.</b> Microsoft repeats the NemesIIS advice: on any server running classic ASP.NET that may have been compromised, check whether machine keys were exposed and rotate them, because "attackers may use stolen machine keys to maintain access after the security update is installed". Rotating keys "does not remove attacker access or replace the security update". See <a href="#compromised">If you find signs of compromise</a>.</li>
+    </ul>
+    <h3>Detection</h3>
+    <p>Neither Microsoft nor anyone else has published request patterns or indicators for this flaw yet. Microsoft Defender Antivirus detects it as <code>Exploit:Win32/IISMemLeak.BT</code>, and Microsoft lists Defender for Endpoint alerts that cover what happens after a break-in, the same kind as NemesIIS: suspicious .NET assemblies loaded by the IIS worker, web shells, and post-exploitation activity. BleepingComputer notes Microsoft's first version of this guidance listed NemesIIS detections and was then corrected. <a href="#hunt-mde">A query for those alerts</a> is with the Defender queries; the rest of the hunting on this page still applies.</p>
   </section>
 
   <section id="stopgap" class="article-sec" aria-labelledby="stopgap-h">
@@ -451,6 +488,20 @@ union
     or (RegistryKey has @"\Windows Defender\Exclusions\Paths" and RegistryValueName has @"ProgramData\netsvc")
 | project Timestamp, DeviceName, ActionType, RegistryKey, RegistryValueName, RegistryValueData,
     InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>
+    <p>Alerts Microsoft lists for CVE-2026-105519 (its 10 December guidance), with the device each fired on. They're generic web-server alerts, so they'll catch NemesIIS too:</p>
+    <pre class="code"><code>let titles = dynamic(["IIS worker process loaded suspicious .NET assembly", "Possible IIS compromise",
+    "Possible IIS web shell", "Suspicious behavior by Web server process", "Suspicious web shell detected",
+    "Possible web server post-exploitation activity", "Possible web shell file and post-exploitation activity",
+    "Possible web shell installation", "Potential human-operated malicious activity",
+    "Process loaded suspicious .NET assembly", "Suspicious processes indicative of a web shell",
+    "Suspicious w3wp.exe activity in Exchange", "Suspicious IIS worker process behavior",
+    "Possible exploitation of Exchange Server vulnerabilities", "Possible exploitation of SharePoint server vulnerabilities"]);
+AlertInfo
+| where Timestamp &gt; datetime(2026-12-08)
+| where Title in~ (titles) or Title has "IISMemLeak"
+| join kind=leftouter (AlertEvidence | where EntityType == "Machine" | distinct AlertId, DeviceName) on AlertId
+| project Timestamp, Title, Severity, DeviceName, AlertId
+| order by Timestamp asc</code></pre>
 
     <h3 id="hunt-sentinel">Microsoft Sentinel (IIS logs, KQL)</h3>
     <p>For IIS logs collected into the <code>W3CIISLog</code> table. The process queries above also work in Sentinel if Defender XDR data is connected.</p>
@@ -1046,7 +1097,7 @@ Unblock-File .\Test-NemesIIS.ps1, .\NemesIIS_LeakScope.ps1
   </section>
 
   <section id="iis2bleed" class="article-sec" aria-labelledby="iis2bleed-h">
-    <h2 id="iis2bleed-h">iis2bleed: the other IIS bug this month</h2>
+    <h2 id="iis2bleed-h">iis2bleed: a third IIS bug this month</h2>
     <p>CVE-2026-145705, nicknamed "iis2bleed", is a separate flaw in HTTP.sys, Windows' kernel-mode HTTP stack, also fixed on 8 December. Microsoft calls it an out-of-bounds read that lets an unauthenticated attacker "view heap memory from a privileged process", rated Important (CVSS 7.5), "Exploitation Less Likely". <span class="kind" data-kind="reported">reported</span> The researchers' write-ups, which we haven't yet read in full, say it can return an IIS site's <code>web.config</code> over HTTP/2 or HTTP/3 under certain conditions, exposing the ASP.NET machine key; with that key an attacker can forge ViewState and run code. Huntress has "not seen it used in this activity".</p>
     <p>It's fixed in the <b>Windows cumulative update</b>, not the .NET update: <a href="https://support.microsoft.com/help/5134635">KB5134635</a> for Server 2025, <a href="https://support.microsoft.com/help/5133464">KB5133464</a> for Server 2022, <a href="https://support.microsoft.com/help/5134640">KB5134640</a> for Server 2019 and Windows 10 1809, <a href="https://support.microsoft.com/help/5135566">KB5135566</a> for Windows 11 24H2, 25H2 and 26H2, <a href="https://support.microsoft.com/help/5135564">KB5135564</a> for 26H1, and <a href="https://support.microsoft.com/help/5134642">KB5134642</a> for Windows 10 21H2 and 22H2 (hotpatch versions exist for Server 2025 and Windows 11). Install both updates.</p>
   </section>
@@ -1075,10 +1126,12 @@ Unblock-File .\Test-NemesIIS.ps1, .\NemesIIS_LeakScope.ps1
       <li><b>10 Dec, 02:30 UTC</b>: Huntress counts 2,261 hosts. Field Effect sees a script that tries to disable security tools and sets up persistence. <span class="kind" data-kind="verified">Huntress, Field Effect</span></li>
       <li><b>10 Dec, 06:00 UTC</b>: Field Effect sees web shell attempts and four more ways of delivering payloads. <span class="kind" data-kind="verified">Field Effect</span></li>
       <li><b>10 Dec, 14:34 UTC</b>: Huntress counts 3,004 servers in about 2,724 organizations, web shells in subfolders, and a Python implant on more than 100 hosts. <span class="kind" data-kind="verified">Huntress</span></li>
+      <li><b>10 Dec</b>: Microsoft releases an out-of-band update for CVE-2026-105519, a second exploited IIS flaw it found while investigating NemesIIS; CISA adds it to the KEV catalog. <span class="kind" data-kind="verified">Microsoft, CISA</span></li>
     </ol>
     <h3 id="timeline-next">What's coming</h3>
     <ol class="timeline future">
       <li data-kind="scheduled"><b>12 Dec</b>: CISA's deadline for federal agencies. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li data-kind="scheduled"><b>13 Dec</b>: CISA's deadline for CVE-2026-105519. <span class="kind" data-kind="scheduled">scheduled</span></li>
     </ol>
   </section>
 
@@ -1086,6 +1139,7 @@ Unblock-File .\Test-NemesIIS.ps1, .\NemesIIS_LeakScope.ps1
     <h2 id="updates-h">Update log</h2>
     <p class="muted-note">Newest first. Every update also appears in the <a href="../../../feed.xml">RSS feed</a>.</p>
     <ol class="update-log">
+      <li id="u-2026-12-10-1656"><time datetime="2026-12-10T16:56:00-07:00">10 Dec 2026, 16:56 MST</time> A second exploited IIS flaw: Microsoft's out-of-band update for <a href="#oob">CVE-2026-105519</a>, found while investigating NemesIIS, which affects apps using ASP.NET Forms authentication with access rules in their configuration. Added the updates and fixed builds, why it doesn't replace the .NET update, Microsoft's Azure Front Door stopgap, a Defender query for the alerts Microsoft lists, the timeline and CISA's 13 December deadline. Test-NemesIIS.ps1 now checks the out-of-band update against Microsoft's fixed builds and lists sites set up the way this flaw needs. Read in full: Microsoft's advisory (through its API) and blog post, CISA's alert, the CVE and NVD records, and BleepingComputer's report.</li>
       <li id="u-2026-12-10-1040"><time datetime="2026-12-10T10:40:00-07:00">10 Dec 2026, 10:40 MST</time> Microsoft now says it's exploited (revision 2.1). Huntress's third and fourth updates: 3,004 servers, web shells that survive the patch, a Python implant that finds its server on the Ethereum blockchain, a Rust miner, and machine keys stolen from memory on Remote Desktop gateways. Field Effect's updates 3 to 6: a script that tries to disable security tools and sets up six kinds of persistence, web shell attempts, four more ways of delivering payloads, the TDGate payload and a Windows event 4663 detection. New indicator rows; new conditions in every query, Sigma and Suricata rule and the checker; a new 4663 query; and Test-NemesIIS.ps1 checks web shells, the new persistence, files, hashes and servers. Advice added: regenerate machine keys even after patching, invalidate sessions, and treat domain credentials as exposed if a domain controller was hit. Read in full: Huntress's indicator file, Field Effect's report through Update 6 and Microsoft's advisory data. Huntress's updates 3 and 4 we read word for word through a fetch tool, because its site blocks our downloads.</li>
       <li id="u-2026-12-09-1458"><time datetime="2026-12-09T14:58:00-07:00">9 Dec 2026, 14:58 MST</time> Huntress's second update: more than 1,579 servers in about 1,437 organizations, a hands-on attacker on a domain controller checking SentinelOne's rollback settings, a cloud credential sweep, a second cryptominer, and new shell and loader servers. Added its indicators to the table, queries, Sigma and Suricata rules, the checker and Test-NemesIIS.ps1, and advice to treat a cloud VM's own role or identity as exposed. Read in full: Huntress's 4pm ET update. Microsoft's advisory still says "Exploited: No".</li>
       <li id="u-2026-12-09-1350"><time datetime="2026-12-09T13:50:00-07:00">9 Dec 2026, 13:50 MST</time> Attackers have moved past testing. Added Bitdefender's report (attempted Mallox ransomware deployments, a Cobalt Strike campaign from <code>38.33.137.0/24</code>, a print-spooler escalation, its indicator list and hashes) and Rapid7's (the beacon's settings, and attackers stealing ASP.NET machine keys to get back in after a patch). New indicator rows and checker rules. New queries: the stager from any parent back to 25 November (Bitdefender saw the loader on SQL Servers without IIS), PowerShell script blocks, the beacon in proxy and firewall logs, named pipes, and an iis2bleed log pattern; three new Sigma rules, Suricata rules from Rapid7's beacon settings, and links to Bitdefender's osquery queries. Test-NemesIIS.ps1 now checks payload files and hashes, the stager from any parent, script blocks, new accounts, tasks and services, and live connections and beacon-shaped processes; NemesIIS_LeakScope.ps1 maps ASP.NET's auto-generated machine keys to app pools. The machine-key advice is now: regenerate it if the server was exploited at all. Added the UK NCSC's and Canada's alerts, CERT-EU's advisory with an iis2bleed log pattern, and a link to Kevin Beaumont's Defender queries. Read in full: Bitdefender's advisory and indicator file, Rapid7's post, CERT-EU's and Beazley's advisories, the NCSC and Canadian alerts, Microsoft's advisory data (still "Exploited: No"). We couldn't open the NHS England and Turkish alerts.</li>
@@ -1097,6 +1151,8 @@ Unblock-File .\Test-NemesIIS.ps1, .\NemesIIS_LeakScope.ps1
     <h2 id="sources-h">Sources</h2>
     <h3>Primary</h3>
     <ul class="sources">
+      <li>Microsoft Security Response Center: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519">CVE-2026-105519, Microsoft Internet Information Services Remote Code Execution Vulnerability</a> (revision 1, 10 Dec 2026; read in full through its public API, with the affected products); MSRC blog, 10 Dec 2026: <a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519">"Customer guidance for the out-of-band IIS security update CVE-2026-105519"</a> (read in full)</li>
+      <li>CISA, 10 Dec 2026: <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog">"CISA Adds Four Known Exploited Vulnerabilities to Catalog"</a> (read in full); <a href="https://www.cve.org/CVERecord?id=CVE-2026-105519">CVE record</a> and <a href="https://nvd.nist.gov/vuln/detail/cve-2026-105519">NVD</a> (read through their APIs; NVD gives the 13 Dec due date)</li>
       <li>Microsoft Security Response Center: <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">CVE-2026-142748, .NET Framework Remote Code Execution Vulnerability</a> (revision 2.1, 9 Dec 2026: "Exploited: Yes"; read in full, with the affected-products table) and <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705">CVE-2026-145705, HTTP.sys Information Disclosure Vulnerability</a></li>
       <li>Microsoft Azure Network Security blog, 8 Dec 2026: <a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359">"Addressing CVE-2026-142748: upgrade guidance and Azure WAF mitigations"</a> (read in full)</li>
       <li>Microsoft Exchange Team, 8 Dec 2026, updated 9 Dec: <a href="https://techcommunity.microsoft.com/blog/exchange/released-december-2026-exchange-server-security-updates/4579442">"Released: December 2026 Exchange Server Security Updates"</a> (read in full)</li>
@@ -1122,6 +1178,7 @@ Unblock-File .\Test-NemesIIS.ps1, .\NemesIIS_LeakScope.ps1
     </ul>
     <h3>Reporting</h3>
     <ul class="sources">
+      <li>BleepingComputer (Lawrence Abrams), 10 Dec 2026, updated the same day: <a href="https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/">"Microsoft releases emergency patch for new IIS zero-day exploited in attacks"</a> (read in full; Microsoft's statement on how the flaw was found)</li>
       <li>BleepingComputer (Ionut Ilascu), updated 9 Dec 2026: <a href="https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/">"NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks"</a> (read in full; GreyNoise, Previdian, Blackpoint, OpenAI's SharePoint test)</li>
       <li>Help Net Security, 9 Dec 2026: <a href="https://www.helpnetsecurity.com/2026/12/09/nemesiis-cve-2026-142748-december-2026-patch-tuesday/">"Microsoft fixes NemesIIS, a one-request RCE hitting IIS, SharePoint and Exchange"</a> (read in full; Beaumont's advice)</li>
     </ul>

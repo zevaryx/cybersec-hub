@@ -22,8 +22,8 @@ const BREAKING = /*DATA*/[
     "status": "BREAKING",
     "title": "NemesIIS: Windows web servers running ASP.NET are being taken over with one request",
     "url": "news/breaking/nemesiis/",
-    "updated": "2026-12-10 10:40 MST",
-    "summary": "A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, and Microsoft now confirms it: more than 3,000 servers hit, attempted ransomware, Cobalt Strike, web shells and stolen machine keys that survive patching. Install the December .NET Framework update, not just the Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks."
+    "updated": "2026-12-10 16:56 MST",
+    "summary": "A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, and Microsoft confirms it: more than 3,000 servers hit, attempted ransomware, Cobalt Strike, web shells and stolen machine keys that survive patching. Now a second exploited IIS flaw, CVE-2026-105519, has an emergency out-of-band Windows update. Install the December .NET Framework update and the out-of-band Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks."
   },
   {
     "id": "ecc-break",

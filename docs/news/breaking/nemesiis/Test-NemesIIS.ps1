@@ -6,8 +6,12 @@
 .DESCRIPTION
   Seven checks, each reported separately:
     1. Patch   - the December 2026 .NET Framework update (Microsoft's KB list) and
-                 System.Web.dll builds against Microsoft's fixed build numbers.
-    2. Config  - sites that use legacy path handling, which the public exploits rely on.
+                 System.Web.dll builds against Microsoft's fixed build numbers; then the
+                 10 Dec out-of-band Windows update for the second exploited IIS flaw,
+                 CVE-2026-105519 (KB list and the OS build against Microsoft's fixed builds).
+    2. Config  - sites that use legacy path handling, which the public NemesIIS exploits
+                 rely on, and sites that use ASP.NET Forms authentication with access
+                 rules in web.config, which CVE-2026-105519 needs.
     3. Files   - output files, tools and payloads named in Huntress's, Field Effect's,
                  Bitdefender's and Rapid7's reports (including the Mallox ransomware,
                  the security-tool killer, the Python implant and their hashes), web
@@ -43,7 +47,7 @@
   Source: https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/
   Patterns: Huntress (through its 10 Dec update and indicator file), Field Effect (through Update 6,
   10 Dec), Bitdefender and Rapid7 (9 Dec 2026). Fixed builds: Microsoft's Security Update Guide for
-  CVE-2026-142748, revision 2.1 (9 Dec 2026).
+  CVE-2026-142748, revision 2.1 (9 Dec 2026), and CVE-2026-105519, revision 1 (10 Dec 2026).
 #>
 #Requires -RunAsAdministrator
 [CmdletBinding()]
@@ -141,6 +145,38 @@ foreach ($w in @(Get-Process w3wp -ErrorAction SilentlyContinue)) {
     } catch { Note "Could not list modules of w3wp.exe PID $($w.Id)" }
 }
 
+# ------------------------------------------------------------------ 1b. Out-of-band update
+Head '1b. Patch: 10 Dec 2026 out-of-band Windows update (CVE-2026-105519)'
+Info 'A second exploited IIS flaw, patched in the Windows update, not the .NET one. Install both, then restart.'
+# KBs and fixed builds from Microsoft's Security Update Guide for CVE-2026-105519 (revision 1, 10 Dec 2026).
+# KB5143587 and KB5143588 are the Hotpatch versions, with lower build numbers than the regular update.
+$oobKbs = 'KB5143578','KB5143579','KB5143580','KB5143581','KB5143582','KB5143583','KB5143584','KB5143587','KB5143588'
+try {
+    $hot2 = @(Get-HotFix | Where-Object { $oobKbs -contains $_.HotFixID })
+    if ($hot2.Count) { foreach ($h in $hot2) { Good "Installed: $($h.HotFixID) ($($h.InstalledOn))" } }
+    else { Info 'None of the out-of-band KBs show in Get-HotFix (a later cumulative update replaces them). Checking the build instead.' }
+} catch { Note "Get-HotFix failed: $($_.Exception.Message)" }
+$ubr = $null
+try { $ubr = [int](Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction Stop).UBR } catch { Note 'Could not read the OS revision (UBR) from the registry' }
+$isServer = $os.ProductType -ne 1
+# OS build -> @(regular fixed revision, Hotpatch fixed revision or $null)
+$oobFixed = @{ 14393 = @(9784, $null); 17763 = @(9625, $null); 19044 = @(7943, $null); 19045 = @(7943, $null)
+               20348 = @(6019, $null); 26200 = @(10251, 10187); 26300 = @(10251, 10187); 28000 = @(3782, $null) }
+if ($isServer) { $oobFixed[26100] = @(34034, 33922) } else { $oobFixed[26100] = @(10251, 10187) }   # Server 2025 and Windows 11 24H2 share build 26100
+$oobUnpatched = $false
+if ($build -le 9600) {
+    Bad 'Windows Server 2012 / 2012 R2: Microsoft lists no fix for CVE-2026-105519 either.'
+    $oobUnpatched = $true
+} elseif (-not $oobFixed.ContainsKey($build)) {
+    Warn "Build $build isn't in Microsoft's table for CVE-2026-105519. Check the Security Update Guide."
+} elseif ($null -ne $ubr) {
+    $fix = $oobFixed[$build]
+    if ($ubr -ge $fix[0]) { Good "OS build $build.$ubr (fixed build $build.$($fix[0]))" }
+    elseif ($fix[1] -and $ubr -ge $fix[1]) { Warn "OS build $build.$ubr is fixed only if this machine gets Hotpatch updates (Hotpatch fixed build $build.$($fix[1]); regular $build.$($fix[0])). Confirm KB5143587 or KB5143588 is installed." }
+    else { Bad "OS build $build.$ubr is below the fixed build $build.$($fix[0]): install the out-of-band update and restart."; $oobUnpatched = $true }
+}
+if ($pending) { Bad 'A restart is pending. Microsoft: "You are not protected until the restart is complete."' }
+
 # ------------------------------------------------------------------ 2. Config
 Head '2. Config: legacy path handling'
 Info 'The public exploits need legacy path handling. It is on when an app targets a framework older than 4.6.2 (or names none),'
@@ -176,6 +212,19 @@ foreach ($s in $sites) {
         elseif ($legacy -eq 'false') { Good "[$($s.Name)] $wc turns legacy path handling off" }
         elseif ($old) { Warn "[$($s.Name)] $wc targets '$tf' (older than 4.6.2, or none): legacy path handling is on" }
         else { Good "[$($s.Name)] $wc targets $tf" }
+        # CVE-2026-105519 needs ASP.NET Forms authentication plus access rules set in configuration (Microsoft's FAQ).
+        if ([string]$x.configuration.'system.web'.authentication.mode -eq 'Forms') {
+            $ruleFiles = New-Object System.Collections.Generic.List[string]
+            $hasRules = { param([xml]$c) [bool](@($c.configuration.'system.web'.authorization) + @($c.configuration.location | ForEach-Object { $_.'system.web'.authorization }) | Where-Object { $_ -and $_.deny }) }
+            if (& $hasRules $x) { $ruleFiles.Add($wc) }
+            foreach ($sub in @(Get-ChildItem -LiteralPath $root -Recurse -Depth 6 -Filter 'web.config' -File -ErrorAction SilentlyContinue | Where-Object { $_.FullName -ne $wc } | Select-Object -First 200)) {
+                try { [xml]$sx = Get-Content -LiteralPath $sub.FullName -Raw; if (& $hasRules $sx) { $ruleFiles.Add($sub.FullName) } } catch { }
+            }
+            if ($ruleFiles.Count) {
+                Warn "[$($s.Name)] uses Forms authentication with access rules in web.config: the setup CVE-2026-105519 needs. Patch this server first."
+                $ruleFiles | Select-Object -First 5 | ForEach-Object { Info "deny rules in $_" }
+            } else { Info "[$($s.Name)] uses Forms authentication; no <deny> rules found in its web.config files" }
+        }
     }
 }
 
@@ -517,6 +566,7 @@ if ($liveBad -eq 0) { Good 'No connections to the published servers or ports, an
 # ------------------------------------------------------------------ summary
 Head 'Summary'
 if ($unpatched) { Bad "$unpatched System.Web.dll file(s) below the fixed build: install the December 2026 .NET Framework update and restart." }
+if ($oobUnpatched) { Bad 'The 10 Dec out-of-band Windows update for CVE-2026-105519 is missing (or there is no fix for this Windows version): install it and restart.' }
 if ($totalHits -or $found -or $oFiles.Count -or $payloads.Count -or $stagerHits -or $sbHits -or $liveBad -or $persistBad) { Bad 'Signs of exploitation. Treat the server as compromised: isolate it, keep the logs and o_ files, rotate secrets, regenerate machine keys even if patched (Rapid7 and Huntress saw them stolen), sign everyone out, and consider a rebuild. Web shells and scheduled tasks survive the patch: remove them.' }
 if ($problems.Count) { Warn "$($problems.Count) check(s) could not run fully:"; $problems | ForEach-Object { Info $_ } }
 Info 'Also install the December cumulative update for Windows: it fixes the separate HTTP.sys flaw CVE-2026-145705 ("iis2bleed").'
