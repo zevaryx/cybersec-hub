@@ -260,6 +260,8 @@ $badHashes = @{
     '92E0EF107B8F1091B57D552075417D246CB2ECE5ABEF48C85DA58D63C4BB7BBD' = 'TDGate loader script (Field Effect, Huntress)'
     '99D8CAC47B4375CC521D625FDBB3EF80DD735FB0B698C79B5D43DAC1FB974820' = 'ASPX web shell (Huntress)'
     '9A8E9D587B570D4074F1C8317B163AA8D0C566EFD88F294D9D85BC7776352A28' = 'GodPotato (Huntress)'
+    '3203FBA3BB9AAE8E212B10DD67E6B03F1643CA4B27E6D4D16218A8F741AE0F3A' = 'w<8 hex>.aspx web shell (Field Effect)'
+    '8C73AD1D52BC67B0FCB4B9A1B1B29EA242BA3FC8EFBE3E89230D9E106DA33863' = 'installer i.bat (Guardz)'
     'BFB26C32A47B6DDD438B9073067353A3B7DC8083402E7CB5B2330FF89FDE023D' = 'file.exe shellcode loader (Bitdefender)'
     '9B37D451A5FF56A337A5398713326E98B07F70C672E3A1FD642DFC68A016D97B' = 'Rust miner dropper (Huntress)'
     'A07B4C8CB8C9703EA2A93E02F8E37C18B2C1DED8A01C35061ABC8AAFD6749636' = 'payload (Huntress)'
@@ -298,9 +300,15 @@ if (-not $awFiles.Count) { Good 'None of Arctic Wolf''s file names (ProgramData\
 $bkFiles = @(foreach ($f in (Join-Path $temp 'b.dat'), (Join-Path $env:ProgramData 'WinHost\winhost.exe'), (Join-Path $env:PUBLIC 'updater.exe'),
         (Join-Path $env:PUBLIC 'client.exe'), (Join-Path $env:PUBLIC 'ws.b64'), (Join-Path $env:PUBLIC 'pot.ps1')) { if (Test-Path -LiteralPath $f) { Get-Item -LiteralPath $f -Force } })
 foreach ($t in $tempDirs) { $bkFiles += @(Get-ChildItem -LiteralPath $t -File -Force -Filter 'cve.exe_*.b64' -ErrorAction SilentlyContinue) }
-foreach ($b in $bkFiles) { Bad "$($b.FullName)  $($b.LastWriteTime): a file name from Bitdefender's or Kaseya's report" }
+# Field Effect (11 Dec) and Guardz: lib_ web shell staging, nms output, an executable uploaded in pieces, the installer, and Guardz's miner paths
+foreach ($t in $tempDirs) { $bkFiles += @(Get-ChildItem -LiteralPath $t -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(lib_\w+\.b64|nms\d{6}\.txt|svchost\.exe_\d\.b64|i\.bat)$' }) }
+$psSys = Join-Path $env:windir 'System32\WindowsPowerShell\v1.0\powershell.sys'
+if (Test-Path -LiteralPath $psSys) { $bkFiles += Get-Item -LiteralPath $psSys -Force }
+$minerDir = Join-Path $env:ProgramData 'MinerMonitor'
+if (Test-Path -LiteralPath $minerDir) { Bad "$minerDir exists: Guardz saw a miner archive staged under it"; $bkFiles += @(Get-ChildItem -LiteralPath $minerDir -Recurse -File -Force -ErrorAction SilentlyContinue) }
+foreach ($b in $bkFiles) { Bad "$($b.FullName)  $($b.LastWriteTime): a file name from Bitdefender's, Kaseya's, Field Effect's or Guardz's report" }
 $payloads += $bkFiles
-if (-not $bkFiles.Count) { Good 'None of Bitdefender''s or Kaseya''s newer file names (Temp\b.dat, ProgramData\WinHost\winhost.exe, Public\updater.exe, client.exe, ws.b64, pot.ps1, cve.exe_N.b64)' }
+if (-not $bkFiles.Count) { Good 'None of Bitdefender''s, Kaseya''s, Field Effect''s or Guardz''s newer file names (Temp\b.dat, ProgramData\WinHost\winhost.exe, Public\updater.exe, client.exe, ws.b64, pot.ps1, cve.exe_N.b64, lib_*.b64, nms######.txt, svchost.exe_N.b64, Temp\i.bat, ProgramData\MinerMonitor, powershell.sys)' }
 # Arctic Wolf: the worker writes the exploit's code as App_Web_*.vb under Temporary ASP.NET Files before compiling it.
 # Sites written in VB.NET do this too, so this is a count to compare with what you expect, not a verdict.
 $vbSrc = @(Get-ChildItem -Path (Join-Path $env:windir 'Microsoft.NET\Framework*\v*\Temporary ASP.NET Files') -Recurse -File -Force -Filter 'App_Web_*.vb' -ErrorAction SilentlyContinue |
@@ -365,7 +373,7 @@ foreach ($s in $sites) {
         # Huntress: _vti_<6 hex>.aspx in subfolders; Field Effect: w<8 hex>.aspx in the web root. Patching doesn't remove them.
         # Arctic Wolf: resp1a2b3.aspx, nms_k7p.aspx, and ant.aspx in the web root (an AntSword shell)
         $shells = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force -Filter '*.aspx' -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -match '^(_vti_[0-9a-f]{6}|w[0-9a-f]{8}|resp1a2b3|nms_k7p)\.aspx$' -or ($_.Name -match '^(ant|health|svc_[a-z0-9]{6})\.aspx$' -and $_.DirectoryName -eq $root.TrimEnd('\')) })
+            Where-Object { $_.Name -match '^(_vti_[0-9a-f]{6}|w[0-9a-f]{8}|resp1a2b3|nms_k7p)\.aspx$' -or ($_.Name -match '^(ant|health|svc_[a-z0-9]{6}|lib_\w+)\.aspx$' -and $_.DirectoryName -eq $root.TrimEnd('\')) })
         $outFiles = @(Get-ChildItem -LiteralPath $root -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -in 'r399db.txt', 'n1407d89c.txt' })
         foreach ($o in $outFiles) { Bad "[$($s.Name)] $($o.FullName)  $($o.LastWriteTime): discovery or command output named in Arctic Wolf's report"; $payloads += $o }
         foreach ($w in $shells) {
@@ -394,6 +402,10 @@ $patterns = [ordered]@{
     'request to a web shell name (_vti_ or w + hex)'  = '/(_vti_[0-9a-f]{6}|w[0-9a-f]{8})\.aspx'
     'Arctic Wolf probe path'                          = '(?i)/(nemesiis-probe\.aspx|NonexistantProbe\.aspx\.js|Probe\.ashx|iisstart\.htm\.js)'
     'Arctic Wolf web shell or output file'            = '(?i)/(resp1a2b3|nms_k7p)\.aspx|/(r399db|n1407d89c)\.txt'
+    'NemesIIS tool user agent (Rapid7)'               = '(?i)NemesIIS-(PoC|Killworld-Go|Key-Go)|Nemesiis-cve-2026-142748-weaponized'
+    'Field Effect in-process probe (X-Marker, #If P=0)' = '(?i)X-Marker|(#|%23)If(\+|%20)P=0'
+    'Field Effect web shell (lib_*.aspx)'             = '(?i)/lib_\w+\.aspx'
+    'cookieless token on an .ashx request (Equixly)'  = '(?i)/\([SXAF]\([^)/]*\)\)/[^ ?]*\.ashx'
 }
 $logDirs = @($sites | ForEach-Object { $_.LogDir }) + (Join-Path $env:windir 'System32\LogFiles\HTTPERR') | Select-Object -Unique
 $totalHits = 0
@@ -424,7 +436,7 @@ $stagerHits = 0
 # Bitdefender and Rapid7: the stager's script name, its PowerShell switches, and its encoded opening ("<# Validate cluster")
 $stager = 'Wmdrb|-OutPutFormat\s+Text\s+-Encod|PAAjACAAVgBhAGwAaQBkAGEAdABlACAAYwBsAHUAcwB0AGUAcgAg'
 # Huntress's and Field Effect's later updates: tools and markers seen after exploitation, from any parent
-$laterCmd = 'AutoGenKey|\b(find|findstr)(\.exe)?\b[^\r\n]*(machineKey|validationKey|decryptionKey)|appcmd(\.exe)?[^\r\n]*list\s+config[^\r\n]*machineKey|aspnet_regiis(\.exe)?[^\r\n]*-pdf?\s[^\r\n]*machineKey|Invoke-ConPtyShell|\\Temp\\svchost\.exe|nm-helper\.exe|\\Temp\\KB\d+\.tmp|ENDNMSS|NEMESIIS-END|NEMESIIS-CMD|__NEMESIIS_DONE__|ARTEX-P5-|avkiller|WinWatchdog|WinComponent|EdgeComponentStaging|MicrosoftEdgeUpdateTask[0-9a-f]{4}|45\.86\.68\.64|45\.248\.9\.172|179\.43\.175\.22|nemesiis2026|ProgramData\\netsvc|\\ProgramData\\winsvc\.exe|AGHelper_x64\.exe|\biis2\.exe|certutil[^\r\n]*-decode[^\r\n]*\.aspx|set /p=[A-Za-z0-9+/=]{20,}'
+$laterCmd = 'ValidationKeyInternal|DecryptionKeyInternal|==SITES==|NemesIISEND-|NEMESIIS-DL|infraestrutura-dab|coral-86\.eu\.org|182\.255\.88\.100|metadata\.google\.internal|AutoGenKey|\b(find|findstr)(\.exe)?\b[^\r\n]*(machineKey|validationKey|decryptionKey)|appcmd(\.exe)?[^\r\n]*list\s+config[^\r\n]*machineKey|aspnet_regiis(\.exe)?[^\r\n]*-pdf?\s[^\r\n]*machineKey|Invoke-ConPtyShell|\\Temp\\svchost\.exe|nm-helper\.exe|\\Temp\\KB\d+\.tmp|ENDNMSS|NEMESIIS-END|NEMESIIS-CMD|__NEMESIIS_DONE__|ARTEX-P5-|avkiller|WinWatchdog|WinComponent|EdgeComponentStaging|MicrosoftEdgeUpdateTask[0-9a-f]{4}|45\.86\.68\.64|45\.248\.9\.172|179\.43\.175\.22|nemesiis2026|ProgramData\\netsvc|\\ProgramData\\winsvc\.exe|AGHelper_x64\.exe|\biis2\.exe|certutil[^\r\n]*-decode[^\r\n]*\.aspx|set /p=[A-Za-z0-9+/=]{20,}'
 $start = @($Since, $LoaderSince) | Sort-Object | Select-Object -First 1
 $sources = @(
     @{ Log = 'Security'; Id = 4688; Parent = 'ParentProcessName'; Child = 'NewProcessName'; Cmd = 'CommandLine' },
@@ -475,7 +487,7 @@ try {
     $sb = @(Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-PowerShell/Operational'; Id = 4104; StartTime = $start } -ErrorAction Stop)
     foreach ($e in $sb) {
         $msg = [string]$e.Message
-        if ($msg -match 'Wmdrb|AmsiUtils|amsiInitFailed|AmsiScanBuffer|Invoke-ConPtyShell|ARTEX-P5-|avkiller|WinWatchdog|45\.86\.68\.64|nemesiis2026|EdgeComponentStaging') {
+        if ($msg -match 'Wmdrb|AmsiUtils|amsiInitFailed|AmsiScanBuffer|Invoke-ConPtyShell|ARTEX-P5-|avkiller|WinWatchdog|45\.86\.68\.64|nemesiis2026|EdgeComponentStaging|ValidationKeyInternal|DecryptionKeyInternal') {
             $sbHits++
             if ($sbHits -le 25) { Bad "$($e.TimeCreated)  script block with '$($Matches[0])' (stager, AMSI tampering, or a later script from Huntress or Field Effect), event record $($e.RecordId)" }
         } elseif ($msg -match '<# Validate cluster') {
@@ -567,7 +579,7 @@ Head '7. Live: connections and processes right now'
 $liveBad = 0
 $iocHostIps = '38.33.129.162', '38.33.135.99', '212.83.162.37', '149.104.111.71', '129.226.91.205', '38.102.85.181', '45.39.198.18',
     '179.43.175.22', '45.248.9.172', '45.86.68.64', '134.255.225.217', '38.242.137.130', '180.71.194.241', '59.96.60.100',
-    '104.243.43.115', '149.56.17.168', '132.243.175.158', '130.94.109.54', '149.104.83.63', '154.66.106.155', '130.12.182.25', '91.92.43.233', '104.223.123.137'
+    '104.243.43.115', '149.56.17.168', '132.243.175.158', '130.94.109.54', '149.104.83.63', '154.66.106.155', '130.12.182.25', '91.92.43.233', '104.223.123.137', '182.255.88.100'
 function Test-PublicIP([string]$ip) {
     if ($ip -match '^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0$|::1?$|fe80:|fc|fd)') { return $false }
     return $ip -match '^\d+\.\d+\.\d+\.\d+$|:'

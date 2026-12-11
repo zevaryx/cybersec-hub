@@ -103,6 +103,13 @@ const RULES = [
   ['mid', 'A web shell name from Kaseya\'s list: <code>health.aspx</code>, or <code>svc_</code> plus six characters <code>.aspx</code>. A real health-check page can share the first name', /[\\\/](health|svc_[a-z0-9]{6})\.aspx\b/i, 'Kaseya'],
   ['mid', 'Application settings files (<code>appsettings*.json</code>, <code>DefaultAppPool.config</code>): Bitdefender saw them compressed, encoded and taken', /appsettings[^\s\\\/"]*\.json|DefaultAppPool\.config/i, 'Bitdefender'],
   ['mid', 'A Unicode line or paragraph separator (<code>%E2%80%A8</code>, <code>%E2%80%A9</code>)', /[\u2028\u2029]|%E2%80%A[89]/i, 'Bitdefender, CERT-EU'],
+  ['bad', 'A NemesIIS exploit tool\'s user agent: <code>NemesIIS-PoC</code>, <code>NemesIIS-Killworld-Go</code>, <code>NemesIIS-Key-Go</code> or <code>Nemesiis-cve-2026-142748-weaponized</code>', /NemesIIS-(PoC|Killworld-Go|Key-Go)|Nemesiis-cve-2026-142748-weaponized/i, 'Rapid7'],
+  ['bad', 'Machine keys read from the running process (<code>ValidationKeyInternal</code>, <code>DecryptionKeyInternal</code>)', /ValidationKeyInternal|DecryptionKeyInternal/i, 'Field Effect, Guardz'],
+  ['bad', 'A script relay or installer server: <code>infraestrutura-dab.workers.dev</code>, <code>relay.coral-86.eu.org</code> or <code>182.255.88.100</code>', /infraestrutura-dab(\.|\[\.\])workers(\.|\[\.\])dev|relay(\.|\[\.\])coral-86(\.|\[\.\])eu(\.|\[\.\])org|\b182(\.|\[\.\])255(\.|\[\.\])88(\.|\[\.\])100\b/i, 'Field Effect, Guardz'],
+  ['bad', 'Markers and drops from Field Effect\'s and Guardz\'s reports: <code>==SITES==</code>, <code>NemesIISEND-</code>, <code>NEMESIIS-DL</code>, <code>lib_</code> web shells and <code>.b64</code> files, <code>nms</code> plus six digits <code>.txt</code>, <code>svchost.exe_N.b64</code>, <code>Temp\\i.bat</code>, <code>MinerMonitor</code> or <code>powershell.sys</code>', /==SITES==|NemesIISEND-|NEMESIIS-DL|[\\\/]lib_\w+\.(aspx|b64)\b|\bnms\d{6}\.txt|svchost\.exe_\d\.b64|\\Temp\\i\.bat\b|\\MinerMonitor\\|\\v1\.0\\powershell\.sys/i, 'Field Effect, Guardz'],
+  ['mid', '<code>X-Marker</code> or <code>#If P=0</code> in a request: Field Effect\'s in-process probe, which can leave no child process behind', /X-Marker|(#|%23)If([+ ]|%20)P=0/i, 'Field Effect'],
+  ['mid', 'A request for the Google Cloud metadata service (<code>metadata.google.internal</code>)', /metadata\.google\.internal/i, 'Field Effect'],
+  ['mid', 'A <code>WINMM.dll</code> outside <code>C:\\Windows</code>: Field Effect saw a signed <code>zoom.exe</code> side-load one', /\b[a-z]:\\(?!windows\\)[^\s"]*\\WINMM\.dll/i, 'Field Effect'],
 ];
 
 function decode(s) {

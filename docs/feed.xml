@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 17:36:00 -0700</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 09:41:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-11-0941</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-11-0941</guid>
+    <pubDate>Fri, 11 Dec 2026 09:41:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>CISA now lists NemesIIS as known to be used in ransomware. Added Field Effect's follow-up (two script relays, a second web shell method, machine keys read from memory, the side-loading hashes, and why neither child processes nor HTTP status codes prove an attempt failed), Rapid7's exploit-tool user agents, and, for CVE-2026-105519, Equixly's patch analysis (the trigger is a cookieless session token, the first link of the NemesIIS chain) and Guardz's incident report (link inferred). New indicators in the table, every query format, the checker and Test-NemesIIS.ps1, a third Sentinel query for denied-then-allowed requests, and the timeline put back in order.</description>
+  </item>
   <item>
     <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-10-1736</link>
