@@ -45,7 +45,7 @@
 .NOTES
   Run elevated, in Windows PowerShell 5.1 or PowerShell 7, on each IIS server.
   Source: https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/
-  Patterns: Huntress (through its 10 Dec update and indicator file), Field Effect (through Update 6,
+  Patterns: Huntress (through Update 6 of 10 Dec, its machine-key guidance and its indicator file), Field Effect (through Update 6,
   10 Dec), Bitdefender and Rapid7 (9 Dec 2026). Fixed builds: Microsoft's Security Update Guide for
   CVE-2026-142748, revision 2.1 (9 Dec 2026), and CVE-2026-105519, revision 1 (10 Dec 2026).
 #>
@@ -393,7 +393,7 @@ $stagerHits = 0
 # Bitdefender and Rapid7: the stager's script name, its PowerShell switches, and its encoded opening ("<# Validate cluster")
 $stager = 'Wmdrb|-OutPutFormat\s+Text\s+-Encod|PAAjACAAVgBhAGwAaQBkAGEAdABlACAAYwBsAHUAcwB0AGUAcgAg'
 # Huntress's and Field Effect's later updates: tools and markers seen after exploitation, from any parent
-$laterCmd = 'Invoke-ConPtyShell|\\Temp\\svchost\.exe|nm-helper\.exe|\\Temp\\KB\d+\.tmp|ENDNMSS|NEMESIIS-END|NEMESIIS-CMD|__NEMESIIS_DONE__|ARTEX-P5-|avkiller|WinWatchdog|WinComponent|EdgeComponentStaging|MicrosoftEdgeUpdateTask[0-9a-f]{4}|45\.86\.68\.64|45\.248\.9\.172|179\.43\.175\.22|nemesiis2026|ProgramData\\netsvc|\\ProgramData\\winsvc\.exe|AGHelper_x64\.exe|\biis2\.exe|certutil[^\r\n]*-decode[^\r\n]*\.aspx|set /p=[A-Za-z0-9+/=]{20,}'
+$laterCmd = 'AutoGenKey|\b(find|findstr)(\.exe)?\b[^\r\n]*(machineKey|validationKey|decryptionKey)|appcmd(\.exe)?[^\r\n]*list\s+config[^\r\n]*machineKey|aspnet_regiis(\.exe)?[^\r\n]*-pdf?\s[^\r\n]*machineKey|Invoke-ConPtyShell|\\Temp\\svchost\.exe|nm-helper\.exe|\\Temp\\KB\d+\.tmp|ENDNMSS|NEMESIIS-END|NEMESIIS-CMD|__NEMESIIS_DONE__|ARTEX-P5-|avkiller|WinWatchdog|WinComponent|EdgeComponentStaging|MicrosoftEdgeUpdateTask[0-9a-f]{4}|45\.86\.68\.64|45\.248\.9\.172|179\.43\.175\.22|nemesiis2026|ProgramData\\netsvc|\\ProgramData\\winsvc\.exe|AGHelper_x64\.exe|\biis2\.exe|certutil[^\r\n]*-decode[^\r\n]*\.aspx|set /p=[A-Za-z0-9+/=]{20,}'
 $start = @($Since, $LoaderSince) | Sort-Object | Select-Object -First 1
 $sources = @(
     @{ Log = 'Security'; Id = 4688; Parent = 'ParentProcessName'; Child = 'NewProcessName'; Cmd = 'CommandLine' },
