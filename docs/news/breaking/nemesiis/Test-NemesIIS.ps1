@@ -260,6 +260,7 @@ $badHashes = @{
     '92E0EF107B8F1091B57D552075417D246CB2ECE5ABEF48C85DA58D63C4BB7BBD' = 'TDGate loader script (Field Effect, Huntress)'
     '99D8CAC47B4375CC521D625FDBB3EF80DD735FB0B698C79B5D43DAC1FB974820' = 'ASPX web shell (Huntress)'
     '9A8E9D587B570D4074F1C8317B163AA8D0C566EFD88F294D9D85BC7776352A28' = 'GodPotato (Huntress)'
+    'BFB26C32A47B6DDD438B9073067353A3B7DC8083402E7CB5B2330FF89FDE023D' = 'file.exe shellcode loader (Bitdefender)'
     '9B37D451A5FF56A337A5398713326E98B07F70C672E3A1FD642DFC68A016D97B' = 'Rust miner dropper (Huntress)'
     'A07B4C8CB8C9703EA2A93E02F8E37C18B2C1DED8A01C35061ABC8AAFD6749636' = 'payload (Huntress)'
     'A50D9954C0A50E5804065A8165B18571048160200249766BFA2F75D03C8CB6D0' = 'svchost.exe malware (Huntress)'
@@ -283,6 +284,31 @@ $miner = @(foreach ($n in 'svchost.exe', 'nm-helper.exe') { $f = Join-Path $temp
 foreach ($m in $miner) { Bad "$($m.FullName)  $($m.LastWriteTime): Huntress saw a cryptominer under this name. The real svchost.exe only runs from System32." }
 $payloads += $kbFiles + $miner
 if (-not ($kbFiles.Count + $miner.Count)) { Good "No KB<digits>.tmp output files, svchost.exe or nm-helper.exe in $temp" }
+# Arctic Wolf: a copy of PowerShell in ProgramData, a file left after the fake svchost.exe runs, discovery output in the
+# default web root, and svchost.exe dropped under %TEMP%\mjPPoTab or %TEMP%\wiLpaAn7. The worker's %TEMP% depends on the
+# pool identity, so look in Windows\Temp and in every profile's Temp.
+$awFiles = @(foreach ($f in (Join-Path $env:ProgramData 'pwsh.exe'), (Join-Path $temp '.X83d322-u'),
+        (Join-Path $env:SystemDrive 'inetpub\wwwroot\r399db.txt')) { if (Test-Path -LiteralPath $f) { Get-Item -LiteralPath $f -Force } })
+$tempDirs = @($temp) + @(Get-ChildItem -Path (Join-Path $env:SystemDrive 'Users\*\AppData\Local\Temp'), (Join-Path $env:windir 'ServiceProfiles\*\AppData\Local\Temp') -Directory -Force -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+foreach ($t in $tempDirs) { foreach ($n in 'mjPPoTab', 'wiLpaAn7') { $f = Join-Path $t "$n\svchost.exe"; if (Test-Path -LiteralPath $f) { $awFiles += Get-Item -LiteralPath $f -Force } } }
+foreach ($a in $awFiles) { Bad "$($a.FullName)  $($a.LastWriteTime): a file name from Arctic Wolf's report" }
+$payloads += $awFiles
+if (-not $awFiles.Count) { Good 'None of Arctic Wolf''s file names (ProgramData\pwsh.exe, Temp\.X83d322-u, wwwroot\r399db.txt, Temp\mjPPoTab or wiLpaAn7\svchost.exe)' }
+# Bitdefender (10 Dec update) and Kaseya: newer stager script, download targets and web shell staging; cve.exe rebuilt from Base64 pieces
+$bkFiles = @(foreach ($f in (Join-Path $temp 'b.dat'), (Join-Path $env:ProgramData 'WinHost\winhost.exe'), (Join-Path $env:PUBLIC 'updater.exe'),
+        (Join-Path $env:PUBLIC 'client.exe'), (Join-Path $env:PUBLIC 'ws.b64'), (Join-Path $env:PUBLIC 'pot.ps1')) { if (Test-Path -LiteralPath $f) { Get-Item -LiteralPath $f -Force } })
+foreach ($t in $tempDirs) { $bkFiles += @(Get-ChildItem -LiteralPath $t -File -Force -Filter 'cve.exe_*.b64' -ErrorAction SilentlyContinue) }
+foreach ($b in $bkFiles) { Bad "$($b.FullName)  $($b.LastWriteTime): a file name from Bitdefender's or Kaseya's report" }
+$payloads += $bkFiles
+if (-not $bkFiles.Count) { Good 'None of Bitdefender''s or Kaseya''s newer file names (Temp\b.dat, ProgramData\WinHost\winhost.exe, Public\updater.exe, client.exe, ws.b64, pot.ps1, cve.exe_N.b64)' }
+# Arctic Wolf: the worker writes the exploit's code as App_Web_*.vb under Temporary ASP.NET Files before compiling it.
+# Sites written in VB.NET do this too, so this is a count to compare with what you expect, not a verdict.
+$vbSrc = @(Get-ChildItem -Path (Join-Path $env:windir 'Microsoft.NET\Framework*\v*\Temporary ASP.NET Files') -Recurse -File -Force -Filter 'App_Web_*.vb' -ErrorAction SilentlyContinue |
+    Where-Object { $_.LastWriteTime -ge $Since })
+if ($vbSrc.Count) {
+    Warn "$($vbSrc.Count) App_Web_*.vb source file(s) written since $($Since.ToString('d MMM')). Every working exploit compiles VB.NET; so do sites written in VB.NET. If none of your sites use VB, treat these as exploitation and read them:"
+    $vbSrc | Sort-Object LastWriteTime | Select-Object -First 15 | ForEach-Object { Info "$($_.LastWriteTime)  $($_.FullName)" }
+} else { Good "No App_Web_*.vb files written since $($Since.ToString('d MMM')) (the source ASP.NET compiles; a working exploit leaves one)" }
 foreach ($c in 'C:\cygwin', 'C:\cygwin64') {
     if (Test-Path -LiteralPath $c) {
         $ci = Get-Item -LiteralPath $c -Force
@@ -337,8 +363,11 @@ foreach ($s in $sites) {
         if ($errs) { Note "[$($s.Name)] $($errs.Count) folder(s) under $root could not be read" }
         $probe = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force -Filter 'zz_probe.txt' -ErrorAction SilentlyContinue)
         # Huntress: _vti_<6 hex>.aspx in subfolders; Field Effect: w<8 hex>.aspx in the web root. Patching doesn't remove them.
+        # Arctic Wolf: resp1a2b3.aspx, nms_k7p.aspx, and ant.aspx in the web root (an AntSword shell)
         $shells = @(Get-ChildItem -LiteralPath $root -Recurse -File -Force -Filter '*.aspx' -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -match '^(_vti_[0-9a-f]{6}|w[0-9a-f]{8})\.aspx$' })
+            Where-Object { $_.Name -match '^(_vti_[0-9a-f]{6}|w[0-9a-f]{8}|resp1a2b3|nms_k7p)\.aspx$' -or ($_.Name -match '^(ant|health|svc_[a-z0-9]{6})\.aspx$' -and $_.DirectoryName -eq $root.TrimEnd('\')) })
+        $outFiles = @(Get-ChildItem -LiteralPath $root -File -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -in 'r399db.txt', 'n1407d89c.txt' })
+        foreach ($o in $outFiles) { Bad "[$($s.Name)] $($o.FullName)  $($o.LastWriteTime): discovery or command output named in Arctic Wolf's report"; $payloads += $o }
         foreach ($w in $shells) {
             $h = (Get-FileHash -LiteralPath $w.FullName -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash
             $note = if ($h -and $badHashes.ContainsKey($h)) { "hash matches $($badHashes[$h])" } else { 'name matches a published web shell pattern' }
@@ -363,6 +392,8 @@ $patterns = [ordered]@{
     'NEMESIIS-RCE marker'                             = 'NEMESIIS-RCE'
     'full-width quote or paragraph separator, encoded' = '%EF%BC%82|%E2%80%A9'
     'request to a web shell name (_vti_ or w + hex)'  = '/(_vti_[0-9a-f]{6}|w[0-9a-f]{8})\.aspx'
+    'Arctic Wolf probe path'                          = '(?i)/(nemesiis-probe\.aspx|NonexistantProbe\.aspx\.js|Probe\.ashx|iisstart\.htm\.js)'
+    'Arctic Wolf web shell or output file'            = '(?i)/(resp1a2b3|nms_k7p)\.aspx|/(r399db|n1407d89c)\.txt'
 }
 $logDirs = @($sites | ForEach-Object { $_.LogDir }) + (Join-Path $env:windir 'System32\LogFiles\HTTPERR') | Select-Object -Unique
 $totalHits = 0
@@ -479,7 +510,19 @@ try {
     $excl = @((Get-MpPreference -ErrorAction Stop).ExclusionPath) | Where-Object { $_ -match 'ProgramData\\netsvc' }
     if ($excl) { $persistBad++; Bad "Microsoft Defender excludes $($excl -join ', '): Huntress saw a miner add this exclusion" }
 } catch { Info "Could not read Defender exclusions ($($_.Exception.Message.Trim())). Check for C:\ProgramData\netsvc by hand." }
-if (-not $persistBad) { Good 'No WinComponent, WinUpdate, WinWatchdog or MicrosoftEdgeUpdateTask<hex> tasks, no WinComponent Run value, no netsvc Defender exclusion' }
+# Bitdefender: connection strings from an IIS server used to turn on xp_cmdshell on SQL Servers. On a SQL Server this
+# shows as Application event 15457. Run this script on the SQL Servers your sites connect to, as well.
+try {
+    $xp = @(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 15457; StartTime = $Since } -ErrorAction Stop | Where-Object { $_.Message -match 'xp_cmdshell' })
+    foreach ($e in $xp | Select-Object -First 10) { $persistBad++; Bad "$($e.TimeCreated)  $($e.ProviderName): $((($e.Message -split "`n")[0]).Trim()) Bitdefender saw attackers turn on xp_cmdshell with stolen connection strings." }
+} catch { if ($_.Exception.Message -notmatch 'No events were found') { Info "Application 15457: not available ($($_.Exception.Message.Trim()))" } }
+# Arctic Wolf and Bitdefender: a backdoor local account named svc_iis plus six hex characters, added to Administrators
+try {
+    foreach ($u in @(Get-LocalUser -ErrorAction Stop | Where-Object { $_.Name -like 'svc_iis*' })) {
+        $persistBad++; Bad "Local account $($u.Name) (enabled: $($u.Enabled), last logon: $($u.LastLogon)): Arctic Wolf and Bitdefender report a backdoor account with this kind of name"
+    }
+} catch { Info "Could not list local accounts ($($_.Exception.Message.Trim())). Check for names starting svc_iis by hand." }
+if (-not $persistBad) { Good 'No WinComponent, WinUpdate, WinWatchdog or MicrosoftEdgeUpdateTask<hex> tasks, no WinComponent Run value, no netsvc Defender exclusion, no svc_iis* accounts, no xp_cmdshell turned on' }
 
 # Field Effect: event 4663 for w3wp.exe reading the WinSxS default.aspx the public exploit targets. Only exists if a
 # ReadData audit entry was set on that file beforehand, so report whether it is.
@@ -524,7 +567,7 @@ Head '7. Live: connections and processes right now'
 $liveBad = 0
 $iocHostIps = '38.33.129.162', '38.33.135.99', '212.83.162.37', '149.104.111.71', '129.226.91.205', '38.102.85.181', '45.39.198.18',
     '179.43.175.22', '45.248.9.172', '45.86.68.64', '134.255.225.217', '38.242.137.130', '180.71.194.241', '59.96.60.100',
-    '104.243.43.115', '149.56.17.168', '132.243.175.158'
+    '104.243.43.115', '149.56.17.168', '132.243.175.158', '130.94.109.54', '149.104.83.63', '154.66.106.155', '130.12.182.25', '91.92.43.233', '104.223.123.137'
 function Test-PublicIP([string]$ip) {
     if ($ip -match '^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0$|::1?$|fe80:|fc|fd)') { return $false }
     return $ip -match '^\d+\.\d+\.\d+\.\d+$|:'
