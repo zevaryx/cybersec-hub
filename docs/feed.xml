@@ -6,8 +6,24 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 10 Dec 2026 17:09:00 -0700</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 17:36:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-10-1736</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-10-1736</guid>
+    <pubDate>Thu, 10 Dec 2026 17:36:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>The House hearing happened: the only detailed account so far (WiseVoter) doesn't mention encryption; SCMP's paywalled report opens on it. Nothing new from the NSA, CISA, NIST or the labs, and still no named curves.</description>
+  </item>
+  <item>
+    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1736</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1736</guid>
+    <pubDate>Thu, 10 Dec 2026 17:36:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Added Arctic Wolf: 34,794 exploit attempts, the compiler footprint every working exploit leaves (App_Web_*.vb, vbc.exe, cvtres.exe), machine keys read from memory, web shell names, a svc_iis* backdoor account, and data sent out through webhook.site and ntfy.sh. Corrected the first-hand section: Bitdefender has since reported the same dump of AI-service environment variables, and Field Effect and Huntress similar keyword searches, so it no longer says these go beyond the published reports. Added Bitdefender's 10 December update: settings files taken whole, a svc_iis backdoor administrator account, the first lateral movement (to SQL Server through xp_cmdshell), and six new stager and download servers; and Kaseya's web shell names and staging files. Twenty-seven new indicator rows; every query, the checker and Test-NemesIIS.ps1 updated, with new SQL Server queries, a new Sigma rule and three new Suricata rules. Also fixed the "last updated" time at the top of this page, which had been stuck at 9 December.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1709</link>

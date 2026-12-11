@@ -22,7 +22,7 @@ const BREAKING = /*DATA*/[
     "status": "BREAKING",
     "title": "NemesIIS: Windows web servers running ASP.NET are being taken over with one request",
     "url": "news/breaking/nemesiis/",
-    "updated": "2026-12-10 17:09 MST",
+    "updated": "2026-12-10 17:36 MST",
     "summary": "A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, and Microsoft confirms it: more than 3,000 servers hit, attempted ransomware, Cobalt Strike, web shells and stolen machine keys that survive patching. Now a second exploited IIS flaw, CVE-2026-105519, has an emergency out-of-band Windows update. Install the December .NET Framework update and the out-of-band Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks."
   },
   {
@@ -32,7 +32,7 @@ const BREAKING = /*DATA*/[
     "statusSince": "2026-12-08T10:28:00-07:00",
     "title": "NSA: move to post-quantum cryptography now, after AI companies disclose new attacks",
     "url": "news/breaking/ecc-break/",
-    "updated": "2026-12-10 10:40 MST",
+    "updated": "2026-12-10 17:36 MST",
     "summary": "The NSA says immediately accelerate the move to post-quantum crypto: OpenAI and Anthropic now confirm their researchers found weaknesses in some cryptography in use, not in the post-quantum standards. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); nine tech companies back it, Chrome and Edge will distrust P-256 certificate authorities from March 2027 (Chrome warns it may go further), NIST promises a faster deprecation timeline, Mozilla says the advance is in classical cryptanalysis, and the New York Times reports the labs priced an attack at hundreds of millions to billions of dollars. What's known, what to migrate first."
   },
   {
