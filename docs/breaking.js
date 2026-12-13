@@ -27,13 +27,14 @@ const BREAKING = /*DATA*/[
   },
   {
     "id": "ecc-break",
-    "status": "DEVELOPING",
+    "status": "RETIRED",
     "feedStatus": "BREAKING",
     "statusSince": "2026-12-08T10:28:00-07:00",
-    "title": "NSA: move to post-quantum cryptography now, after AI companies disclose new attacks",
+    "statusSinceAs": "DEVELOPING",
+    "title": "The NSA's elliptic-curve warning: what we know, and what we don't",
     "url": "news/breaking/ecc-break/",
-    "updated": "2026-12-10 17:36 MST",
-    "summary": "The NSA says immediately accelerate the move to post-quantum crypto: OpenAI and Anthropic now confirm their researchers found weaknesses in some cryptography in use, not in the post-quantum standards. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); nine tech companies back it, Chrome and Edge will distrust P-256 certificate authorities from March 2027 (Chrome warns it may go further), NIST promises a faster deprecation timeline, Mozilla says the advance is in classical cryptanalysis, and the New York Times reports the labs priced an attack at hundreds of millions to billions of dollars. What's known, what to migrate first."
+    "updated": "2026-12-13 00:51 MST",
+    "summary": "Archived live coverage from 2 to 10 December. The full story: AI labs found weaknesses in some of the internet's cryptography, the NSA says move to post-quantum now, and the curves are still officially unnamed."
   },
   {
     "id": "pqc-break",
@@ -116,11 +117,20 @@ const BREAKING = /*DATA*/[
   // ---------------------------------------------------------------- news page archive (every item, retired ones too)
   const archive = document.getElementById('breaking-archive');
   if (archive) {
-    archive.innerHTML = BREAKING.map(i => {
+    const row = i => {
       const w = when(i);
       return `<li data-status="${esc(i.status)}">${chip(i.status)} <a href="${esc(href(i))}">${esc(i.title)}</a>` +
         ` <time datetime="${esc(w.iso)}">updated ${esc(w.text)}</time><span class="bn-summary">${esc(i.summary)}</span></li>`;
-    }).join('');
+    };
+    // Live stories stay listed; archived (RETIRED) ones fold away behind a closed <details> so they don't crowd the page.
+    const retired = BREAKING.filter(i => i.status === 'RETIRED');
+    archive.innerHTML = live.map(row).join('');
+    archive.hidden = !live.length;
+    if (retired.length) {
+      archive.insertAdjacentHTML('afterend',
+        `<details class="bn-archived"><summary>Archived stories (${retired.length})</summary>` +
+        `<ol class="bn-archive">${retired.map(row).join('')}</ol></details>`);
+    }
     const sec = archive.closest('section');
     if (sec) sec.hidden = !BREAKING.length;
   }

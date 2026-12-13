@@ -6,8 +6,24 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 11 Dec 2026 09:41:00 -0700</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 00:51:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · ARCHIVED: The NSA's elliptic-curve warning: what we know, and what we don't</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-13-0051</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-13-0051</guid>
+    <pubDate>Sun, 13 Dec 2026 00:51:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Archived. Updates have slowed, though the main questions are still open: which curves, how much weaker, and what an attack costs. The full account is now a standalone article, The NSA's elliptic-curve warning: what we know, and what we don't, with a section on what we still don't know. If those questions are answered, that will be a new story. This page stays as it stood, for the record.</description>
+  </item>
+  <item>
+    <title>The NSA's elliptic-curve warning: what we know, and what we don't</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/2026-12-nsa-elliptic-curve-warning/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/2026-12-nsa-elliptic-curve-warning/</guid>
+    <pubDate>Sun, 13 Dec 2026 00:51:00 -0700</pubDate>
+    <category>News</category>
+    <description>OpenAI and Anthropic found weaknesses in some of the internet's cryptography, and the NSA says move to post-quantum now. What's confirmed, what's reported, what's still unknown, what has already changed in browsers and governments, explained at three levels, and what to do, with a key checker.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-11-0941</link>
@@ -17,7 +33,7 @@
     <description>CISA now lists NemesIIS as known to be used in ransomware. Added Field Effect's follow-up (two script relays, a second web shell method, machine keys read from memory, the side-loading hashes, and why neither child processes nor HTTP status codes prove an attempt failed), Rapid7's exploit-tool user agents, and, for CVE-2026-105519, Equixly's patch analysis (the trigger is a cookieless session token, the first link of the NemesIIS chain) and Guardz's incident report (link inferred). New indicators in the table, every query format, the checker and Test-NemesIIS.ps1, a third Sentinel query for denied-then-allowed requests, and the timeline put back in order.</description>
   </item>
   <item>
-    <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · DEVELOPING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-10-1736</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-10-1736</guid>
     <pubDate>Thu, 10 Dec 2026 17:36:00 -0700</pubDate>
@@ -49,7 +65,7 @@
     <description>A second exploited IIS flaw: Microsoft's out-of-band update for CVE-2026-105519, found while investigating NemesIIS, which affects apps using ASP.NET Forms authentication with access rules in their configuration. Added the updates and fixed builds, why it doesn't replace the .NET update, Microsoft's Azure Front Door stopgap, a Defender query for the alerts Microsoft lists, the timeline and CISA's 13 December deadline. Test-NemesIIS.ps1 now checks the out-of-band update against Microsoft's fixed builds and lists sites set up the way this flaw needs. Read in full: Microsoft's advisory (through its API) and blog post, CISA's alert, the CVE and NVD records, and BleepingComputer's report.</description>
   </item>
   <item>
-    <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · DEVELOPING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-10-1040</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-10-1040</guid>
     <pubDate>Thu, 10 Dec 2026 10:40:00 -0700</pubDate>
@@ -89,7 +105,7 @@
     <description>First published. Read in full: Huntress's report with its 9 December update, Field Effect's report, Searchlight Cyber's announcement and full write-up, VulnCheck's analysis, watchTowr's page, Microsoft's advisory, Azure WAF rules and Exchange team post, CISA's KEV entry and NVD's record. GreyNoise, Previdian and Blackpoint numbers are via BleepingComputer. The hunting queries and scripts are ours, written from the published indicators and from what we've seen first-hand on affected servers: attackers printing environment variables, searching config files for API tokens and reading AWS credential files. A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, and Microsoft confirms it: more than 3,000 servers hit, attempted ransomware, Cobalt Strike, web shells and stolen machine keys that survive patching. Now a second exploited IIS flaw, CVE-2026-105519, has an emergency out-of-band Windows update. Install the December .NET Framework update and the out-of-band Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks.</description>
   </item>
   <item>
-    <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · DEVELOPING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-08-1638</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-08-1638</guid>
     <pubDate>Tue, 08 Dec 2026 16:38:00 -0700</pubDate>
@@ -97,7 +113,7 @@
     <description>Added the New York Times' report of 7 December, read in full via the Philadelphia Inquirer: unnamed sources say the discoveries "involve a serious mathematical attack on elliptic curve cryptography", found by Anthropic in October and largely replicated by OpenAI in November, and that it "appeared to only affect a weaker version of ECC". Officially, no algorithm has been named. Added Anthropic's Usage Policy change barring Claude from developing new attacks on widely used cryptography, and Microsoft president Brad Smith's call for limits on AI "designed to break encryption", both read in full. The Cryptography Incident Review Group has published nothing since its 30 November statement.</description>
   </item>
   <item>
-    <title>UPDATE · DEVELOPING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · DEVELOPING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-08-1028</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-08-1028</guid>
     <pubDate>Tue, 08 Dec 2026 10:28:00 -0700</pubDate>
@@ -105,7 +121,7 @@
     <description>We've moved this story from breaking to developing: updates have slowed, and it stays on the front page. Added cryptographer Steven Bellovin's reading, read in full: "This is not an emergency", though the more sensitive your systems, the sooner you should move. Nothing new from the NSA, NIST, CISA or the companies since our last update; NIST's page is still dated 3 December, the House hearing is still set for 10 December, and OpenSSH 10.7 isn't out yet.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-07-1852</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-07-1852</guid>
     <pubDate>Mon, 07 Dec 2026 18:52:00 -0700</pubDate>
@@ -113,7 +129,7 @@
     <description>Added Axios co-founder Jim VandeHei's column of 6 December, read in full: the labs haven't cracked encryption but believe they "plausibly COULD if they threw enough compute at it", and the NSA reviews unreleased models "more thoroughly than publicly known"; no named sources, labelled reported. Added Christopher Soghoian's case for letting briefed cryptographers and NIST speak, Nicholas Weaver's reading ("significant but not catastrophic"), Representative Thomas Massie's backdoor claim with the caveat that nothing public supports it, and the labs' line that "systems earn trust by surviving repeated attempts to break them". No new statements from the government or the signatories.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-07-1042</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-07-1042</guid>
     <pubDate>Mon, 07 Dec 2026 10:42:00 -0700</pubDate>
@@ -121,7 +137,7 @@
     <description>Added Reuters' report, read in full via CNBC, that the NSA is weighing security clearances, limits on commercial users and a first look at findings for AI cryptography research, and that Google paused such work in November and Anthropic in October; unnamed sources, labelled reported. Added XDA's finding that Chrome moved its configuration-signing key to a hybrid P-256 and ML-DSA-44 key on 21 November, which we confirmed in Chromium's code review; why is not public. Added Windows' reported 23 February 2027 date for dropping P-256 roots, via CTLogs, and Damien Miller's note that OpenSSH 10.7 is "due within a few weeks". Sam Altman's comment is second-hand, via TNW.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-06-1740</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-06-1740</guid>
     <pubDate>Sun, 06 Dec 2026 17:40:00 -0700</pubDate>
@@ -129,7 +145,7 @@
     <description>Added a speculation callout on how much weaker the curves might be: Alfred Menezes's guess of a cube-root attack, about 2^85 operations for P-256 and 2^128 for P-384, and Neil Madden's reading of it ("No. At least not on the basis of the above speculation"), with his advice to move to 384-bit curves or larger as a stopgap. Both read in full; both call it speculation. Added Scott Aaronson's reading of the labs' statement, which he thinks most likely concerns some subset of elliptic-curve cryptography, RSA and Diffie-Hellman, and OpenAI's denial of a P=BQP rumour. No new statements from governments or the signatories since our last update; NIST's revised timeline is still to come.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-06-1328</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-06-1328</guid>
     <pubDate>Sun, 06 Dec 2026 13:28:00 -0700</pubDate>
@@ -137,7 +153,7 @@
     <description>Added Chrome's notice to certificate authorities, read in full: the 15 March date "could" move earlier and other algorithms, "including for subscriber certificates", could follow, and 90-day certificates from P-256 CAs issued from 15 December will break before they expire. Google Trust Services, read in full, will revoke all its P-256 intermediates within 90 days and has switched its default to RSA. Added the European Commission ("we share the assessment"), from its own briefing transcript; Bitsight's count of P-256 in new certificates; OpenSSH's unreleased switch of its default key type to P-384, checked in its commits; and, read in full on X, Nadim Kobeissi and Jonas Nick on why the curves look weakened rather than broken, and Chris Krebs's correction of his earlier post.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-05-1733</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-05-1733</guid>
     <pubDate>Sat, 05 Dec 2026 17:33:00 -0700</pubDate>
@@ -145,7 +161,7 @@
     <description>Added OpenAI and Anthropic's joint statement of 5 December, read in full on both sites: their researchers "separately found weaknesses in some of the cryptography that protects the internet", the weaknesses don't affect NIST's post-quantum standards and aren't "an immediate threat to the public", and they're what the government's 2 December statement referred to. That confirms the Financial Times' report that the findings were theirs, so the short version now says so. Both companies are moving their own systems to post-quantum cryptography in the first half of 2027. Added Shafi Goldwasser's Fortune piece, cited in the statement and read in full, and Axios's report, read in full, of a statement from DNI Jay Clayton. Correction: the 2 December industry statement now lists nine signers, adding Meta; it listed eight when we read it on 2 December.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-05-1506</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-05-1506</guid>
     <pubDate>Sat, 05 Dec 2026 15:06:00 -0700</pubDate>
@@ -153,7 +169,7 @@
     <description>Added four more governments, each read in full: India's CERT-In (a "Critical" advisory telling site operators to check chains for P-256), Singapore's CSA (timelines "remain unchanged"), New Zealand's NCSC ("not advising organisations to take urgent action") and Poland's national migration plan of 3 December, in Polish, which replaces our earlier second-hand line and doesn't itself mention AI. Added the House subcommittee hearing on frontier AI and encryption set for 10 December, and Reuters' report that the White House and AI-accord companies "reiterated" the threat isn't "immediate and widespread".</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-2048</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-2048</guid>
     <pubDate>Fri, 04 Dec 2026 20:48:00 -0700</pubDate>
@@ -161,7 +177,7 @@
     <description>Added NIST's statement of 3 December, read in full: it "remains confident" in its post-quantum standards after assessing Anthropic's research and will soon publish "a revised and more aggressive deprecation timeline". Added Microsoft Edge's plan, read in full, to distrust ECDSA P-256 CA keys by 15 March 2027, and Google Trust Services' pause on ECDSA issuance until it has P-384 intermediates, read in full. Added Ryan Hurst's count of affected CAs and certificates, Chris Krebs via CyberScoop, Filippo Valsorda and Russ Cox on Bluesky, and VMware's post-quantum update for its customers, read in full, with its OpenSSL FIPS claim checked against NIST.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-1251</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-1251</guid>
     <pubDate>Fri, 04 Dec 2026 12:51:00 -0700</pubDate>
@@ -169,7 +185,7 @@
     <description>Added France's ANSSI advisory of 4 December, read in full in French: no immediate practical implication as far as it knows, keep migrating, end-of-2030 deadline unchanged. Added The Record's account of the NCSC briefing (reported): the discovery is "new" and "valid", learned "through classified channels", and not expected to be usable by criminals. Added Adam Back's point that the advisory's exclusion of P-256 dates back to 2015. We checked five more sites against Chrome's P-256 cutoff: chatgpt.com, openai.com, api.anthropic.com, x.ai and www.fbi.gov all chain through a P-256 intermediate.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-0755</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-04-0755</guid>
     <pubDate>Fri, 04 Dec 2026 07:55:00 -0700</pubDate>
@@ -177,7 +193,7 @@
     <description>Added three responses from 3 December, read in full. Chrome will stop trusting ECDSA P-256 certificate authority keys from 15 March 2027; our own check found Google Trust Services' WE1 and WE2 intermediates use P-256. Mozilla understands there has been "a substantial advance in classical cryptanalysis" and Firefox will prefer P-384 over X25519 and P-256 where hybrid key exchange isn't available. Let's Encrypt recommends P-384 or RSA-3072 certificates and aims for post-quantum Merkle Tree Certificates in early February 2027. Added a command to check your certificate chain, and updated the migration advice and dates.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-2147</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-2147</guid>
     <pubDate>Thu, 03 Dec 2026 21:47:00 -0700</pubDate>
@@ -185,7 +201,7 @@
     <description>Added Australia's response to the advisory, read in full: the ASD "supports the US advisory position" and says frontier AI is "now also showing" it can find weaknesses in some traditional asymmetric cryptography. Our earlier line that Australia had only commented on the lattice papers is out of date and has been replaced. Added NBC News's report that an unnamed source says the findings came from one frontier AI lab and affect "curve25519 and P-256"; Poland's reported migration recommendation; Prime Minister Albanese on Five Eyes cooperation (reported); Thomas Ptacek's reaction; and a note on the Cryptography Incident Review Group, which hasn't commented on the advisory.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1637</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1637</guid>
     <pubDate>Thu, 03 Dec 2026 16:37:00 -0700</pubDate>
@@ -193,7 +209,7 @@
     <description>Added two reports from unnamed sources, neither confirmed. The Financial Times says the findings behind the advisory were OpenAI's and Anthropic's, not the lattice papers, and didn't affect RSA; we couldn't read the article and rely on Reuters' and Techmeme's summaries. The New York Times, read in full, says the NSA asked OpenAI and Anthropic to pause cryptographic research, and reports the NCSC's chief technology officer saying at a briefing that the worries are "not related to the newly published Anthropic research". Added Cloudflare CEO Matthew Prince's earlier replies saying his briefing was "siloed" from the lattice announcement, Reuters' report that he deleted at least one post, reactions from Matt Blaze and Kim Zetter, and Canada's position as reported by The Logic. OpenAI and Anthropic haven't commented.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1311</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1311</guid>
     <pubDate>Thu, 03 Dec 2026 13:11:00 -0700</pubDate>
@@ -201,7 +217,7 @@
     <description>Added Bruce Schneier's blog post, read in full: he reads the advisory as implying "a break to elliptic curve systems", and in an update says "a reliable source" told him "ECC P-256 was broken", in cryptographers' sense of weaker than expected, with "other things" safe "for now". That's one unnamed source and is labelled as reported. Added The Information's report (30 November; paywalled, public summary only) that OpenAI told its researchers to stop using its AI on problems that might break cryptography.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1146</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1146</guid>
     <pubDate>Thu, 03 Dec 2026 11:46:00 -0700</pubDate>
@@ -209,7 +225,7 @@
     <description>Added Google's response, read in full on X: Heather Adkins, its vice president of security, says Google has been "championing this transition since 2015" and supports the NSA's guidance, and chief executive Sundar Pichai welcomed it. Neither says whether Google was briefed. Added two cryptographers' reactions reported by Al Jazeera: Damien Stehlé ("very serious") and Daniele Micciancio. No new word from the NSA, CISA or ONCD, the UK, Germany or the other signatories.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1044</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1044</guid>
     <pubDate>Thu, 03 Dec 2026 10:44:00 -0700</pubDate>
@@ -217,7 +233,7 @@
     <description>Correction: we've now read the Australian Signals Directorate's blog in full. It's about Anthropic's lattice papers (last reviewed 2 December) and doesn't mention the NSA advisory; at 10:36 we'd reported it second-hand as a response to the advisory, as some coverage did. Replaced that with ASD's own words: keep migrating, accelerate for high-risk uses, build crypto agility, and "We should expect AI to find more of these weaknesses."</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1036</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-03-1036</guid>
     <pubDate>Thu, 03 Dec 2026 10:36:00 -0700</pubDate>
@@ -225,7 +241,7 @@
     <description>Added Cloudflare's "Project Quantum Leap", read in full: it moves its full post-quantum migration from 2029 to 2027 and speeds up post-quantum authentication, citing its own analysis and the joint statement. Added Germany's BSI (press release read in full; it sees no immediate, large-scale threat but advises a quick switch and warns timelines may have to be shortened), the NCSC's blog on crypto agility, and Australia's ASD (second-hand; its site blocked our download). Added Prince's later "We're not doomed" post, Rob Joyce's sceptical LinkedIn post ("There is no break of RSA"), Microsoft's and Apple's confirmation to Reuters that they signed, and the House request for a classified briefing (via Nextgov). No new word from the NSA, CISA or ONCD.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-2233</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-2233</guid>
     <pubDate>Wed, 02 Dec 2026 22:33:00 -0700</pubDate>
@@ -233,7 +249,7 @@
     <description>Added AWS's post, read in full: it backs the NSA guidance, says it has "already migrated a significant majority" of its API endpoints to post-quantum cryptography and is "accelerating" the rest, and tells customers mid-migration to "continue". It doesn't say whether AWS was briefed. No new word from the NSA, CISA or ONCD, and no new posts from the other signatories that we could find.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-2225</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-2225</guid>
     <pubDate>Wed, 02 Dec 2026 22:25:00 -0700</pubDate>
@@ -241,7 +257,7 @@
     <description>Added the industry response: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle back the US guidance in a joint statement, and Cloudflare's CEO Matthew Prince says the company was "briefed on something" and to "Assume anything that uses RSA or Elliptic Curve cryptography." That widens the stopgap advice for RSA-3072 and P-384. Also added the UK's response, read in full from the NCSC: its chief executive Richard Horne says the NSA advisory reinforces the UK's timelines (highest-priority post-quantum work by 1 January 2031), and its chief technology officer Ollie Whitehouse says the lattice papers don't threaten ML-KEM or ML-DSA. Added the NCSC's 2028, 2031 and 2035 milestones to the deadlines and the timeline. The NSA hasn't issued any clarification or new document since publishing.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>UPDATE · BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1934</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1934</guid>
     <pubDate>Wed, 02 Dec 2026 19:34:00 -0700</pubDate>
@@ -249,12 +265,12 @@
     <description>Added "What's coming" to the timeline: the deadlines already set by Executive Order 14412 and NSA's CNSA 2.0 FAQ, from the order's 180-day items (about 19 December) to 2035.</description>
   </item>
   <item>
-    <title>BREAKING: NSA: move to post-quantum cryptography now, after AI companies disclose new attacks</title>
+    <title>BREAKING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1911</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1911</guid>
     <pubDate>Wed, 02 Dec 2026 19:11:00 -0700</pubDate>
     <category>Breaking</category>
-    <description>First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named. The NSA says immediately accelerate the move to post-quantum crypto: OpenAI and Anthropic now confirm their researchers found weaknesses in some cryptography in use, not in the post-quantum standards. Its advisory points at 256-bit elliptic curves (P-256, X25519, Ed25519); nine tech companies back it, Chrome and Edge will distrust P-256 certificate authorities from March 2027 (Chrome warns it may go further), NIST promises a faster deprecation timeline, Mozilla says the advance is in classical cryptanalysis, and the New York Times reports the labs priced an attack at hundreds of millions to billions of dollars. What's known, what to migrate first.</description>
+    <description>First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named. Archived live coverage from 2 to 10 December. The full story: AI labs found weaknesses in some of the internet's cryptography, the NSA says move to post-quantum now, and the curves are still officially unnamed.</description>
   </item>
   <item>
     <title>Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>

@@ -112,10 +112,17 @@ Where these rules conflict with an agent's defaults, these win.
   "Breaking:" in `<title>`, the description and `og:title`, the `og:image:alt`,
   and regenerate `og-image.png` with `tools/page-probe/make-og.sh` and the new
   status, adding a `?v=` to the `og:image` URL so Discord and others refetch it.
-- When a story settles: write it up as a standalone story, set the breaking
-  entry to RETIRED with `feedStatus` keeping its old status, change the live
-  page's banner to ARCHIVED with a link to the article, add a final "Archived"
-  log entry, and otherwise keep the live page as it stood.
+- When updates slow (the news cycle has moved on), even if questions are still
+  open: write it up as a standalone story with a "What we still don't know"
+  section, set the breaking entry to RETIRED with `feedStatus` keeping its old
+  status (if it was DEVELOPING, keep `statusSince` and add `"statusSinceAs":
+  "DEVELOPING"` so those feed items keep their titles too), change the live page's banner to ARCHIVED with a link to the article,
+  add a final "Archived" log entry, and otherwise keep the live page as it
+  stood. Point links elsewhere on the site (talk decks, round-ups) at the new
+  article. If the open questions are answered later, that's a new standalone
+  article linked from the first, not a reopened breaking page.
+- The news page lists live breaking stories; RETIRED ones fold behind a closed
+  "Archived stories (N)" toggle (drawn by `breaking.js`).
 - Article pages load deck.css, so deck classes reused in articles (e.g.
   `.timeline`, `.callout b`) need `.article-page` overrides in hub.css. Check
   any new reuse with a screenshot.

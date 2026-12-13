@@ -57,7 +57,8 @@ for b in json.loads(m.group(1)):
         last = n == len(entries) - 1
         old = b.get('feedStatus', b['status'])   # older items keep their status
         if 'statusSince' in b and datetime.fromisoformat(iso) >= datetime.fromisoformat(b['statusSince']):
-            old = b['status']                     # entries from the status change on use the new status
+            old = b.get('statusSinceAs', b['status'])  # entries from the status change on use the new status
+                                                       # (statusSinceAs: that status, when the story has since moved on, e.g. DEVELOPING then RETIRED)
         st = 'ARCHIVED' if (b['status'] == 'RETIRED' and last) else old
         title = f"{st}: {b['title']}" if n == 0 else f"UPDATE · {st}: {b['title']}"
         items.append(dict(title=title, link=f'{url}#{eid}', guid=f'{url}#{eid}', date=datetime.fromisoformat(iso),

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The NSA's elliptic-curve warning: what we know, and what we don't · zevaryx</title>
+<meta name="description" content="On 2 December 2026 the NSA told national security systems to move to post-quantum cryptography immediately, after OpenAI and Anthropic found weaknesses in some of the cryptography that protects the internet. Where things stand: what's confirmed, what's reported, what's still unknown, what has already changed, and what to do.">
+<meta name="theme-color" content="#07060f">
+<link rel="canonical" href="https://zevaryx.github.io/cybersec-hub/news/2026-12-nsa-elliptic-curve-warning/">
+<link rel="alternate" type="application/rss+xml" title="zevaryx · cybersec hub" href="https://zevaryx.github.io/cybersec-hub/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zevaryx · cybersec hub">
+<meta property="og:title" content="The NSA's elliptic-curve warning: what we know, and what we don't">
+<meta property="og:description" content="AI labs found weaknesses in some of the internet's cryptography; the NSA says move to post-quantum now. Reports point at 256-bit elliptic curves. What's confirmed, what isn't, and what to do.">
+<meta property="og:url" content="https://zevaryx.github.io/cybersec-hub/news/2026-12-nsa-elliptic-curve-warning/">
+<meta property="og:image" content="https://zevaryx.github.io/cybersec-hub/news/2026-12-nsa-elliptic-curve-warning/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The headline: The NSA's elliptic-curve warning: what we know, and what we don't.">
+<meta property="article:published_time" content="2026-12-13T00:51:00-07:00">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Crect x='5' y='7' width='22' height='18' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Cpath d='M9 13h14M9 18h9' stroke='%23ff2e88' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../shared/deck.css">
+<link rel="stylesheet" href="../../hub.css?v=2026-12-11">
+<link rel="stylesheet" href="article.css">
+</head>
+<body class="hub article-page">
+
+<header class="hub-head">
+  <div class="hub-wrap">
+    <p class="eyebrow"><a href="../../" class="hub-crumb">// ZEVARYX · CYBERSEC HUB</a> · <a href="../" class="hub-crumb">NEWS</a> · STORY</p>
+    <h1 class="article-title">The NSA's elliptic-curve warning: what we know, and what we don't</h1>
+    <p class="article-meta"><span class="tag tag-c">Story</span> <time datetime="2026-12-13">13 December 2026</time> <span>· about 18 minutes to read, plus an expert section</span></p>
+    <p class="lede">On 2 December 2026 the NSA told the owners of US national security systems to "immediately accelerate the transition to post-quantum cryptography", because AI companies had disclosed "discoveries that impact the security of some cryptography currently in use". Three days later OpenAI and Anthropic said the discoveries were theirs. Nobody official has named the algorithms, but unnamed sources, browsers and most cryptographers point the same way: 256-bit elliptic curves such as P-256 and X25519. The government says it isn't "an immediate and widespread threat". The news has slowed; the questions haven't been answered. This is where things stand, what has already changed, and what to do.</p>
+    <p class="present-bar"><a class="btn btn-ghost btn-sm" href="../breaking/ecc-break/">Our live coverage, 2–10 December, archived</a></p>
+  </div>
+</header>
+
+<main class="hub-wrap article">
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h" class="hub-h2">On this page</h2>
+    <ol>
+      <li><a href="#short">In short</a></li>
+      <li><a href="#happened">What happened</a></li>
+      <li><a href="#known">Confirmed, reported, inferred</a></li>
+      <li><a href="#unknown">What we still don't know</a></li>
+      <li><a href="#changed">What has already changed</a></li>
+      <li><a href="#research">The argument over the research</a></li>
+      <li><a href="#sizes">Which algorithms to move off</a></li>
+      <li><a href="#simple">Explain it at your level</a>
+        <ol>
+          <li><a href="#beginner">Beginner: the lock on your front door</a></li>
+          <li><a href="#intermediate">Intermediate: two jobs, two fixes</a></li>
+          <li><a href="#expert">Expert: what "weaker" could mean</a></li>
+        </ol>
+      </li>
+      <li><a href="#do">What to do</a></li>
+      <li><a href="#check">Check a key</a></li>
+      <li><a href="#timeline">Timeline</a>, and <a href="#coming">what's coming</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <section id="short" class="article-sec">
+    <div class="short-box">
+      <h2>In short</h2>
+      <ul class="rules">
+        <li><b>The warning:</b> the NSA, CISA and the White House's cyber office said on 2 December that AI companies had disclosed weaknesses in "some cryptography currently in use". The NSA told national security systems to move to post-quantum cryptography immediately. The same statement says the advances "do not present an immediate and widespread threat".</li>
+        <li><b>Who found them:</b> OpenAI and Anthropic, confirmed by the two companies on 5 December. The weaknesses "are in the underlying mathematics and have always existed", "do not affect NIST’s post-quantum standards" and "aren’t an immediate threat to the public".</li>
+        <li><b>What's affected:</b> officially unnamed. The New York Times' unnamed sources say elliptic-curve cryptography, "a weaker version" of it, with no quantum computer needed. The NSA's own inventory list, and cryptographers' readings of it, point at 256-bit curves: P-256, X25519 and Ed25519. P-384 and RSA-3072 are still the government's stopgaps.</li>
+        <li><b>Already changed:</b> Chrome and Edge stop trusting P-256 certificate authorities on 15 March 2027. Firefox prefers P-384. Let's Encrypt recommends P-384 or RSA-3072. Cloudflare, OpenAI and Anthropic moved their own post-quantum deadlines into 2027.</li>
+        <li><b>Still unknown:</b> which curves, how much weaker, what an attack costs (the Times' sources say "hundreds of millions to billions of dollars", but not per what), and whether the NSA's reported rules for AI cryptography research become formal.</li>
+        <li><b>Do:</b> update everything; switch key exchange to a post-quantum hybrid (X25519MLKEM768, mlkem768x25519-sha256); check your certificate chain for a P-256 CA before 15 March; start an inventory of 256-bit curves. <b>Don't:</b> panic, turn post-quantum off, or buy anything sold on this headline.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="happened" class="article-sec" aria-labelledby="happened-h">
+    <h2 id="happened-h">What happened</h2>
+    <p><b>2 December: the warning.</b> Three documents went out together: an <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA press release</a>, a <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">joint statement</a> from ONCD, NSA and CISA, and a seven-page advisory, "<a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">Immediate Actions to Push Toward Post-Quantum</a>" (PP-26-4956). We read all three in full. <span class="kind" data-kind="verified">primary source</span></p>
+    <ul class="rules">
+      <li>The press release: "Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use." Together with quantum computing, that "presents a significant threat". ("SI" stands for super intelligence, the administration's term for advanced AI.)</li>
+      <li>The joint statement: "Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography."</li>
+      <li>The advisory sets six steps, in order: inventory, TLS 1.3 with post-quantum key exchange, post-quantum certificate authorities, reissued certificates and re-signed code, updated software and firmware, and triage of whatever can't be upgraded. Its inventory step singles out "elliptic curves other than P-384 or P-521", "EdDSA" and "pairing-based cryptography". It sets no new deadline.</li>
+    </ul>
+    <p>That evening Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle published a <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">two-sentence statement</a> backing the guidance; Meta was added later. Cloudflare's chief executive, Matthew Prince, <a href="https://x.com/eastdakota/status/2128329678633287903">wrote</a>: "Yes, we were briefed on something. Yes, it’s a big deal." Asked what's affected, he <a href="https://x.com/eastdakota/status/2128333858798186982">replied</a>: "Assume anything that uses RSA or Elliptic Curve cryptography." Later that night: "We're not doomed".</p>
+    <p><b>3 to 4 December: the response.</b> Chrome said it would stop trusting P-256 certificate authorities from 15 March 2027. Mozilla said it understands there has been "a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem". NIST said it "remains confident" in its post-quantum standards and will publish "a revised and more aggressive deprecation timeline". Cloudflare moved its full post-quantum migration from 2029 to 2027. Governments in the UK, Germany, Australia, France, the EU, India, Singapore, New Zealand and Poland responded (<a href="#changed">below</a>). Two news reports, both from unnamed sources, said the findings were OpenAI's and Anthropic's (the Financial Times) and that the NSA had asked both to pause cryptographic research (the New York Times).</p>
+    <p><b>5 December: the labs confirm.</b> OpenAI and Anthropic published a <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">joint statement</a>, the same on <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic's site</a>, which we read in full: "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet." They are "not publishing our methods or exact discovery timelines", and both are moving their own systems to post-quantum cryptography in the first half of 2027. <span class="kind" data-kind="verified">primary source</span></p>
+    <p><b>6 to 10 December: the argument.</b> Reports moved from <em>what</em> to <em>who controls the research</em>. Reuters said the NSA is weighing security clearances and a first look at findings for AI cryptography work, and that Google had paused such research too. The NSA said it "is not slowing down advances in technology". Anthropic barred using Claude to develop new attacks on widely used cryptography. A House subcommittee held a hearing on 10 December. The one detailed account of it we've found doesn't mention encryption. No new government document has appeared since 4 December.</p>
+  </section>
+
+  <section id="known" class="article-sec" aria-labelledby="known-h">
+    <h2 id="known-h">Confirmed, reported, inferred</h2>
+    <p>Three kinds of claim are mixed together in most coverage. We keep them apart.</p>
+    <aside class="callout" data-kind="verified">
+      <p class="callout-label">Confirmed: on the record, and read in full</p>
+      <ul class="rules">
+        <li><b>Who:</b> researchers at OpenAI and Anthropic, separately, while testing unreleased models. They "promptly reported these weaknesses to the US government", and "The government referred to these discoveries in its December 2 announcement."</li>
+        <li><b>What kind:</b> "in the underlying mathematics", and they "have always existed". So: not a bug in one library, and not something a patch fixes.</li>
+        <li><b>Not affected:</b> NIST's post-quantum standards, ML-KEM and ML-DSA, say the labs and NIST. The weaknesses are "unrelated to Anthropic’s recent papers on lattice cryptography" (<a href="../2026-11-anthropic-lattice-papers/">our story on those</a>).</li>
+        <li><b>How urgent:</b> not "an immediate and widespread threat" (the government); not "an immediate threat to the public" (the labs). Both want the move to post-quantum sped up anyway.</li>
+        <li><b>The stopgaps:</b> where post-quantum isn't possible yet, the advisory names RSA-3072 ("2K may be required for legacy support in certain instances") and P-384.</li>
+        <li><b>The UK has been told:</b> the NCSC's chief technology officer, Ollie Whitehouse, said at a briefing that "there has been a discovery… that discovery is new, and that discovery is valid", learned from the US "through classified channels", as <a href="https://therecord.media/uk-cryptography-cyber-encryption">The Record</a> reports it.</li>
+      </ul>
+    </aside>
+    <aside class="callout" data-kind="reported">
+      <p class="callout-label">Reported: unnamed sources, not confirmed</p>
+      <ul class="rules">
+        <li><b>The target is elliptic curves.</b> The New York Times (7 December, read in full <a href="https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html">via the Philadelphia Inquirer</a>): "a serious mathematical attack on elliptic curve cryptography", found by Anthropic in October and "largely replicated" by OpenAI in November. It was "neither theoretical, nor would it require quantum computers", and "appeared to only affect a weaker version of ECC".</li>
+        <li><b>Named curves.</b> Bruce Schneier says "a reliable source" told him "ECC P-256 was broken", in cryptographers' sense of weaker than expected. An unnamed source told <a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556">NBC News</a> the findings shorten the timeline for breaking "curve25519 and P-256".</li>
+        <li><b>A price tag.</b> The New York Times (9 December, read up to its paywall): Anthropic's researchers told a 2 December briefing that it "would cost hundreds of millions to billions of dollars to crack" elliptic curve cryptography. OpenAI "had discovered similar weaknesses".</li>
+        <li><b>Not RSA.</b> The Financial Times reports the findings "did not affect RSA". We couldn't read the article.</li>
+      </ul>
+    </aside>
+    <aside class="callout" data-kind="speculation">
+      <p class="callout-label">Inferred: careful readings, not disclosures</p>
+      <ul class="rules">
+        <li><b>256-bit curves.</b> Filippo Valsorda <a href="https://words.filippo.io/nsa-advisory/">read the advisory's list</a> as meaning "256-bit elliptic curves (P-256 and Curve25519/X25519/Ed25519) are likely broken or significantly weaker than we thought", by a classical attack that is "barely practical". The browsers' choice of P-256 fits that.</li>
+        <li><b>Weakened, not broken.</b> Nadim Kobeissi: 128-bit-security curves look "partially weakened without being broken outright", and migration "within the next two to three years is necessary". Nicholas Weaver: "significant but not catastrophic". Peter Schwabe, to <a href="https://www.sciencenews.org/article/ai-internet-security-encryption-data">Science News</a>: "I think it’s pretty clear that elliptic curve cryptography is affected. How badly? Unclear."</li>
+        <li><b>The sceptics.</b> Rob Joyce, formerly the NSA's top cybersecurity official: "There is no break of RSA. Elliptic curve crypt is still solid." Jonas Nick: the evidence that 256-bit curves are broken "is very thin", since P-384 is still recommended. And the list itself isn't new: the NSA's own FAQ says small elliptic curves have been deprecated in national security systems since 2016.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section id="unknown" class="article-sec" aria-labelledby="unknown-h">
+    <h2 id="unknown-h">What we still don't know</h2>
+    <p>This is why we've closed our live coverage rather than declared the story finished. Each of these could change the advice, and none has an answer yet.</p>
+    <ul class="rules">
+      <li><b>Which algorithms.</b> No government or lab has named a curve. "A weaker version of ECC" and the advisory's list point at 256-bit curves, but that's inference and unnamed sources. Kobeissi thinks it's "all 128-bit security elliptic curves, not just P-256".</li>
+      <li><b>How much weaker.</b> Nobody has published a figure. Alfred Menezes has guessed at a cube-root attack, about 2<sup>85</sup> operations for P-256, and calls it "just speculation" (<a href="#expert">explained below</a>).</li>
+      <li><b>What the price tag means.</b> "Hundreds of millions to billions of dollars", but per key, or once for every key on a curve? Schwabe: "If you need to do that once and then you can decrypt all traffic in WhatsApp, that’s a different story." Per key, it's out of reach for criminals but not for a government with a target. Once for everything, it's a bargain for any intelligence agency.</li>
+      <li><b>Whether RSA is affected.</b> The advisory doesn't flag it and the FT's sources say no. Cloudflare's CEO says to assume it is.</li>
+      <li><b>Who else knows.</b> The labs warned that "a well-resourced foreign adversary, particularly China, was likely close behind", per the Times' sources, and the NSA says foreign intelligence services are "actively targeting" the labs.</li>
+      <li><b>Whether the research rules become real.</b> Reuters "could not determine whether the proposals are envisioned as formal requirements". The NSA hasn't said whether it asked for a pause.</li>
+      <li><b>When it will be published,</b> if ever. The labs are "not publishing our methods or exact discovery timelines".</li>
+      <li><b>NIST's new timeline.</b> It promised "a revised and more aggressive deprecation timeline" on 3 December, with no date. It hasn't appeared.</li>
+    </ul>
+    <p>When any of these is answered, we'll write a new story rather than reopen the old one.</p>
+  </section>
+
+  <section id="changed" class="article-sec" aria-labelledby="changed-h">
+    <h2 id="changed-h">What has already changed</h2>
+    <h3>Browsers and certificate authorities</h3>
+    <p>The browsers moved first, and their changes are dated. We read each post in full.</p>
+    <div class="table-wrap">
+    <table class="pred-table">
+      <thead><tr><th scope="col">Who</th><th scope="col">What</th><th scope="col">When</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome</a></td><td>Stops trusting certificate authorities with ECDSA P-256 keys; sites that chain to one get a full-page warning. "Subscriber keys are not affected at this time", but the date "could" move earlier and other algorithms could follow, "including for subscriber certificates". From 15 December, a 90-day certificate from a P-256 CA will break before it expires.</td><td>15 Mar 2027</td></tr>
+        <tr><td><a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Microsoft Edge</a></td><td>The same, including apps using WebView2. Windows reportedly drops P-256 <em>root</em> certificates earlier, per <a href="https://ctlogs.dev/blog/post-quantum-tls-certificates">CTLogs</a>. <span class="kind" data-kind="reported">reported</span></td><td>15 Mar 2027 (Windows roots: 23 Feb)</td></tr>
+        <tr><td><a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Firefox</a></td><td>Prefers P-384 over X25519 and P-256 when post-quantum key exchange isn't available. A plan for P-256 CAs is still being worked out.</td><td>Not set</td></tr>
+        <tr><td><a href="https://letsencrypt.org/2026/12/03/crypto-algorithms.html">Let's Encrypt</a></td><td>Its own ECDSA chain already uses P-384. Recommends P-384 or RSA-3072 site certificates; aims for post-quantum Merkle Tree Certificates.</td><td>MTCs early Feb 2027</td></tr>
+        <tr><td><a href="https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults">Google Trust Services</a></td><td>Its WE1 and WE2 intermediates use P-256. It has switched its default to RSA and "will revoke all P-256 intermediates within the next 90 days".</td><td>About 5 Mar 2027</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>How many sites does it touch? Chrome counts about 330 subordinate CA certificates and 3 roots with P-256 keys, covering about 25% of unexpired certificates it trusts; more than 99% of those expire before the cutoff anyway. Ryan Hurst, who founded Google Trust Services, <a href="https://unmitigatedrisk.com/2026/12/why-your-ca-is-about-to-have-a-busy-december/">expects</a> most sites whose certificates renew automatically to be carried across at a renewal; the ones to watch are hand-installed certificates and pinned intermediates. On 4 December we checked a few chains: www.google.com, www.cloudflare.com, chatgpt.com, openai.com, api.anthropic.com and www.fbi.gov all chained through a Google Trust Services P-256 intermediate. The pages of the labs at the centre of this story would get Chrome's warning unless their certificates change.</p>
+    <p class="egg-note">Chrome's cutoff, 15 March, is the Ides of March. The soothsayer's advice holds up: beware, and renew early.</p>
+    <h3>Companies</h3>
+    <ul class="rules">
+      <li><b>Cloudflare</b> will be fully post-quantum in 2027, not 2029, and is rushing post-quantum <em>authentication</em>, not just encryption, because "AI-accelerated research changed that" (<a href="https://blog.cloudflare.com/project-quantum-leap/">Project Quantum Leap</a>). Today, 73% of human connections to it already use post-quantum encryption.</li>
+      <li><b>OpenAI and Anthropic</b> are moving their own systems to post-quantum cryptography in the first half of 2027, "with critical systems finishing migration earlier".</li>
+      <li><b>AWS</b> says it has "already migrated a significant majority" of its API endpoints and is "accelerating our plans".</li>
+      <li><b>OpenSSH's</b> development code now makes P-384 its default key type and ranks the hybrid post-quantum signature first. It isn't in a release yet.</li>
+      <li><b>Google</b> moved the key that signs Chrome's remote configuration to a hybrid of P-256 and ML-DSA-44 on 21 November, eleven days before the advisory. We confirmed the change; why it happened then is not public.</li>
+    </ul>
+    <h3>Governments</h3>
+    <p>None names an algorithm, and none has moved an existing national deadline. They differ on how urgent it is.</p>
+    <div class="table-wrap">
+    <table class="pred-table">
+      <thead><tr><th scope="col">Who</th><th scope="col">Position</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">UK NCSC</a></td><td>Keep to its timelines: highest-priority post-quantum work done by 1 January 2031. "These aren’t optional." Doesn't expect criminals to be able to use the discovery.</td></tr>
+        <tr><td><a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html">Germany's BSI</a></td><td>No immediate, large-scale threat, but a threat "in absehbarer Zeit nicht zuverlässig auszuschließen" (can't be reliably ruled out in the foreseeable future). Switch quickly; timelines may have to be shortened considerably.</td></tr>
+        <tr><td><a href="https://www.cyber.gov.au/blog/acting-now-on-post-quantum-cryptography">Australia's ASD</a></td><td>"ASD supports the US advisory position." Frontier AI is "now also showing" it can find weaknesses in some traditional asymmetric cryptography.</td></tr>
+        <tr><td><a href="https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/">France's ANSSI</a></td><td>No immediate practical implication as far as it knows; sensitive systems post-quantum by the end of 2030.</td></tr>
+        <tr><td><a href="https://audiovisual.ec.europa.eu/en/media/video/I-263464">European Commission</a></td><td>"we share the assessment"; end-2030 target unchanged. "let's be calm. We're not there yet".</td></tr>
+        <tr><td><a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&amp;VLCODE=CIAD-2026-0063">India's CERT-In</a></td><td>Rated "Critical". Check public-facing certificate chains for P-256 and move site keys off it.</td></tr>
+        <tr><td><a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">Singapore</a>, <a href="https://www.ncsc.govt.nz/news/preparing-for-post-quantum-cryptography/">New Zealand</a></td><td>Timelines unchanged. New Zealand is "not advising organisations to take urgent action".</td></tr>
+        <tr><td><a href="https://www.gov.pl/web/cyfryzacja/krajowy-plan-migracji-do-kryptografii-postkwantowej">Poland</a></td><td>A first national migration plan: quantum-resistant cryptography only, for key organisations, after 30 June 2030.</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="research" class="article-sec" aria-labelledby="research-h">
+    <h2 id="research-h">The argument over the research</h2>
+    <p>Since 6 December most of the news has been about who gets to do this kind of research, not about the weakness itself.</p>
+    <ul class="rules">
+      <li><b>The reported pause.</b> The New York Times reported on 3 December that the NSA asked OpenAI and Anthropic "to pause cryptographic research" and keep further work to a small team that coordinates with the agency. Reuters (<a href="https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html">via CNBC</a>) added on 6 December that Google, OpenAI and Anthropic "have already paused AI-powered cryptography research at the request of the NSA", and that the NSA is weighing "security clearances for sensitive cryptography work" and a "first look at any significant findings". All unnamed sources. <span class="kind" data-kind="reported">reported</span></li>
+      <li><b>The NSA's answer.</b> To <a href="https://www.abc15.com/science-and-tech/artificial-intelligence/nsa-says-it-isnt-slowing-ai-after-reports-it-asked-labs-to-pause-code-breaking-research">Scripps News</a> on 8 December: "The NSA is not slowing down advances in technology, contrary to reports. Rather, the NSA is collaborating with the labs". And: "Foreign intelligence services are actively targeting [the labs'] models, research, and people." It didn't say whether it asked for a pause. The two aren't strictly in conflict: pausing one kind of research isn't slowing technology in general. <span class="kind" data-kind="reported">reported</span></li>
+      <li><b>Anthropic's own rule.</b> On 8 December its <a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Usage Policy</a> began to "prohibit using Claude to develop novel or improved methods to break widely used cryptography". Adding encryption to an app or "finding bugs in cryptography code" stays allowed. <span class="kind" data-kind="verified">primary source</span></li>
+      <li><b>Microsoft's ask.</b> Brad Smith <a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">wants</a> "clear limits on the ability of private parties to deploy AI applications that are designed to break encryption". <span class="kind" data-kind="verified">primary source</span></li>
+      <li><b>The critics.</b> Matt Blaze: the NSA tried to gatekeep cryptologic research decades ago, and "a return to that failed approach would be a serious, and ultimately unsustainable, mistake." Shafi Goldwasser: "Slowing legitimate research does not prevent potential adversaries from making similar discoveries independently." Paul Grubbs: "The NSA could win the next Crypto War without firing a shot, all in the name of AI safety." Christopher Soghoian: "There is no way to maintain a monopoly over math."</li>
+      <li><b>Congress.</b> At the House hearing on 10 December, the witnesses' <a href="https://homeland.house.gov/wp-content/uploads/2026/12/2026-12-10-CIP-HRG-Testimony.pdf">written testimony</a> ranged from "Encryption calls for clarity, not alarm" (Armadin) to "weeks of vague press releases and breathless reporting" (AI Now Institute). We haven't found any account of the encryption findings being discussed in detail.</li>
+    </ul>
+  </section>
+
+  <section id="sizes" class="article-sec" aria-labelledby="sizes-h">
+    <h2 id="sizes-h">Which algorithms to move off</h2>
+    <div class="table-wrap">
+    <table class="pred-table">
+      <thead><tr><th scope="col">Algorithm</th><th scope="col">Where it stands</th></tr></thead>
+      <tbody>
+        <tr class="row-bad"><td>256-bit elliptic curves: P-256, X25519, Ed25519</td><td><b>Move first.</b> Flagged by the advisory's inventory step, the likely target, and Chrome's and Edge's P-256 cutoff is set.</td></tr>
+        <tr class="row-bad"><td>EdDSA (any), pairing-based crypto (BLS12-381 and similar), DSA, old Diffie-Hellman groups</td><td><b>Move.</b> Flagged by name.</td></tr>
+        <tr class="row-mid"><td>RSA-2048</td><td>Last resort: "2K may be required for legacy support in certain instances."</td></tr>
+        <tr class="row-mid"><td>RSA-3072 and up, P-384, P-521</td><td><b>Stopgaps.</b> Approved in the NSA's older suite (CNSA 1.0) and named as the base size for roots while you migrate. Plan beyond them; Cloudflare's CEO wouldn't count on them.</td></tr>
+        <tr class="row-ok"><td>ML-KEM (key exchange), ML-DSA (signatures), LMS and XMSS (firmware signing)</td><td><b>The destination.</b> Not affected, say the labs and NIST.</td></tr>
+        <tr class="row-ok"><td>AES-256, SHA-2, SHA-3</td><td>Nothing suggests symmetric crypto or hashes are affected.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="muted-note">"256-bit" is the size of the curve, which gives about 128 bits of security against the best attacks known before December. P-384 gives about 192.</p>
+  </section>
+
+  <section id="simple" class="article-sec" aria-labelledby="simple-h">
+    <h2 id="simple-h">Explain it at your level</h2>
+    <details class="eli" id="beginner" open>
+      <summary><span class="eli-tag" data-level="beginner">Beginner</span> the lock on your front door</summary>
+      <div class="eli-body">
+        <p>Most of the internet's locks use the same kind of maths, called elliptic curves. Researchers using AI found that some of these locks may be easier to pick than everyone thought. Picking one still seems to cost a fortune, so nobody is breaking into your house tonight.</p>
+        <p>The new, stronger locks already exist, and your browser and phone already use many of them, alongside the old ones. The government's advice is to finish fitting them, faster. For you, that means one thing: keep your devices and apps updated. That's how the new locks arrive.</p>
+      </div>
+    </details>
+    <details class="eli" id="intermediate">
+      <summary><span class="eli-tag" data-level="intermediate">Intermediate</span> two jobs, two fixes</summary>
+      <div class="eli-body">
+        <p><b>Public-key crypto does two jobs.</b> Key exchange agrees a secret so traffic can be encrypted (X25519 and P-256 do this). Signatures prove who's talking and that software is genuine (Ed25519 and ECDSA P-256 do this).</p>
+        <p><b>Key exchange is urgent</b> because of "harvest now, decrypt later": anyone recording your encrypted traffic today can read it whenever the attack becomes affordable. The fix, a hybrid of X25519 and ML-KEM, is already in major browsers, CDNs and OpenSSH. If one half falls, the other still protects you.</p>
+        <p><b>Signatures are harder</b> because every certificate, key and device that checks them has to change. But a forged signature only helps an attacker once an attack actually works, so there's a little more time. RSA-3072 and P-384 are the bridge; ML-DSA is the destination. That's why the browsers are starting with certificate authorities, the signatures everything else depends on.</p>
+      </div>
+    </details>
+    <details class="eli expert" id="expert">
+      <summary><span class="eli-tag" data-level="expert">Expert</span> what "weaker" could mean</summary>
+      <div class="eli-body">
+        <p>A 256-bit prime-order curve has a group of about 2<sup>256</sup> elements, and the best known generic attack on its discrete logarithm problem (Pollard rho) costs about 2<sup>128</sup> group operations. No sub-exponential classical attack was known for well-chosen prime-field curves, which is why they replaced RSA, which the number field sieve attacks sub-exponentially.</p>
+        <p>The advisory's pattern, with everything around 256 bits flagged and P-384 and RSA-3072 kept, fits an attack whose cost grows with the group size and lands within reach of a well-funded attacker at 256 bits but not at 384. Pairing-based groups, around 255 bits, fit too.</p>
+        <p>Alfred Menezes, co-author of the <cite>Handbook of Applied Cryptography</cite>, <a href="https://www.linkedin.com/feed/update/urn:li:activity:7534562438206275584/">suggested</a> that this "is consistent with the theory that AI has discovered a non-galactic n^{1/3} algorithm for computing discrete logarithms in elliptic curves". A cube root instead of a square root would put P-256 at about 2<sup>85</sup> operations, "feasible, but barely so", and P-384 at about 2<sup>128</sup>, "infeasible". Neil Madden <a href="https://neilmadden.blog/2026/12/04/is-elliptic-curve-crypto-broken/">worked it through</a>: that would make a 256-bit curve "roughly on the same order of security as we expect from RSA with 1024-bit keys", and if the labs could practically break one, they could publicly solve a Certicom ECC challenge. Both call it speculation. <span class="kind" data-kind="speculation">speculation</span></p>
+        <p>The Times' "hundreds of millions to billions of dollars" is at least consistent with an attack in that range, but without knowing whether it's per key or a one-off precomputation per curve, it can't tell those models apart. Until the discoveries are published, size-based conclusions are inference.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="do" class="article-sec" aria-labelledby="do-h">
+    <h2 id="do-h">What to do</h2>
+    <div class="do-grid">
+      <div><h3>Everyone</h3><ul class="rules"><li>Update your browser, phone, laptop and apps. That's how most post-quantum protection arrives.</li><li>Keep using passkeys and two-factor; they're still far better than passwords alone.</li><li>Ignore anyone selling "quantum-proof" or "AI-proof" fixes on the back of this headline.</li></ul></div>
+      <div><h3>Developers</h3><ul class="rules"><li>Turn on hybrid key exchange in TLS (X25519MLKEM768) and SSH (mlkem768x25519-sha256), and check what your clients negotiate.</li><li>Check your certificate chain for a P-256 CA before 15 March 2027 (command below).</li><li>Move your own certificate keys to P-384 or RSA-3072.</li><li>Make algorithms configurable; don't hard-code P-256 or Ed25519. Plan for bigger keys and signatures.</li><li>Behind a CDN? Check the CDN-to-origin hop too.</li></ul></div>
+      <div><h3>Security teams</h3><ul class="rules"><li>Start the inventory: everything that uses P-256, X25519, Ed25519, EdDSA or pairings. Internet-facing, long-lived and widely depended-on first.</li><li>Ask vendors for post-quantum roadmaps, and put the requirement in purchases. Hardware roots of trust that can't be updated go on the replacement list.</li><li>Plan for at least two steps, as the NCSC puts it: add post-quantum, then remove the old algorithms.</li><li>Brief leadership: this changes budgets and timelines.</li></ul></div>
+    </div>
+    <h3>Check your certificate chain</h3>
+    <p>This saves each certificate a server sends and prints its key. The first is your own; the rest are the certificate authorities. If any CA after the first shows <code>NIST CURVE: P-256</code>, ask your CA or host for a certificate from a P-384 or RSA chain.</p>
+    <pre class="code"><code>openssl s_client -connect example.com:443 -servername example.com -showcerts &lt;/dev/null 2&gt;/dev/null \
+  | awk '/BEGIN CERT/{n++; p=1} p{print &gt; ("cert" n ".pem")} /END CERT/{p=0}'
+for f in cert*.pem; do openssl x509 -in "$f" -noout -subject -text | grep -E 'subject=|NIST CURVE|Public-Key:'; done</code></pre>
+    <h3>Move SSH to post-quantum</h3>
+    <p>OpenSSH 10.0 and later use post-quantum key exchange by default; 10.6 adds a hybrid post-quantum signature, ML-DSA-44 combined with Ed25519, so a forger has to break both.</p>
+    <pre class="code"><code># check your version (10.6 or later) and that the new key type is there
+ssh -V
+ssh -Q key | grep mldsa
+# make a post-quantum user key and install it (the server needs 10.6+ too)
+ssh-keygen -t mldsa44-ed25519 -C "you@laptop"
+ssh-copy-id -i ~/.ssh/id_mldsa44_ed25519.pub you@server
+# on each server: create the missing host keys, then reload sshd
+sudo ssh-keygen -A
+sudo systemctl reload sshd
+# confirm the key exchange is post-quantum
+ssh -v you@server exit 2&gt;&amp;1 | grep "kex: algorithm"
+# kex: algorithm: mlkem768x25519-sha256</code></pre>
+    <p class="muted-note">Once the new keys work everywhere, remove the old <code>ssh-ed25519</code> and <code>ecdsa-sha2-nistp256</code> lines from <code>authorized_keys</code>. If you can't use 10.6 yet, <code>ssh-keygen -t ecdsa -b 384</code> makes a P-384 key today. Our <a href="../breaking/ecc-break/#migrate">live coverage</a> has the longer version, including moving to a server's new host key.</p>
+    <p class="egg-note">Filippo Valsorda signed off his reading of the advisory with "In bocca al lupo": Italian for "into the wolf's mouth", wishing someone luck before something hard. The traditional reply is "Crepi!" ("may it die"). Fitting, for a migration.</p>
+  </section>
+
+  <section id="check" class="article-sec" aria-labelledby="check-h">
+    <h2 id="check-h">Check a key</h2>
+    <p>Paste an SSH public key (a line from <code>~/.ssh/id_*.pub</code> or <code>authorized_keys</code>), or the name of a TLS group or signature algorithm (like <code>X25519</code>, <code>secp384r1</code>, <code>ecdsa-with-SHA256</code>). It's checked in your browser against the advisory's lists; nothing is sent anywhere. <b>Public keys only.</b></p>
+    <div class="checker">
+      <label for="key-in">Key or algorithm</label>
+      <textarea id="key-in" rows="3" spellcheck="false" autocomplete="off" placeholder="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAA… you@laptop"></textarea>
+      <output id="key-out" for="key-in" aria-live="polite"></output>
+    </div>
+    <p class="muted-note">To list what your SSH client supports: <code>ssh -Q kex</code> and <code>ssh -Q key</code>. To see what a website negotiates, open the connection details in your browser's developer tools (Security tab).</p>
+  </section>
+
+  <section id="timeline" class="article-sec" aria-labelledby="timeline-h">
+    <h2 id="timeline-h">Timeline</h2>
+    <ol class="timeline">
+      <li><time datetime="2026-10">Oct 2026</time> Anthropic finds the weakness, per the New York Times' sources; OpenAI "largely replicated" it in November. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-11-21">21 Nov</time> Google moves Chrome's configuration-signing key to a hybrid of P-256 and ML-DSA-44. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time> Anthropic publishes its lattice papers, a separate and "galactic" quantum result. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-02">2 Dec</time> The NSA, CISA and ONCD warning and advisory. Nine tech companies back it; Cloudflare's CEO: "Yes, we were briefed on something". <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-03">3 Dec</time> Chrome sets the 15 March P-256 CA cutoff. Mozilla cites "a substantial advance in classical cryptanalysis". NIST "remains confident" in ML-KEM and ML-DSA. Cloudflare moves its migration to 2027. The UK, Germany, Australia, the EU and Poland respond. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-03">3 Dec</time> The FT and the New York Times report the findings are OpenAI's and Anthropic's, and that the NSA asked them to pause. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-12-04">4 Dec</time> Edge matches Chrome. France, India, Singapore and New Zealand respond. Alfred Menezes floats a cube-root attack. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-05">5 Dec</time> OpenAI and Anthropic confirm they found the weaknesses, "in the underlying mathematics". Google Trust Services will revoke its P-256 intermediates. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-06">6 Dec</time> Reuters: the NSA weighs clearances and a first look for AI cryptography work; Google paused too. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-12-07">7 Dec</time> The New York Times: the attack is on elliptic curves, "a weaker version of ECC", no quantum computer needed. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-12-08">8 Dec</time> Anthropic bars using Claude to develop new attacks on widely used cryptography. The NSA says it "is not slowing down advances in technology". <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-09">9 Dec</time> The New York Times: Anthropic put the cost at "hundreds of millions to billions of dollars". Peter Schwabe: ECC is "affected. How badly? Unclear." <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-12-10">10 Dec</time> House subcommittee hearing on frontier AI and encryption. <span class="kind" data-kind="verified">verified</span></li>
+    </ol>
+    <h3 id="coming">What's coming</h3>
+    <p class="muted-note">Dates already set by governments and companies. None moved because of the warning, except the companies' own plans.</p>
+    <ol class="timeline future">
+      <li><time datetime="2026-12-15">15 Dec 2026</time> From here, a 90-day certificate from a P-256 CA outlives Chrome's cutoff. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-01-01">1 Jan 2027</time> The NSA's CNSA 2.0 required in new acquisitions for national security systems. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-02">early Feb 2027</time> Let's Encrypt aims for post-quantum Merkle Tree Certificates. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-02-23">23 Feb 2027</time> Windows reportedly stops trusting P-256 root certificates. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-03-15">15 Mar 2027</time> Chrome and Edge stop trusting P-256 certificate authorities. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-06">by Jun 2027</time> OpenAI and Anthropic's own migrations done; Cloudflare's by the end of 2027. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2030-12-31">2030–2031</time> US federal systems post-quantum (Executive Order 14412); the UK's highest-priority work; France's and the EU's sensitive systems. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2035">2035</time> NIST stops validating quantum-vulnerable algorithms; the UK's migration complete. <span class="kind" data-kind="scheduled">scheduled</span></li>
+    </ol>
+  </section>
+
+  <section id="sources" class="article-sec" aria-labelledby="sources-h">
+    <h2 id="sources-h">Sources</h2>
+    <p class="muted-note">The main sources are below; our <a href="../breaking/ecc-break/#sources">archived live coverage</a> lists all of them, with an update log.</p>
+    <h3>Primary</h3>
+    <ul class="sources">
+      <li>NSA, 2 Dec 2026: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">press release</a>; ONCD, NSA and CISA: <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">joint statement</a>; NSA advisory PP-26-4956, "<a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">Immediate Actions to Push Toward Post-Quantum</a>" (all read in full)</li>
+      <li>OpenAI and Anthropic, 5 Dec 2026: "Joint statement on recent advances in cryptography", on <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI's site</a> and <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic's site</a> (read in full)</li>
+      <li>Industry joint statement, 2 Dec 2026, on <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">OpenAI's site</a> and <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Anthropic's site</a></li>
+      <li>NIST, 3 Dec 2026: "<a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST Statement on Implications of Recent Research on Cryptographic Security</a>" (read in full)</li>
+      <li>Chrome, 3 Dec 2026: "<a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Keeping HTTPS Connections Safe in Chrome</a>" and its <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o/m/F3coxh88BgAJ">notice to CAs</a>; Microsoft Edge, 4 Dec: "<a href="https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/">Post-quantum certificate changes coming to Microsoft Edge</a>"; Mozilla, 3 Dec: "<a href="https://blog.mozilla.org/en/mozilla/post-quantum-transition/">Accelerating our post-quantum transition</a>"; Let's Encrypt, 3 Dec: "<a href="https://letsencrypt.org/2026/12/03/crypto-algorithms.html">Cryptographic Algorithm Plans and Recommendations</a>"; Google Trust Services, 3 Dec, updated 5 Dec: "<a href="https://developers.google.com/public-key-infrastructure/updates/december2026-issuing-ca-defaults">Issuing CA Defaults and Cryptographic Updates</a>" (all read in full)</li>
+      <li>Cloudflare, 3 Dec 2026: "<a href="https://blog.cloudflare.com/project-quantum-leap/">Project Quantum Leap</a>"; AWS, 2 Dec: "<a href="https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/">Accelerating the adoption of post-quantum cryptography</a>" (both read in full)</li>
+      <li>Anthropic, 8 Dec 2026: "<a href="https://claude.com/changelog/cyber-safeguards-cryptanalysis">Updates to our Usage Policy and cyber safeguards for cryptanalysis</a>"; Microsoft (Brad Smith), 8 Dec: "<a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/">AI safety can't wait</a>" (both read in full)</li>
+      <li>Governments: <a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">UK NCSC</a>, <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html">BSI</a>, <a href="https://www.cyber.gov.au/blog/acting-now-on-post-quantum-cryptography">ASD</a>, <a href="https://cyber.gouv.fr/actualites/avis-de-lanssi-sur-avancees-permises-par-lia-et-leur-impact-sur-la-cryptographie/">ANSSI</a>, <a href="https://audiovisual.ec.europa.eu/en/media/video/I-263464">European Commission</a>, <a href="https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&amp;VLCODE=CIAD-2026-0063">CERT-In</a>, <a href="https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-020/">CSA Singapore</a>, <a href="https://www.ncsc.govt.nz/news/preparing-for-post-quantum-cryptography/">NCSC New Zealand</a>, <a href="https://www.gov.pl/web/cyfryzacja/krajowy-plan-migracji-do-kryptografii-postkwantowej">Poland</a> (all read in full)</li>
+      <li>House Homeland Security Committee, 10 Dec 2026: <a href="https://homeland.house.gov/wp-content/uploads/2026/12/2026-12-10-CIP-HRG-Testimony.pdf">witnesses' written testimony</a> (read in full)</li>
+    </ul>
+    <h3>Reporting and analysis</h3>
+    <ul class="sources">
+      <li>The New York Times, 3 Dec 2026: "<a href="https://www.nytimes.com/2026/12/03/us/cybersecurity-encryption-ai-nsa.html">U.S. Agencies and Tech Giants Urge Cybersecurity Upgrades as A.I. Concerns Grow</a>" (read in full); 7 Dec, <a href="https://www.inquirer.com/news/nation-world/ai-national-security-break-encryption-elliptic-curve-cryptography-anthropic-openai-china-20261208.html">via the Philadelphia Inquirer</a> (read in full); 9 Dec: "<a href="https://www.nytimes.com/2026/12/09/us/anthropic-ai-encryption-internet-security.html">How an Encryption Breakthrough by A.I. Ignited a Race to Protect the Internet</a>" (read to the paywall)</li>
+      <li>Reuters via CNBC, 6 Dec 2026: "<a href="https://www.cnbc.com/2026/12/06/nsa-ai-restrictions-cryptography.html">NSA is weighing restrictions on AI-powered cryptography work</a>" (read in full); Financial Times, 3 Dec: <a href="https://www.ft.com/content/319cf763-44ce-4597-bfd6-518d73038f39">the findings behind the advisory</a> (not read; via Reuters and Techmeme)</li>
+      <li>Scripps News via ABC15, 8 Dec 2026: "<a href="https://www.abc15.com/science-and-tech/artificial-intelligence/nsa-says-it-isnt-slowing-ai-after-reports-it-asked-labs-to-pause-code-breaking-research">NSA says it isn't slowing AI</a>" (read in full)</li>
+      <li>The Record, 3 Dec 2026: "<a href="https://therecord.media/uk-cryptography-cyber-encryption">UK cyber agency confirms new encryption threat, separate from Anthropic research</a>"; NBC News, 3 Dec: "<a href="https://www.nbcnews.com/tech/tech-news/tech-giants-statement-upgrade-encryption-ai-advances-anthropic-nsa-rcna612556">‘Do not ignore this’</a>" (both read in full)</li>
+      <li>Filippo Valsorda, 2 Dec 2026: "<a href="https://words.filippo.io/nsa-advisory/">What to Make of the NSA Advisory</a>"; Bruce Schneier, 3 Dec: "<a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">NSA Urging Rapid Transition to Post-Quantum Cryptography</a>"; Neil Madden, 4 Dec: "<a href="https://neilmadden.blog/2026/12/04/is-elliptic-curve-crypto-broken/">Is elliptic curve crypto broken?</a>"; Alfred Menezes <a href="https://www.linkedin.com/feed/update/urn:li:activity:7534562438206275584/">on LinkedIn</a>, 4 Dec (all read in full)</li>
+      <li>Science News, 9 Dec 2026: <a href="https://www.sciencenews.org/article/ai-internet-security-encryption-data">interview with Peter Schwabe</a>; Rob Joyce <a href="https://www.linkedin.com/posts/rob-joyce-b43445116_people-are-reading-too-much-into-the-government-share-7534248929639444480-xmuw">on LinkedIn</a>, 3 Dec (both read in full); Nadim Kobeissi <a href="https://x.com/kaepora/status/2128769567778312276">on X</a>, 4 Dec; Jonas Nick <a href="https://x.com/n1ckler/status/2128251420768166204">on X</a>, 2 Dec; Nicholas Weaver <a href="https://bsky.app/profile/ncweaver.skerry-tech.com/post/3n3zbk5hmlk2p">on Bluesky</a>, 6 Dec</li>
+      <li>Matt Blaze <a href="https://federate.social/@mattblaze/117723961157212492">on Mastodon</a>, 3 Dec 2026; Shafi Goldwasser in <a href="https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/">Fortune</a>, 4 Dec; Paul Grubbs, 8 Dec: "<a href="https://web.eecs.umich.edu/~paulgrub/essay.html">Un cri de cœur chiffré</a>"; Christopher Soghoian, 9 Dec: "<a href="https://soghoian.net/blog/internet-needs-new-locks/">The Internet Needs New Locks. Don't Let NSA Pick Them.</a>" (all read in full)</li>
+      <li>CTLogs: "<a href="https://ctlogs.dev/blog/post-quantum-tls-certificates">Chrome will stop trusting P-256 CAs</a>" (read in full); XDA Developers, 3 Dec 2026: "<a href="https://www.xda-developers.com/google-rushed-replace-cryptographic-signing-key-chrome-before-nsa/">Google rushed to replace its P-256 signing key in Chrome</a>" (read in full), and the <a href="https://chromium-review.googlesource.com/c/chromium/src/+/8839057">Chromium change</a></li>
+    </ul>
+  </section>
+
+  <section class="article-sec related" aria-labelledby="related-h">
+    <h2 id="related-h" class="hub-h2">Go deeper</h2>
+    <ul class="related-list">
+      <li><a href="../../talks/post-quantum-migration/">Post-Quantum Migration</a>: inventories, hybrids and crypto-agility, in order.</li>
+      <li><a href="../../talks/elliptic-curves/">Elliptic Curves, Properly</a>: what P-256 and X25519 are, and why they won.</li>
+      <li><a href="../../talks/pki-in-depth/">Public Key Infrastructure in Depth</a>: roots, chains and rotating them.</li>
+      <li><a href="../../talks/how-https-works/">How HTTPS Works</a>: where key exchange and certificates fit.</li>
+      <li><a href="../../talks/crypto-101/">Crypto 101</a>: the basics, if this is all new.</li>
+      <li><a href="../2026-11-anthropic-lattice-papers/">Anthropic's lattice papers</a>: the separate story from the week before.</li>
+      <li><a href="../breaking/ecc-break/">Our live coverage, 2–10 December</a>, archived as it stood, with every update.</li>
+      <li><a href="../">All news</a> · <a href="../../">The hub</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="hub-foot">
+  <div class="hub-wrap">
+    <p>Made by <a href="https://github.com/zevaryx">zevaryx</a>. Everything here is checked against the sources listed, as of 13 December 2026. Corrections welcome in <a href="https://github.com/zevaryx/cybersec-hub/discussions">GitHub Discussions</a>.</p>
+    <p><a href="../../feed.xml">RSS feed</a> · Fonts: Chakra Petch and JetBrains Mono (SIL Open Font License).</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

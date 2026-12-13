@@ -509,7 +509,7 @@
       <ul class="rules">
         <li><b>Trusted setup:</b> some systems need a one-time ceremony to create public parameters. If someone keeps the secret behind them, they can forge proofs.</li>
         <li><b>Proof size and cost:</b> checking a proof is cheap by design; <i>making</i> one usually takes much more work than just running the computation. The details vary by system.</li>
-        <li><b>Assumptions:</b> Schnorr and Bulletproofs rest on discrete logarithms, pairing-based SNARKs on pairings (also broken by a large quantum computer, and on <a href="../../news/breaking/ecc-break/">NSA's December 2026 list</a> to replace), and STARKs on hash functions.</li>
+        <li><b>Assumptions:</b> Schnorr and Bulletproofs rest on discrete logarithms, pairing-based SNARKs on pairings (also broken by a large quantum computer, and on <a href="../../news/2026-12-nsa-elliptic-curve-warning/">NSA's December 2026 list</a> to replace), and STARKs on hash functions.</li>
         <li><b>Zcash's counterfeiting flaw:</b> found on 1 March 2018 and disclosed 5 February 2019. Extra elements in the setup parameters let a cheating prover turn one valid proof into another. The post found no evidence it was exploited, and the Sapling upgrade (28 October 2018) closed it.</li>
       </ul>
       <p class="callout"><b>WHY ZCASH CHANGED</b> Its May 2022 upgrade (NU5) moved to Halo 2, which "eliminates protocol reliance on complex setup ceremonies".</p>
@@ -609,7 +609,7 @@
         <li><a href="../modern-messaging/">Modern Messaging Protocols</a><span>More real cryptography you can poke: key agreement and ratchets.</span></li>
         <li><a href="../crypto-in-code/">Using Crypto Correctly in Code</a><span>Why you use a reviewed library instead of writing your own.</span></li>
         <li><a href="../pki-in-depth/">Public Key Infrastructure in Depth</a><span>Another Merkle tree in the wild: Certificate Transparency.</span></li>
-        <li><a href="../../news/breaking/ecc-break/">NSA: move to post-quantum cryptography now</a><span>The December 2026 advisory flags pairing-based cryptography too: what's known so far.</span></li>
+        <li><a href="../../news/2026-12-nsa-elliptic-curve-warning/">NSA: move to post-quantum cryptography now</a><span>The December 2026 advisory flags pairing-based cryptography too: what's known so far.</span></li>
       </ul>
       <p class="credit-big">Made by <a href="https://github.com/zevaryx" target="_blank" rel="noopener">zevaryx</a>. Free to reuse for your own talk: <a href="https://github.com/zevaryx/cybersec-hub" target="_blank" rel="noopener">github.com/zevaryx/cybersec-hub</a> (MIT licence).</p>
       <p class="fine">Educational only. The demos use real elliptic-curve arithmetic, SHA-256 hashing and an ECDSA signature in teaching code, never for real secrets; the zero-knowledge proofs on slides 16 and 17 are stand-ins and say so. Nothing you type is sent anywhere. General information, not advice for a particular situation. Facts checked 4 December 2026.</p>

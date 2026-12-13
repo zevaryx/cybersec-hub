@@ -216,7 +216,7 @@
           <tr><th>Shared session keys</th><td class="ok">yes</td><td>no</td><td class="ok">yes</td></tr>
         </tbody>
       </table></div>
-      <p class="note">The network sees both public shares, but turning them back into the secret is the hard puzzle from Crypto 101. Why the hybrid matters more since December 2026: <a href="../../news/breaking/ecc-break/">our breaking story</a>.</p>
+      <p class="note">The network sees both public shares, but turning them back into the secret is the hard puzzle from Crypto 101. Why the hybrid matters more since December 2026: <a href="../../news/2026-12-nsa-elliptic-curve-warning/">our story</a>.</p>
     </div>
   </div>
   <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>The key exchange is the paint-mixing idea from Crypto 101, done with elliptic curves.</span></li><li><b class="say">Say</b><span>Forward secrecy: every connection uses throwaway keys, so a stolen server key later can't unlock old traffic.</span></li><li><b class="say">Say</b><span>Hybrid post-quantum: browsers already send an ML-KEM share alongside X25519. Breaking the connection would need breaking both.</span></li><li><b class="say">Say</b><span>December 2026: the NSA, CISA and the White House's cyber office urged an immediate move to post-quantum cryptography, because AI companies disclosed discoveries that affect "some cryptography currently in use". They haven't named the algorithms; the NSA's advisory flags curves other than P-384 and P-521, which includes X25519 and P-256. The same statement says it's not "an immediate and widespread threat". Either way, this hybrid is the fix the advisory points to: if X25519 turns out weaker than thought, ML-KEM still protects the session.</span></li><li><b class="tip">Tip</b><span>Don't say X25519 or P-256 is broken: that's inference (Filippo Valsorda) and unnamed sources, not an official statement. Former NSA official Rob Joyce calls it "a strategic call to arms", "not a tactical emergency". Details and sources: the hub's breaking article, linked under the table.</span></li></ul></div>
@@ -436,7 +436,7 @@
         <li><a href="https://tls13.xargs.org/" target="_blank" rel="noopener">The Illustrated TLS 1.3 Connection</a><span>Every byte of a real handshake, explained.</span></li>
         <li><a href="https://crt.sh/" target="_blank" rel="noopener">crt.sh</a><span>Search Certificate Transparency logs for any domain.</span></li>
         <li><a href="../crypto-101/">Crypto 101</a><span>The maths: key exchange, signatures, AES-GCM and hashing.</span></li>
-        <li><a href="../../news/breaking/ecc-break/">NSA: move to post-quantum cryptography now</a><span>Our breaking story: why the hybrid key exchange matters.</span></li>
+        <li><a href="../../news/2026-12-nsa-elliptic-curve-warning/">NSA: move to post-quantum cryptography now</a><span>Our breaking story: why the hybrid key exchange matters.</span></li>
       </ul>
       <p class="credit-big">Made by <a href="https://github.com/zevaryx" target="_blank" rel="noopener">zevaryx</a>. Free to reuse for your own talk: <a href="https://github.com/zevaryx/cybersec-hub" target="_blank" rel="noopener">github.com/zevaryx/cybersec-hub</a> (MIT licence).</p>
       <p class="fine">Educational only. Every demo runs in your browser with simplified message formats; nothing you type is sent anywhere.</p>

@@ -380,7 +380,7 @@
       <ul class="rules">
         <li>Browsers often distrust by <b>the date a certificate first appeared in CT logs</b> (its earliest SCT, signed by independent logs, so a CA can't backdate it). Older ones work until they expire; newer ones are refused.</li>
         <li>Chrome did this for Entrust (2024) and emSign Root CA - G1: first logged after 16 November 2026, not trusted by default from Chrome 153.</li>
-        <li><b>Next, a cliff:</b> Chrome and Edge plan to distrust <a href="../../news/breaking/ecc-break/">P-256 CA keys</a> from 15 March 2027.</li>
+        <li><b>Next, a cliff:</b> Chrome and Edge plan to distrust <a href="../../news/2026-12-nsa-elliptic-curve-warning/">P-256 CA keys</a> from 15 March 2027.</li>
       </ul>
       <p class="comment" id="ds-note"></p>
       <p class="src">Sources: <a href="https://blog.google/security/protecting-chrome-and-android-users-from-compromised-emudhra-intermediate-ca-certificates/" target="_blank" rel="noopener">Google, eMudhra (4 Nov update)</a> · <a href="https://security.googleblog.com/2024/06/sustaining-digital-certificate-security.html" target="_blank" rel="noopener">Google, Entrust (2024)</a></p>
@@ -496,7 +496,7 @@
         <li>Renew when the CA's <b>renewal information</b> (ARI) says, or about two-thirds of the way through the lifetime.</li>
         <li><b>Choose the key type on purpose.</b> Let's Encrypt now recommends P-384 (Certbot: <code>--key-type ecdsa --elliptic-curve secp384r1</code>) or RSA-3072.</li>
       </ul>
-      <p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc8555" target="_blank" rel="noopener">RFC 8555</a> (March 2019) · <a href="https://www.rfc-editor.org/rfc/rfc9773" target="_blank" rel="noopener">RFC 9773</a> (ARI, June 2025) · <a href="../../news/breaking/ecc-break/">key types, December 2026</a></p>
+      <p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc8555" target="_blank" rel="noopener">RFC 8555</a> (March 2019) · <a href="https://www.rfc-editor.org/rfc/rfc9773" target="_blank" rel="noopener">RFC 9773</a> (ARI, June 2025) · <a href="../../news/2026-12-nsa-elliptic-curve-warning/">key types, December 2026</a></p>
     </div>
   </div>
   <div class="notes"><p class="time">~5 min</p><ul><li><b class="show">Show</b><span>Start an order: the page makes a real P-256 account key, a random token, and the real key authorization (token, a dot, and the base64url SHA-256 of the key's JWK). Publish it correctly and validate: the CA's check passes. Publish another account's answer or nothing: it fails. Choose a wildcard name like *.shop.example with HTTP-01: that can't work, because a file on one web server can't prove control of a whole zone, so wildcards need DNS-01.</span></li><li><b class="say">Say</b><span>ACME, RFC 8555, is what lets a machine do the proof-of-control that a person used to do by email. For DNS-01 the TXT value is the SHA-256 of the key authorization, so the secret itself never appears in DNS. The CA, the client and the challenge are simulated here; no request goes out.</span></li><li><b class="tip">Tip</b><span>The key authorization is RFC 8555 §8.1 and the DNS-01 value (base64url of its SHA-256) is §8.4. Wildcards needing DNS-01 comes from the Baseline Requirements and CA practice, not from the RFC. The "two-thirds of the lifetime" rule is Let's Encrypt's advice for clients without ARI.</span></li><li><b class="next">Next</b><span>"Checkpoint three."</span></li></ul></div>
@@ -602,7 +602,7 @@
         <li><a href="https://www.rfc-editor.org/rfc/rfc8555" target="_blank" rel="noopener">RFC 8555: ACME</a><span>The protocol behind automated certificates.</span></li>
         <li><a href="../how-https-works/">How HTTPS Really Works</a><span>The handshake, certificates and what the padlock proves.</span></li>
         <li><a href="../../news/2026-10-black-october/">Black October</a><span>The eMudhra story in the news.</span></li>
-        <li><a href="../../news/breaking/ecc-break/">NSA: move to post-quantum cryptography now</a><span>The December 2026 advisory, and browsers distrusting P-256 CAs from March 2027.</span></li>
+        <li><a href="../../news/2026-12-nsa-elliptic-curve-warning/">NSA: move to post-quantum cryptography now</a><span>The December 2026 advisory, and browsers distrusting P-256 CAs from March 2027.</span></li>
       </ul>
       <p class="credit-big">Made by <a href="https://github.com/zevaryx" target="_blank" rel="noopener">zevaryx</a>. Free to reuse for your own talk: <a href="https://github.com/zevaryx/cybersec-hub" target="_blank" rel="noopener">github.com/zevaryx/cybersec-hub</a> (MIT licence).</p>
       <p class="fine">Educational only. The trust stores, certificates, CT log, ACME server and inventory are simulations in your browser: the signatures are real maths, but nothing issues or tests a real certificate and nothing you type is sent anywhere. Dates and schedules checked 4 December 2026.</p>
