@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Breaking: NemesIIS, a one-request takeover of IIS servers, is being exploited · zevaryx</title>
-<meta name="description" content="Breaking: NemesIIS (CVE-2026-142748) lets anyone take over a Windows web server running ASP.NET with one request, and attackers are using it. The patches by Windows version, stopgaps, indicators of compromise, and hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata.">
+<title>Developing: NemesIIS, a one-request takeover of IIS servers, is being exploited · zevaryx</title>
+<meta name="description" content="Developing: NemesIIS (CVE-2026-142748) lets anyone take over a Windows web server running ASP.NET with one request, and attackers are using it. The patches by Windows version, stopgaps, indicators of compromise, and hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata.">
 <meta name="theme-color" content="#07060f">
 <link rel="canonical" href="https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/">
 <link rel="alternate" type="application/rss+xml" title="zevaryx · cybersec hub" href="https://zevaryx.github.io/cybersec-hub/feed.xml">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="zevaryx · cybersec hub">
-<meta property="og:title" content="Breaking: NemesIIS, a one-request takeover of IIS servers, is being exploited">
+<meta property="og:title" content="Developing: NemesIIS, a one-request takeover of IIS servers, is being exploited">
 <meta property="og:description" content="Patch the .NET Framework, not just Windows, and restart. The updates by version, stopgaps, indicators of compromise, and hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata.">
 <meta property="og:url" content="https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/">
-<meta property="og:image" content="https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/og-image.png">
+<meta property="og:image" content="https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/og-image.png?v=developing">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A red BREAKING banner over the headline: NemesIIS, a one-request takeover of IIS servers, is being exploited.">
+<meta property="og:image:alt" content="A yellow DEVELOPING banner over the headline: NemesIIS, a one-request takeover of IIS servers, is being exploited.">
 <meta property="article:published_time" content="2026-12-09T12:46:00-07:00">
-<meta property="article:modified_time" content="2026-12-13T01:20:00-07:00">
+<meta property="article:modified_time" content="2026-12-13T01:22:00-07:00">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Cpath d='M16 4 29 27H3z' fill='none' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3Cpath d='M16 12v8M16 23v1' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preload" href="../../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,9 +32,9 @@
   <div class="hub-wrap">
     <p class="eyebrow"><a href="../../../" class="hub-crumb">// ZEVARYX · CYBERSEC HUB</a> · <a href="../../" class="hub-crumb">NEWS</a> · BREAKING</p>
     <h1 class="article-title">NemesIIS: Windows web servers running ASP.NET are being taken over with one request</h1>
-    <div class="status-banner" data-status="BREAKING">
-      <span class="bn-chip" data-status="BREAKING">BREAKING</span>
-      <p>This story is breaking. <span class="bn-detail">Last updated <time datetime="2026-12-13T01:20:00-07:00">13 Dec 2026, 01:20 MST</time> · first published <time datetime="2026-12-09T12:46:00-07:00">9 Dec 2026, 12:46 MST</time> · <a href="#updates">update log</a></span></p>
+    <div class="status-banner" data-status="DEVELOPING">
+      <span class="bn-chip" data-status="DEVELOPING">DEVELOPING</span>
+      <p>This story is still developing. <span class="bn-detail">Last updated <time datetime="2026-12-13T01:22:00-07:00">13 Dec 2026, 01:22 MST</time> · first published <time datetime="2026-12-09T12:46:00-07:00">9 Dec 2026, 12:46 MST</time> · <a href="#updates">update log</a></span></p>
     </div>
     <p class="lede">A flaw in classic ASP.NET, the web framework built into Windows, lets anyone on the internet run code on a server with a single web request: no password, no click, and no special setup, because a fresh install with the default website is enough. Microsoft fixed it on Tuesday, 8 December. By Wednesday morning attackers were using it, and one security company alone had counted more than 1,500 servers hit; by the afternoon, attackers were trying to deploy ransomware. If you run IIS, including Exchange, WSUS, Remote Desktop Web Access or your own .NET sites, <b>install the December .NET Framework update and restart today</b>. The Windows update on its own doesn't fix it. Then check whether you were hit: this page has the patches, the signs to look for, and queries for the tools you already have.</p>
   </div>
@@ -1635,6 +1635,7 @@ Unblock-File .\Test-NemesIIS.ps1, .\NemesIIS_LeakScope.ps1
     <h2 id="updates-h">Update log</h2>
     <p class="muted-note">Newest first. Every update also appears in the <a href="../../../feed.xml">RSS feed</a>.</p>
     <ol class="update-log">
+      <li id="u-2026-12-13-0122"><time datetime="2026-12-13T01:22:00-07:00">13 Dec 2026, 01:22 MST</time> We've moved this story from breaking to developing: the fixes are out and new compromises have dropped sharply. Unpatched servers are still being hit within minutes, so the patch advice stands, and we'll keep adding indicators and queries as vendors publish them.</li>
       <li id="u-2026-12-13-0120"><time datetime="2026-12-13T01:20:00-07:00">13 Dec 2026, 01:20 MST</time> New compromises have slowed about 98%, but ransomware has arrived: Huntress saw it on Server 2012 R2 servers put back online unpatched, and unpatched servers released from isolation were hit again within minutes. Added <a href="#huntress">Huntress's updates 7 and 8</a>, <a href="#fieldeffect">Field Effect's updates 8 and 9</a> (an encrypted web shell, an address written as a number, domain discovery labels), <a href="#arcticwolf">Arctic Wolf's TdAgent backdoor</a>, a new section on <a href="#artex">ARTEX</a> (Microsoft's analysis, Infrawatch's US government findings, Cynet), Microsoft's request example and Defender names for <a href="#oob">CVE-2026-105519</a>, its Visual Studio updates, and SANS. 19 new indicator rows; new indicators in every query format, the checker and Test-NemesIIS.ps1, plus Defender queries for antivirus detections and scheduled tasks.</li>
       <li id="u-2026-12-11-0941"><time datetime="2026-12-11T09:41:00-07:00">11 Dec 2026, 09:41 MST</time> CISA now lists NemesIIS as known to be used in ransomware. Added <a href="#fieldeffect">Field Effect's follow-up</a> (two script relays, a second web shell method, machine keys read from memory, the side-loading hashes, and why neither child processes nor HTTP status codes prove an attempt failed), Rapid7's exploit-tool user agents, and, for <a href="#oob">CVE-2026-105519</a>, Equixly's patch analysis (the trigger is a cookieless session token, the first link of the NemesIIS chain) and Guardz's incident report (link inferred). New indicators in the table, every query format, the checker and Test-NemesIIS.ps1, a third Sentinel query for denied-then-allowed requests, and the timeline put back in order.</li>
       <li id="u-2026-12-10-1736"><time datetime="2026-12-10T17:36:00-07:00">10 Dec 2026, 17:36 MST</time> Added <a href="#arcticwolf">Arctic Wolf</a>: 34,794 exploit attempts, the compiler footprint every working exploit leaves (<code>App_Web_*.vb</code>, <code>vbc.exe</code>, <code>cvtres.exe</code>), machine keys read from memory, web shell names, a <code>svc_iis*</code> backdoor account, and data sent out through webhook.site and ntfy.sh. Corrected the <a href="#firsthand">first-hand section</a>: Bitdefender has since reported the same dump of AI-service environment variables, and Field Effect and Huntress similar keyword searches, so it no longer says these go beyond the published reports. Added Bitdefender's 10 December update: settings files taken whole, a <code>svc_iis</code> backdoor administrator account, the first <a href="#compromised">lateral movement</a> (to SQL Server through <code>xp_cmdshell</code>), and six new stager and download servers; and <a href="https://www.kaseya.com/blog/nemes-iis-cve-2026-142748-active-exploitation-of-iis-servers-running-asp-net/">Kaseya</a>'s web shell names and staging files. Twenty-seven new indicator rows; every query, the checker and Test-NemesIIS.ps1 updated, with new SQL Server queries, a new Sigma rule and three new Suricata rules. Also fixed the "last updated" time at the top of this page, which had been stuck at 9 December.</li>

@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 01:20:00 -0700</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 01:22:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · DEVELOPING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-13-0122</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-13-0122</guid>
+    <pubDate>Sun, 13 Dec 2026 01:22:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>We've moved this story from breaking to developing: the fixes are out and new compromises have dropped sharply. Unpatched servers are still being hit within minutes, so the patch advice stands, and we'll keep adding indicators and queries as vendors publish them.</description>
+  </item>
   <item>
     <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-13-0120</link>
