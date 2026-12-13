@@ -110,6 +110,21 @@ const RULES = [
   ['mid', '<code>X-Marker</code> or <code>#If P=0</code> in a request: Field Effect\'s in-process probe, which can leave no child process behind', /X-Marker|(#|%23)If([+ ]|%20)P=0/i, 'Field Effect'],
   ['mid', 'A request for the Google Cloud metadata service (<code>metadata.google.internal</code>)', /metadata\.google\.internal/i, 'Field Effect'],
   ['mid', 'A <code>WINMM.dll</code> outside <code>C:\\Windows</code>: Field Effect saw a signed <code>zoom.exe</code> side-load one', /\b[a-z]:\\(?!windows\\)[^\s"]*\\WINMM\.dll/i, 'Field Effect'],
+  ['bad', 'An ARTEX marker: <code>artex-</code> plus digits, or <code>ARTEX-FLEET-</code>', /\bartex-\d+|ARTEX-FLEET-/i, 'Microsoft, Cynet'],
+  ['bad', 'Field Effect\'s domain discovery labels (<code>~~DA~~</code> and the rest)', /~~(D|DNS|W|DA|U|C|END)~~/, 'Field Effect'],
+  ['bad', 'A URL whose host is written as a number, such as <code>http://3024601841:1999/c</code> (that one is 180.71.194.241)', /https?:\/\/(\d{8,10}|0x[0-9a-f]{8})(:\d+)?\//i, 'Field Effect'],
+  ['bad', 'The ransomware launcher: a <code>ProgramData\\DeviceHealth_</code> folder or a task under <code>\\Microsoft\\Windows\\DeviceHealth\\</code>', /\\ProgramData\\DeviceHealth_|\\Microsoft\\Windows\\DeviceHealth\\/i, 'Huntress'],
+  ['bad', 'The ransomware: <code>FileEncryptor20.dll</code>, mutex <code>Global\\WinSingle</code>, or files ending <code>.sorry</code>', /FileEncryptor20|Global\\WinSingle|\.sorry\b/i, 'Huntress, Arctic Wolf'],
+  ['bad', 'TdAgent: <code>nw2.exe</code>, <code>nwt.exe</code>, <code>WinNetCacheSvc</code>, <code>TdAgentSingleInstance</code>, <code>td-enc-v1</code> or its <code>/Q1fc8a9OCb7AsC6f/</code> paths', /\bnw2\.exe|\bnwt\.exe|WinNetCacheSvc|TdAgentSingleInstance|td-enc-v1|\/Q1fc8a9OCb7AsC6f\//i, 'Arctic Wolf'],
+  ['bad', 'A web shell from Field Effect\'s or Cynet\'s reports: <code>default_jsbg.ashx</code>, <code>nxw3b.aspx</code>, or <code>c.exe</code> in the web root', /default_jsbg\.ashx|nxw3b\.aspx|\\inetpub\\wwwroot\\c\.exe/i, 'Field Effect, Cynet'],
+  ['bad', 'A payload, ransomware or command server from the newer reports: <code>149.104.111.81</code>, <code>130.94.37.220</code>, <code>167.172.148.209</code>, <code>198.211.104.54</code>, <code>194.36.178.241</code>, <code>193.239.166.54</code> or <code>64.204.80.111</code>', /\b(149(\.|\[\.\])104(\.|\[\.\])111(\.|\[\.\])81|130(\.|\[\.\])94(\.|\[\.\])37(\.|\[\.\])220|167(\.|\[\.\])172(\.|\[\.\])148(\.|\[\.\])209|198(\.|\[\.\])211(\.|\[\.\])104(\.|\[\.\])54|194(\.|\[\.\])36(\.|\[\.\])178(\.|\[\.\])241|193(\.|\[\.\])239(\.|\[\.\])166(\.|\[\.\])54|64(\.|\[\.\])204(\.|\[\.\])80(\.|\[\.\])111)\b/, 'Arctic Wolf, Huntress, SANS'],
+  ['bad', 'The CVE-2026-105519 request shape: <code>..?\\..\\</code> (or a space instead of the <code>?</code>, as IIS logs it), then <code>WebResource.axd</code>', /\.\.(\?|\s+)(\\|%5C)\.\.(\\|%5C)[\s\S]*WebResource\.axd/i, 'Microsoft'],
+  ['mid', '<code>notepad++.exe</code> started by <code>WmiPrvSE.exe</code> or running from ProgramData or Temp, or an <code>npp_</code> task: Field Effect cites a side-loaded backdoor', /WmiPrvSE\.exe[\s\S]*notepad\+\+\.exe|\\(ProgramData|Windows\\Temp)\\[^\s"]*notepad\+\+\.exe|\bnpp_\d+\b/i, 'Field Effect'],
+  ['mid', 'Mallox leftovers: <code>RECOVERY INFORMATION.txt</code>, or files ending <code>.rox</code>', /RECOVERY INFORMATION\.txt|\.rox\b/i, 'Field Effect'],
+  ['mid', 'A <code>.q7x</code> file or handler: a custom web shell extension that searches for <code>.aspx</code> miss', /\.q7x\b/i, 'Field Effect'],
+  ['mid', '<code>tar</code> packing the web root, GodPotato saved as <code>grs.exe</code>, or its <code>nem_</code> output files', /\btar(\.exe)?\s+-c[a-z]*\s[^\r\n]*inetpub|\\Temp\\nem_[0-9a-f]{8}\.txt|\bgrs\.exe/i, 'Cynet'],
+  ['mid', 'A <code>WinHost</code> implant check (<code>WIN_THERE</code>, <code>AGENT_THERE</code>, <code>WinHost\\agent.exe</code>): SANS saw an attacker check that earlier malware was still there', /WIN_THERE|AGENT_THERE|\\WinHost\\agent\.exe/i, 'SANS'],
+  ['mid', '<code>PrintSpoofer</code>, a privilege escalation tool Microsoft saw ARTEX try', /PrintSpoofer/i, 'Microsoft'],
 ];
 
 function decode(s) {
