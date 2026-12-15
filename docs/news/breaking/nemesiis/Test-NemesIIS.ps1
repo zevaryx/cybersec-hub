@@ -271,6 +271,41 @@ $badHashes = @{
     '27B17A1EBE7CE651ECE0CB3A4992C8E696E0D83703613ADB97F9B1446BD65768' = 'GodPotato grs.exe (Cynet)'
     '65FD3E98119CDBBC9D47E6C521E35F3F382FADAD31A3053BC019BDBF57AD687A' = 'nms_stage.exe (Huntress)'
     '958313A5D79F9746DFC993F86B27F14A5B1AFDE8828C4CE6B1A250317EB2A93E' = 'v8agent.exe FleetAgent (Cynet)'
+    'CE86B976FF582588A6F1E87B7F12C250B8952BB1954309A252CB1C1F0DC41D3B' = 'Miner before Weaxor (Sophos)'
+    '651C19579D6448C72974C71E595FD5053E633A4FBD2CF03D8F6EB1814C51CC08' = 'Sorry payload.dat (Sophos)'
+    '5305D8D3EE9AA4B136662A890C3D9B723D5FD35355BADB4A32ADB7411425CEA1' = 'Sorry MSBuild project.xml (Sophos)'
+    '942643275489F23ECA31386CDC522F5DC50FBA562FF2D1A04B374B04CCF0DCEA' = 'Sorry MSBuild project.xml (Sophos)'
+    'C172CB49D6D903249D222772F912ABE5B8F0334D402EB0A7F8011AD4C949A7FE' = 'Sorry ransom note README.md (Unit 42)'
+    'C41C842D9797EFA7F26197B5C878F4EAAD740F32EC482C0822578A3B8F36C112' = 'Blockchain-C2 backdoor (msedge.exe, svchost.exe) (Datadog)'
+    'BA135902EAB767B17147F7B6352FEBB81EA40B624B1E7D89D82A86CB29A89F25' = 'Blockchain-C2 backdoor, later version (Datadog)'
+    '3942C2478E7505D4BF14CBD6D7950AE80ECA21D4E074137FA564F769993391EC' = 'Blockchain-C2 backdoor, later version (Datadog)'
+    '304C528554CBE9DC262DD40CD8D1C8AEAA7FCFC748F456EA5DD86F13E7C91DD1' = 'Go backdoor 1.exe / windows-check-tools.exe (Datadog)'
+    'B67E9477A0ABEBE0D9EAFDB295C6F085DD8F003F368C138E5529F9E3E728EC6A' = 'Miner installer install-1.bat (Datadog)'
+    '3268F269371A81DBDCE8C4EEDFFD8817C1EC2EADEC9BA4AB043CB779C2F8A5D2' = 'SweetPotato (s.exe) (Datadog)'
+    '1F9C4147E4F47EFD381759BED6B84B9D058936A0E2D07846F3264837CC1D5B0F' = 'Miner dropper jer1.exe (Datadog)'
+    '66B1BB67E80B9DB55F091D56F42C6E4B3C6886E928CB12A9E1F98730756C1C3A' = 'webshell.asp (Datadog)'
+    '1F017B6C26FFC10FC4DBA80FD1156573D280C58BCB1F618A47A5F5C4B6EEE6E2' = 'Meterpreter DLL (Datadog)'
+    '86C594CADD28BAE02A1E24E70B1DE54E0858CD0CDC6F54047FBA80A5924ED60B' = 'EfsPotato (SOCRadar)'
+    '8524FBC0D73E711E69D60C64F1F1B7BEF35C986705880643DD4D5E17779E586D' = 'ps64.exe (SOCRadar)'
+    'BE02AD3F4D5A213A1E081ED5760CC0F062DC1CD60D259C45CDE1B02F3D934BF4' = 'psp2.bin (SOCRadar)'
+    'E899643CEFEFA49C8F330231789A5372E4A0DF767F4D080D00B6FDBE2DF5A85F' = 'PrintSpoofer build (SOCRadar)'
+    '95B115038DEBCFF42C6FE6CF1A89E4072B3E03F360EF62460CFFCF7F5F4BDDA7' = 'pnp46.exe (SOCRadar)'
+    '162E733B7FAACDDEB01319AD7A35C05ACA5954A2832E1B23AAD39EC49F6138B2' = 'i4610_pnp.dll (SOCRadar)'
+    '00F186EE65275A66CD079F4E887F557BEDEE2898CC7EFC5840C62F7BD077557C' = 'CoercedPotato (SOCRadar)'
+    '5291C6505D50E3D5797084929F250ADDDCC36F926BBE1BCF56AF46C3BDAE513C' = 'mrsx.exe (SOCRadar)'
+    '32265DBA6092B3A07215CF747B4B74B5102C71121DBC517B536D1C8A2DC6E067' = 'd.exe (SOCRadar)'
+    'FEDDB10673B1A06B53DE61FD871C66F13B199244AD3A58686A4D834674837838' = 'payload.ps1 (SOCRadar)'
+    'F55DA5A1644F748D0FE6B7EE101A81DF3F6C061A6E45D887A31F0A33B3B2CB79' = 'sync_status.exe (SOCRadar)'
+    '0B197845E99680FEA65F703410A63B44DFEE66341CA3EE240127F6D6CE27C2DC' = 's5b.dll / nso_s5b.dll (SOCRadar)'
+    '768C0CDBDEB30C0A261EABEE8286FC673A6852D18AC920BC77B0EBA2C54E5075' = 's.dll (SOCRadar)'
+    '9BBE13477917DE0D3DCC1DF205F8B0E02DC718C352535782AB0EFF4E4CAD5364' = 'nso_s2.dll (SOCRadar)'
+    '9448ECDF33EE8EEC45A7F9B77419D33FC26BEDE73A0E91202767F4968584E6DD' = 'nso_s4.dll (SOCRadar)'
+    '8F5017D7EF7275B104EB17FEB92A83B93CA3FB2288541E4489FA8E03211C12E7' = 'nso_s5.dll (SOCRadar)'
+    'BC732CE1F66A627DC1F8C65E31E5BB032986694938A312171DE3A1594AF3246C' = 'cs26.exe (SOCRadar)'
+    'E6C868B117119C29BEB7D369093F8EE9690EFACBA12A8F666CDC139CA757EF9C' = 'gh/x.bin (SOCRadar)'
+    '9E684735A1345C850383ABFAFD7856D76AE00B0CC115B54E0E6A712A39BC41AB' = 'vcshell.jsp (vCenter) (SOCRadar)'
+    '0736C6871A9076B9EFEDB334FB7786AA34CB0D598667703E3FE680C21E30B925' = 'XMRig saved as C:\Windows\Temp\svchost.exe (HoneyLabs)'
+    'AD90A97CA1A0E3DBD12FB7EF43447904982168FC577DBC08FA466FABE97CFE17' = 'IIS backdoor module WebGrease.Ext.dll (HoneyLabs)'
 }
 $payloads = @(Get-ChildItem -LiteralPath (Join-Path $env:windir 'System32') -File -Force -Filter 'svchost.*.exe' -ErrorAction SilentlyContinue |
     Where-Object { $_.Name -cmatch '^svchost\.[A-Za-z0-9]{5}\.exe$' })
@@ -385,9 +420,60 @@ foreach ($x in $dec12) {
 }
 $payloads += $dec12
 if (-not $dec12.Count) { Good 'None of the 11-12 Dec file names (ProgramData\DeviceHealth_*, nwt.exe, s.tar, grs.exe, nms_stage.exe, nem_*.txt, WinHost\winhost.exe or agent.exe at the reported sizes)' }
+# 13-14 Dec: Unit 42, Sophos, Wiz, watchTowr, SOCRadar, Datadog, HoneyLabs and JPCERT/CC.
+$dec14 = @()
+$dec14Names = 'iisexpress_worker.exe', 'cs_sync.exe', 'cs.out', 'zcs.exe', 'recon2.bat', 'zcj_sam.hiv', 'zcj_sys.hiv', 'poc_nemesiis_rce.txt',
+    'int.ps1', 'client_console.exe', 'Chrome-1.exe', 'Chrome-111.exe', 'e4241.dll', 'CSFalconService.exe'
+foreach ($d in ($tempDirs + $env:ProgramData) | Select-Object -Unique) {
+    if (-not (Test-Path -LiteralPath $d)) { continue }
+    $dec14 += @(Get-ChildItem -LiteralPath $d -Force -ErrorAction SilentlyContinue | Where-Object {
+        $_.Name -in $dec14Names -or $_.Name -match '^(nmx_[0-9a-f]{8}\.txt|DeviceHealth_marker_[0-9a-f]{10}\.txt)$' -or
+        ($_.PSIsContainer -and $_.Name -match '^(H_[0-9a-f]{6}|\.k-[\d.]+_80|MsEdge\d+)$') })
+}
+foreach ($f in 'svcd\svcd.exe', 'svcnet.exe', 'windows-check-tools.exe', 'watchdog.vbs', 'b\p.ps1') {
+    $x = Join-Path $env:ProgramData $f
+    if (Test-Path -LiteralPath $x) { $dec14 += Get-Item -LiteralPath $x -Force }
+}
+$nu = Join-Path $env:windir 'SystemTemp\nemesis_url'
+if (Test-Path -LiteralPath $nu) { $dec14 += Get-Item -LiteralPath $nu -Force }
+$caches = Join-Path $env:ProgramData 'Microsoft\Windows\Caches'
+$dec14 += @(Get-ChildItem -LiteralPath $caches -Filter '*.aspx' -File -Force -ErrorAction SilentlyContinue)
+foreach ($s in $sites) {
+    foreach ($root in $s.Paths) {
+        if (-not (Test-Path -LiteralPath $root)) { continue }
+        foreach ($n in Get-ChildItem -LiteralPath $root -File -Force -ErrorAction SilentlyContinue) {
+            if ($n.Name -ceq 'defauIt.aspx') { $dec14 += $n; Bad "$($n.FullName): default.aspx renamed with a capital I. Unit 42 saw attackers do this to lock others out after getting in themselves." }
+            elseif ($n.Name -match '^(default_[a-z0-9]{4}\.ashx|iisstart\.aspx|z213807ede9\.aspx|\d{6,}\.aspx)$') { $dec14 += $n }
+        }
+        foreach ($n in 'bin\WebGrease.Ext.dll', 'bin\p4144.bin') {
+            $x = Join-Path $root $n
+            if (Test-Path -LiteralPath $x) { $dec14 += Get-Item -LiteralPath $x -Force }
+        }
+    }
+}
+foreach ($x in $dec14 | Where-Object { $_.Name -cne 'defauIt.aspx' }) {
+    $h = if (-not $x.PSIsContainer) { (Get-FileHash -LiteralPath $x.FullName -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash }
+    $what = if ($h -and $badHashes.ContainsKey($h)) { "hash matches $($badHashes[$h])" } else { 'name matches the 13-14 Dec reports' }
+    Bad "$($x.FullName)  $($x.LastWriteTime)  ($what)"
+}
+$payloads += $dec14
+if (-not $dec14.Count) { Good 'None of the 13-14 Dec file names (nmx_*.txt, H_<hex> folders, nemesis_url, iisexpress_worker.exe, cs_sync.exe, svcd.exe, svcnet.exe, defauIt.aspx, default_*.ashx, WebGrease.Ext.dll and others)' }
+# Unit 42: a DLL listed in preStartInitList.web under Temporary ASP.NET Files loads on every application pool start.
+# ASP.NET writes this file itself, so this lists recent ones for you to read rather than calling them bad.
+$tanf = @(Get-ChildItem -Path (Join-Path $env:windir 'Microsoft.NET\Framework*\v4.0.30319\Temporary ASP.NET Files') -Directory -ErrorAction SilentlyContinue)
+foreach ($t in $tanf) {
+    foreach ($pl in @(Get-ChildItem -LiteralPath $t.FullName -Recurse -Force -Filter 'preStartInitList.web' -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $Since })) {
+        $listed = (Get-Content -LiteralPath $pl.FullName -Raw -ErrorAction SilentlyContinue) -replace '\s+', ' '
+        Warn "$($pl.FullName) changed $($pl.LastWriteTime). It lists: $listed. Unit 42 saw a miner persist by adding a DLL here; check each DLL belongs to your site."
+    }
+    foreach ($w in @(Get-ChildItem -LiteralPath $t.FullName -Recurse -Force -Filter 'iisexpress_worker.exe' -ErrorAction SilentlyContinue)) {
+        Bad "$($w.FullName): Unit 42's renamed XMRig miner"
+    }
+}
 # Ransom notes and encrypted files: the root of each fixed drive is enough to spot it
 foreach ($drv in @(Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' -ErrorAction SilentlyContinue)) {
     $r = "$($drv.DeviceID)\"
+    if (Test-Path -LiteralPath (Join-Path $r 'rox.txt')) { Bad "$(Join-Path $r 'rox.txt'): Weaxor's ransom note (Sophos)" }
     foreach ($n in 'RECOVERY INFORMATION.txt') { if (Test-Path -LiteralPath (Join-Path $r $n)) { Bad "$(Join-Path $r $n): a Mallox ransom note name (Field Effect, citing other researchers)" } }
     $readme = Join-Path $r 'README.md'
     if ((Test-Path -LiteralPath $readme) -and (Select-String -LiteralPath $readme -Pattern 'qTox|Tox ID' -Quiet -ErrorAction SilentlyContinue)) { Bad "$readme mentions qTox: Huntress's ransom note" }
@@ -451,6 +537,10 @@ $patterns = [ordered]@{
     'cookieless token on an .ashx request (Equixly)'  = '(?i)/\([SXAF]\([^)/]*\)\)/[^ ?]*\.ashx'
     'CVE-2026-105519 request shape (Microsoft)'       = '(?i)/\.\.(\?|\s+)(\\|%5C)\.\.(\\|%5C).*WebResource\.axd'
     'Field Effect or Cynet web shell, copied tool or .q7x' = '(?i)/(default_jsbg\.ashx|nxw3b\.aspx|c\.exe)\b|\.q7x\b'
+    'web shell from the 13-14 Dec reports (HoneyLabs, Wiz, JPCERT/CC)' = '(?i)/(default_[a-z0-9]{4}\.ashx|iisstart\.aspx|z213807ede9\.aspx)'
+    'renamed default page defauIt.aspx (Unit 42)'      = '(?-i)defauIt\.aspx'
+    'cookieless (S(, (A( or (F( token (Lupovis, watchTowr)' = '/\((S|A|F)\([^)/ ]*\)\)/'
+    'NemesIIS tool user agent (HoneyLabs, SOCRadar, Lupovis)' = '(?i)nemesiis-(go|local-guard|cve-2026-142748-(poc|c/))'
 }
 $logDirs = @($sites | ForEach-Object { $_.LogDir }) + (Join-Path $env:windir 'System32\LogFiles\HTTPERR') | Select-Object -Unique
 $totalHits = 0
@@ -482,6 +572,8 @@ $stagerHits = 0
 $stager = 'Wmdrb|-OutPutFormat\s+Text\s+-Encod|PAAjACAAVgBhAGwAaQBkAGEAdABlACAAYwBsAHUAcwB0AGUAcgAg'
 # Huntress's and Field Effect's later updates: tools and markers seen after exploitation, from any parent
 $laterCmd = 'ValidationKeyInternal|DecryptionKeyInternal|==SITES==|NemesIISEND-|NEMESIIS-DL|infraestrutura-dab|coral-86\.eu\.org|182\.255\.88\.100|metadata\.google\.internal|AutoGenKey|\b(find|findstr)(\.exe)?\b[^\r\n]*(machineKey|validationKey|decryptionKey)|appcmd(\.exe)?[^\r\n]*list\s+config[^\r\n]*machineKey|aspnet_regiis(\.exe)?[^\r\n]*-pdf?\s[^\r\n]*machineKey|Invoke-ConPtyShell|\\Temp\\svchost\.exe|nm-helper\.exe|\\Temp\\KB\d+\.tmp|ENDNMSS|NEMESIIS-END|NEMESIIS-CMD|__NEMESIIS_DONE__|ARTEX-P5-|avkiller|WinWatchdog|WinComponent|EdgeComponentStaging|MicrosoftEdgeUpdateTask[0-9a-f]{4}|45\.86\.68\.64|45\.248\.9\.172|179\.43\.175\.22|nemesiis2026|ProgramData\\netsvc|\\ProgramData\\winsvc\.exe|AGHelper_x64\.exe|\biis2\.exe|certutil[^\r\n]*-decode[^\r\n]*\.aspx|set /p=[A-Za-z0-9+/=]{20,}|\bartex-\d+|ARTEX-FLEET-|~~(D|DNS|W|DA|U|C|END)~~|https?://(\d{8,10}|0x[0-9a-f]{8})(:\d+)?/|default_jsbg|nxw3b|\.q7x\b|nw2\.exe|\\nwt\.exe|WinNetCacheSvc|7d7f94ffc8|149\.104\.111\.81|167\.172\.148\.209|64\.204\.80\.111|PrintSpoofer|\\ProgramData\\DeviceHealth_|\\Temp\\nem_[0-9a-f]{8}\.txt|\bnpp_\d+|WIN_THERE|AGENT_THERE'
+# 13-14 Dec reports (Unit 42, Sophos, Wiz, watchTowr, SOCRadar, Datadog, HoneyLabs)
+$laterCmd += '|nmx_[0-9a-f]{8}\.txt|NEMESIIS-CMD-(BEGIN|END)-|nemesis_url\\main_|\\Temp\\H_[0-9a-f]{6}\\|MinimumStackCommitInBytes|IISCacheMaintenance|\\Network\\svcn\b|SysSh2|hwmjob|GoogleUpdeter|\bnmsadm\b|_useLegacyPathHandling|cs_sync\.exe|zcj_(sam|sys)\.hiv|recon2\.bat|windows-check-tools\.exe|watchdog\.vbs|poc_nemesiis_rce|\\ProgramData\\b\\p\.ps1|\\ProgramData\\\.k-|bootmgr\.rox|client_console\.exe|Chrome-1(11)?\.exe|WebGrease\.Ext\.dll|default_ojps|NEMGUARD-|X-ATOUXL|EfsPotato|iisexpress_worker\.exe'
 $start = @($Since, $LoaderSince) | Sort-Object | Select-Object -First 1
 $sources = @(
     @{ Log = 'Security'; Id = 4688; Parent = 'ParentProcessName'; Child = 'NewProcessName'; Cmd = 'CommandLine' },
@@ -518,6 +610,8 @@ foreach ($src in $sources) {
         if ($data[$src.Parent] -notmatch '\\w3wp\.exe$') { continue }
         $child = Split-Path -Leaf ([string]$data[$src.Child])
         if ($child -ieq 'vbc.exe') { $vbc++; continue }
+        if ($child -ieq 'MSBuild.exe') { $found++; Bad "$($e.TimeCreated)  w3wp.exe -> MSBuild.exe  $($data[$src.Cmd])  (the Sorry and Weaxor ransomware loaders: Unit 42, Lupovis, Sophos)"; continue }
+        if ($child -ieq 'notepad.exe' -and [string]$data[$src.Cmd] -match 'notepad(\.exe)?"?\s*$') { $found++; Bad "$($e.TimeCreated)  w3wp.exe -> notepad.exe with no arguments: Sophos saw this host injected code, and treats it as a ransomware warning"; continue }
         if ($child -imatch "^($children)$") {
             $found++
             if ($found -le 25) { Bad "$($e.TimeCreated)  w3wp.exe -> $child  $($data[$src.Cmd])" }
@@ -537,7 +631,7 @@ try {
     $sb = @(Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-PowerShell/Operational'; Id = 4104; StartTime = $start } -ErrorAction Stop)
     foreach ($e in $sb) {
         $msg = [string]$e.Message
-        if ($msg -match 'Wmdrb|AmsiUtils|amsiInitFailed|AmsiScanBuffer|Invoke-ConPtyShell|ARTEX-P5-|avkiller|WinWatchdog|45\.86\.68\.64|nemesiis2026|EdgeComponentStaging|ValidationKeyInternal|DecryptionKeyInternal|artex-|PrintSpoofer|default_jsbg|WinNetCacheSvc|nw2\.exe|3024601841') {
+        if ($msg -match 'Wmdrb|AmsiUtils|amsiInitFailed|AmsiScanBuffer|Invoke-ConPtyShell|ARTEX-P5-|avkiller|WinWatchdog|45\.86\.68\.64|nemesiis2026|EdgeComponentStaging|ValidationKeyInternal|DecryptionKeyInternal|artex-|PrintSpoofer|default_jsbg|WinNetCacheSvc|nw2\.exe|3024601841|_useLegacyPathHandling|NEMGUARD-|MinimumStackCommitInBytes|nmsadm|IISCacheMaintenance|preStartInitList') {
             $sbHits++
             if ($sbHits -le 25) { Bad "$($e.TimeCreated)  script block with '$($Matches[0])' (stager, AMSI tampering, or a later script from Huntress or Field Effect), event record $($e.RecordId)" }
         } elseif ($msg -match '<# Validate cluster') {
@@ -558,7 +652,8 @@ $persistBad = 0
 # Microsoft Edge's own tasks are named MicrosoftEdgeUpdateTaskMachineCore/UA, so they don't match.
 try {
     foreach ($t in @(Get-ScheduledTask -ErrorAction Stop | Where-Object { $_.TaskName -in 'WinComponent', 'WinUpdate', 'WinWatchdog', 'WinNetCacheSvc', 'WinNetCacheSvcBoot' -or
-            $_.TaskName -match '^(MicrosoftEdgeUpdateTask[0-9a-f]{4}|npp_\d+)$' -or ($_.TaskPath -like '\Microsoft\Windows\DeviceHealth\*' -and "$($_.Actions.Execute)" -match 'MSBuild') })) {
+            $_.TaskName -match '^(MicrosoftEdgeUpdateTask[0-9a-f]{4}|npp_\d+|IISCacheMaintenance|SysSh2)$' -or ($_.TaskPath -eq '\Microsoft\Network\' -and $_.TaskName -eq 'svcn') -or
+            ($_.TaskPath -like '\Microsoft\Windows\DeviceHealth\*' -and $_.TaskName -match '^D[0-9a-f]{10}$') -or ($_.TaskPath -like '\Microsoft\Windows\DeviceHealth\*' -and "$($_.Actions.Execute)" -match 'MSBuild') })) {
         $act = ($t.Actions | ForEach-Object { "$($_.Execute) $($_.Arguments)".Trim() }) -join '; '
         $persistBad++; Bad "Scheduled task $($t.TaskPath)$($t.TaskName) runs '$act': matches Field Effect's, Huntress's or Arctic Wolf's reports"
     }
@@ -566,14 +661,14 @@ try {
 $runKeys = @('HKLM:\Software\Microsoft\Windows\CurrentVersion\Run') +
     @(Get-ChildItem -LiteralPath 'Registry::HKEY_USERS' -ErrorAction SilentlyContinue | ForEach-Object { "Registry::$($_.Name)\Software\Microsoft\Windows\CurrentVersion\Run" })
 foreach ($k in $runKeys) {
-    foreach ($rn in 'WinComponent', 'WinNetCacheSvc') {
+    foreach ($rn in 'WinComponent', 'WinNetCacheSvc', 'GoogleUpdeter') {
         $v = (Get-ItemProperty -LiteralPath $k -Name $rn -ErrorAction SilentlyContinue).$rn
-        if ($v) { $persistBad++; Bad "Run value $rn = '$v' under $k (Field Effect's persistence script, or Arctic Wolf's TdAgent)" }
+        if ($v) { $persistBad++; Bad "Run value $rn = '$v' under $k (Field Effect's persistence script, Arctic Wolf's TdAgent, or Datadog's Go backdoor)" }
     }
 }
 try {
-    $excl = @((Get-MpPreference -ErrorAction Stop).ExclusionPath) | Where-Object { $_ -match 'ProgramData\\netsvc' }
-    if ($excl) { $persistBad++; Bad "Microsoft Defender excludes $($excl -join ', '): Huntress saw a miner add this exclusion" }
+    $excl = @((Get-MpPreference -ErrorAction Stop).ExclusionPath) | Where-Object { $_ -match 'ProgramData\\netsvc|inetpub\\wwwroot' }
+    if ($excl) { $persistBad++; Bad "Microsoft Defender excludes $($excl -join ', '): Huntress saw a miner exclude ProgramData\netsvc, and Wiz saw an attacker exclude the web root" }
 } catch { Info "Could not read Defender exclusions ($($_.Exception.Message.Trim())). Check for C:\ProgramData\netsvc by hand." }
 # Bitdefender: connection strings from an IIS server used to turn on xp_cmdshell on SQL Servers. On a SQL Server this
 # shows as Application event 15457. Run this script on the SQL Servers your sites connect to, as well.
@@ -581,13 +676,21 @@ try {
     $xp = @(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; Id = 15457; StartTime = $Since } -ErrorAction Stop | Where-Object { $_.Message -match 'xp_cmdshell' })
     foreach ($e in $xp | Select-Object -First 10) { $persistBad++; Bad "$($e.TimeCreated)  $($e.ProviderName): $((($e.Message -split "`n")[0]).Trim()) Bitdefender saw attackers turn on xp_cmdshell with stolen connection strings." }
 } catch { if ($_.Exception.Message -notmatch 'No events were found') { Info "Application 15457: not available ($($_.Exception.Message.Trim()))" } }
-# Arctic Wolf and Bitdefender: a backdoor local account named svc_iis plus six hex characters, added to Administrators
+# Arctic Wolf and Bitdefender: a backdoor local account named svc_iis plus six hex characters, added to Administrators.
+# Unit 42: a hidden local administrator named nmsadm.
 try {
-    foreach ($u in @(Get-LocalUser -ErrorAction Stop | Where-Object { $_.Name -like 'svc_iis*' })) {
-        $persistBad++; Bad "Local account $($u.Name) (enabled: $($u.Enabled), last logon: $($u.LastLogon)): Arctic Wolf and Bitdefender report a backdoor account with this kind of name"
+    foreach ($u in @(Get-LocalUser -ErrorAction Stop | Where-Object { $_.Name -like 'svc_iis*' -or $_.Name -eq 'nmsadm' })) {
+        $persistBad++; Bad "Local account $($u.Name) (enabled: $($u.Enabled), last logon: $($u.LastLogon)): Arctic Wolf, Bitdefender and Unit 42 report backdoor accounts with these names"
     }
 } catch { Info "Could not list local accounts ($($_.Exception.Message.Trim())). Check for names starting svc_iis by hand." }
-if (-not $persistBad) { Good 'No WinComponent, WinUpdate, WinWatchdog, WinNetCacheSvc, npp_<n>, DeviceHealth MSBuild or MicrosoftEdgeUpdateTask<hex> tasks, no WinComponent or WinNetCacheSvc Run value, no netsvc Defender exclusion, no svc_iis* accounts, no xp_cmdshell turned on' }
+# Sophos: Weaxor stops backup agents from starting with an Image File Execution Options MinimumStackCommitInBytes value.
+foreach ($ik in @(Get-ChildItem -LiteralPath 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options' -ErrorAction SilentlyContinue)) {
+    $v = (Get-ItemProperty -LiteralPath $ik.PSPath -Name MinimumStackCommitInBytes -ErrorAction SilentlyContinue).MinimumStackCommitInBytes
+    if ($null -ne $v) { $persistBad++; Bad "Image File Execution Options\$($ik.PSChildName) has MinimumStackCommitInBytes = $v. Sophos saw Weaxor ransomware set this to stop backup agents starting." }
+}
+# SOCRadar: services named zc plus 14 or more digits.
+foreach ($sv in @(Get-Service -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^zc\d{14,}$' })) { $persistBad++; Bad "Service $($sv.Name) ($($sv.Status)): SOCRadar reports services with this kind of name" }
+if (-not $persistBad) { Good 'No IISCacheMaintenance, svcn, SysSh2, DeviceHealth\D<hex>, WinComponent, WinUpdate, WinWatchdog, WinNetCacheSvc, npp_<n>, DeviceHealth MSBuild or MicrosoftEdgeUpdateTask<hex> tasks, no WinComponent or WinNetCacheSvc Run value, no netsvc Defender exclusion, no svc_iis* or nmsadm accounts, no IFEO MinimumStackCommitInBytes values, no zc<digits> services, no GoogleUpdeter Run value, no xp_cmdshell turned on' }
 # Huntress (11 Dec): one toolkit created a hidden local admin and turned on WinRM and RDP. Report both so you can confirm they're meant to be on.
 $rdpOff = (Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -ErrorAction SilentlyContinue).fDenyTSConnections
 if ($rdpOff -eq 0) { Warn 'Remote Desktop is enabled. Huntress saw a toolkit turn it on with a hidden admin account; confirm it''s meant to be.' }
@@ -642,7 +745,9 @@ $liveBad = 0
 $iocHostIps = '38.33.129.162', '38.33.135.99', '212.83.162.37', '149.104.111.71', '129.226.91.205', '38.102.85.181', '45.39.198.18',
     '179.43.175.22', '45.248.9.172', '45.86.68.64', '134.255.225.217', '38.242.137.130', '180.71.194.241', '59.96.60.100',
     '104.243.43.115', '149.56.17.168', '132.243.175.158', '130.94.109.54', '149.104.83.63', '154.66.106.155', '130.12.182.25', '91.92.43.233', '104.223.123.137', '182.255.88.100',
-    '149.104.111.81', '130.94.37.220', '167.172.148.209', '198.211.104.54', '194.36.178.241', '193.239.166.54', '64.204.80.111'
+    '149.104.111.81', '130.94.37.220', '167.172.148.209', '198.211.104.54', '194.36.178.241', '193.239.166.54', '64.204.80.111',
+    '143.198.171.155', '192.163.172.224', '193.143.1.163', '194.60.201.40', '2.57.122.129', '107.149.188.45', '113.20.3.196', '196.251.102.210',
+    '77.239.124.139', '23.148.180.192', '137.220.129.21', '137.220.137.164', '208.87.206.121', '45.67.86.85', '87.118.88.159', '87.83.64.13'
 function Test-PublicIP([string]$ip) {
     if ($ip -match '^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|0\.0\.0\.0$|::1?$|fe80:|fc|fd)') { return $false }
     return $ip -match '^\d+\.\d+\.\d+\.\d+$|:'

@@ -6,8 +6,16 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 01:22:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 22:10:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>UPDATE · DEVELOPING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-14-2210</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-14-2210</guid>
+    <pubDate>Mon, 14 Dec 2026 22:10:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Corrections from Microsoft: CVE-2026-105519 affects apps that use Forms authentication or URL-based authorization, and the out-of-band update does not include the NemesIIS fix, so install both (we'd repeated a report that it did). Added who's been hit, including confirmed intrusions at Etherscan, the US Patent and Trademark Office and Kentucky; ransomware from a single request (Unit 42, Sophos, Lupovis); JPCERT/CC's AI-run intrusion; the warning that a server that stops answering exploit probes isn't necessarily patched; new Azure WAF rules; iis2bleed's first real attempt; and new indicators, queries and script checks.</description>
+  </item>
   <item>
     <title>UPDATE · DEVELOPING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-13-0122</link>
@@ -118,7 +126,7 @@
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1246</guid>
     <pubDate>Wed, 09 Dec 2026 12:46:00 -0700</pubDate>
     <category>Breaking</category>
-    <description>First published. Read in full: Huntress's report with its 9 December update, Field Effect's report, Searchlight Cyber's announcement and full write-up, VulnCheck's analysis, watchTowr's page, Microsoft's advisory, Azure WAF rules and Exchange team post, CISA's KEV entry and NVD's record. GreyNoise, Previdian and Blackpoint numbers are via BleepingComputer. The hunting queries and scripts are ours, written from the published indicators and from what we've seen first-hand on affected servers: attackers printing environment variables, searching config files for API tokens and reading AWS credential files. A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, and Microsoft confirms it: nearly 3,400 servers hit, ransomware on unpatched Server 2012 R2, an AI attack framework called ARTEX, Cobalt Strike, web shells and stolen machine keys that survive patching. New compromises have slowed, but unpatched servers are hit again within minutes. A second exploited IIS flaw, CVE-2026-105519, has an emergency out-of-band Windows update. Install the December .NET Framework update and the out-of-band Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks.</description>
+    <description>First published. Read in full: Huntress's report with its 9 December update, Field Effect's report, Searchlight Cyber's announcement and full write-up, VulnCheck's analysis, watchTowr's page, Microsoft's advisory, Azure WAF rules and Exchange team post, CISA's KEV entry and NVD's record. GreyNoise, Previdian and Blackpoint numbers are via BleepingComputer. The hunting queries and scripts are ours, written from the published indicators and from what we've seen first-hand on affected servers: attackers printing environment variables, searching config files for API tokens and reading AWS credential files. A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, and Microsoft confirms it: nearly 3,400 servers hit, including Etherscan, the US Patent and Trademark Office and Kentucky; ransomware from a single request; AI-run intrusions; Cobalt Strike, web shells and stolen machine keys that survive patching. New compromises have slowed, but unpatched servers are hit again within minutes. A second exploited IIS flaw, CVE-2026-105519, has an emergency out-of-band Windows update that does not include the NemesIIS fix. Install the December .NET Framework update and the out-of-band Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks.</description>
   </item>
   <item>
     <title>UPDATE · DEVELOPING: The NSA's elliptic-curve warning: what we know, and what we don't</title>
