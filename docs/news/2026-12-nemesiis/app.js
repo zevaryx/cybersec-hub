@@ -199,3 +199,32 @@ input?.addEventListener('input', () => {
 console.log('%c// INSTALLED IS NOT PATCHED. RESTARTED IS.', 'color:#00f0ff;font:700 16px monospace');
 console.log('Your w3wp.exe should never need to run whoami. It already knows who it is: look in the app pool settings. ' +
   'If it ran whoami anyway, start at #compromised.');
+
+// ------------------------------------------------------------------ folded sections
+// Open a fold when a link (or the address bar) points inside it, open everything for printing,
+// and give the long sections an "open all / close all" button.
+const openTo = id => {
+  const el = id && document.getElementById(decodeURIComponent(id));
+  if (!el) return;
+  for (let d = el.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+  el.scrollIntoView();
+};
+openTo(location.hash.slice(1));
+addEventListener('hashchange', () => openTo(location.hash.slice(1)));
+addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => { d.dataset.wasOpen = d.open; d.open = true; }));
+addEventListener('afterprint', () => document.querySelectorAll('details').forEach(d => { d.open = d.dataset.wasOpen === 'true'; }));
+for (const id of ['seen', 'hunt']) {
+  const sec = document.getElementById(id);
+  const folds = sec ? [...sec.querySelectorAll(':scope > details.fold')] : [];
+  if (folds.length < 2) continue;
+  const p = document.createElement('p');
+  p.className = 'fold-tools';
+  const b = document.createElement('button');
+  b.type = 'button';
+  const label = () => { b.textContent = folds.every(d => d.open) ? 'Close all' : `Open all ${folds.length}`; };
+  b.addEventListener('click', () => { const open = !folds.every(d => d.open); folds.forEach(d => { d.open = open; }); label(); });
+  folds.forEach(d => d.addEventListener('toggle', label));
+  label();
+  p.append(b);
+  folds[0].before(p);
+}

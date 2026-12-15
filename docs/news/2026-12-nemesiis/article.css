@@ -45,3 +45,19 @@
 @media (max-width: 700px) {
   .article-page .patch-table td, .article-page .patch-table th { min-width: 0; padding-left: 6px; padding-right: 6px; }
 }
+
+/* Folded sections: vendor reports, the IoC table, hunting queries, timeline and sources */
+details.fold { margin: 12px 0; background: var(--panel); border: 1px solid var(--line); }
+details.fold > summary { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; cursor: pointer; list-style: none; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: '+'; flex: none; width: 1ch; font: 700 1rem var(--mono); color: var(--cyan); }
+details.fold[open] > summary::before { content: '\2212'; }
+details.fold > summary h3 { margin: 0; text-wrap: wrap; font-size: 1.05rem; }
+details.fold > summary .fold-label { font: .85rem var(--mono); color: var(--muted); }
+details.fold > summary:hover h3, details.fold > summary:hover .fold-label, details.fold > summary:focus-visible .fold-label { color: var(--cyan); }
+details.fold[open] > summary { border-bottom: 1px solid var(--line); }
+details.fold > .fold-body { padding: 4px 14px 12px; min-width: 0; }
+.fold-tools { margin: 8px 0 0; }
+.fold-tools button { padding: 6px 12px; font: .78rem var(--mono); color: var(--muted); background: var(--panel); border: 1px solid var(--line); cursor: pointer; }
+.fold-tools button:hover, .fold-tools button:focus-visible { color: var(--cyan); }
+@media print { details.fold > summary::before { content: none; } }
