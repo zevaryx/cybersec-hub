@@ -6,10 +6,26 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 22:10:00 -0700</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 22:57:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
   <item>
-    <title>UPDATE · DEVELOPING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · ARCHIVED: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-14-2257</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-14-2257</guid>
+    <pubDate>Mon, 14 Dec 2026 22:57:00 -0700</pubDate>
+    <category>Breaking</category>
+    <description>Archived. New compromises are down sharply and the news has slowed, though some questions are still open: a fix for Server 2012 R2, how many servers still hold backdoors, and who is behind ARTEX. The full account, with the indicators, hunting queries, checker and PowerShell checks, is now a standalone article, NemesIIS: how one request took over thousands of IIS servers, and how to check yours. This page stays as it stood.</description>
+  </item>
+  <item>
+    <title>NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/2026-12-nemesiis/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/2026-12-nemesiis/</guid>
+    <pubDate>Mon, 14 Dec 2026 22:57:00 -0700</pubDate>
+    <category>News</category>
+    <description>A flaw in classic ASP.NET let anyone take over a Windows web server with one request, and attackers hit thousands of them in a week, some with ransomware. What happened, what we still don't know, the patches by Windows version, and the full hunting kit: indicators, queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, a log-line checker and PowerShell checks.</description>
+  </item>
+  <item>
+    <title>UPDATE · DEVELOPING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-14-2210</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-14-2210</guid>
     <pubDate>Mon, 14 Dec 2026 22:10:00 -0700</pubDate>
@@ -17,7 +33,7 @@
     <description>Corrections from Microsoft: CVE-2026-105519 affects apps that use Forms authentication or URL-based authorization, and the out-of-band update does not include the NemesIIS fix, so install both (we'd repeated a report that it did). Added who's been hit, including confirmed intrusions at Etherscan, the US Patent and Trademark Office and Kentucky; ransomware from a single request (Unit 42, Sophos, Lupovis); JPCERT/CC's AI-run intrusion; the warning that a server that stops answering exploit probes isn't necessarily patched; new Azure WAF rules; iis2bleed's first real attempt; and new indicators, queries and script checks.</description>
   </item>
   <item>
-    <title>UPDATE · DEVELOPING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · DEVELOPING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-13-0122</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-13-0122</guid>
     <pubDate>Sun, 13 Dec 2026 01:22:00 -0700</pubDate>
@@ -25,7 +41,7 @@
     <description>We've moved this story from breaking to developing: the fixes are out and new compromises have dropped sharply. Unpatched servers are still being hit within minutes, so the patch advice stands, and we'll keep adding indicators and queries as vendors publish them.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · BREAKING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-13-0120</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-13-0120</guid>
     <pubDate>Sun, 13 Dec 2026 01:20:00 -0700</pubDate>
@@ -49,7 +65,7 @@
     <description>OpenAI and Anthropic found weaknesses in some of the internet's cryptography, and the NSA says move to post-quantum now. What's confirmed, what's reported, what's still unknown, what has already changed in browsers and governments, explained at three levels, and what to do, with a key checker.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · BREAKING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-11-0941</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-11-0941</guid>
     <pubDate>Fri, 11 Dec 2026 09:41:00 -0700</pubDate>
@@ -65,7 +81,7 @@
     <description>The House hearing happened: the only detailed account so far (WiseVoter) doesn't mention encryption; SCMP's paywalled report opens on it. Nothing new from the NSA, CISA, NIST or the labs, and still no named curves.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · BREAKING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1736</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1736</guid>
     <pubDate>Thu, 10 Dec 2026 17:36:00 -0700</pubDate>
@@ -73,7 +89,7 @@
     <description>Added Arctic Wolf: 34,794 exploit attempts, the compiler footprint every working exploit leaves (App_Web_*.vb, vbc.exe, cvtres.exe), machine keys read from memory, web shell names, a svc_iis* backdoor account, and data sent out through webhook.site and ntfy.sh. Corrected the first-hand section: Bitdefender has since reported the same dump of AI-service environment variables, and Field Effect and Huntress similar keyword searches, so it no longer says these go beyond the published reports. Added Bitdefender's 10 December update: settings files taken whole, a svc_iis backdoor administrator account, the first lateral movement (to SQL Server through xp_cmdshell), and six new stager and download servers; and Kaseya's web shell names and staging files. Twenty-seven new indicator rows; every query, the checker and Test-NemesIIS.ps1 updated, with new SQL Server queries, a new Sigma rule and three new Suricata rules. Also fixed the "last updated" time at the top of this page, which had been stuck at 9 December.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · BREAKING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1709</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1709</guid>
     <pubDate>Thu, 10 Dec 2026 17:09:00 -0700</pubDate>
@@ -81,7 +97,7 @@
     <description>Indicators for CVE-2026-105519: none published yet, by anyone. Added Huntress's update 6 (it reproduced the bypass in its lab but hasn't seen it exploited, and says the .NET fix doesn't cover it), Censys's count of IIS hosts with a Forms-style login (via Precursor Security), and Beazley Security's log-review advice, with a Sentinel query and a Splunk search for anonymous 200 responses on protected or oddly spelled paths. NemesIIS: Huntress's updates 5 and 6 (3,247 servers; a wave of about 100 in ten minutes), and its machine-key search commands (find/findstr for validationKey or decryptionKey, appcmd list config, aspnet_regiis -pd, reg query on the ASP.NET key) in the Defender, Splunk, Elastic and Sigma queries, the checker and Test-NemesIIS.ps1.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · BREAKING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1656</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1656</guid>
     <pubDate>Thu, 10 Dec 2026 16:56:00 -0700</pubDate>
@@ -97,7 +113,7 @@
     <description>Added the NSA's statement that it "is not slowing down advances in technology" (reported via Scripps News, TNW and SBS); the New York Times' account of the 2 December briefing, with Anthropic's estimate of "hundreds of millions to billions of dollars" (read up to the paywall); Peter Schwabe's interview with Science News; the hearing's written testimony; and essays by Paul Grubbs and Christopher Soghoian, each read in full. Restored a section heading ("Reported earlier") that an earlier edit had broken.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · BREAKING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1040</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-10-1040</guid>
     <pubDate>Thu, 10 Dec 2026 10:40:00 -0700</pubDate>
@@ -105,7 +121,7 @@
     <description>Microsoft now says it's exploited (revision 2.1). Huntress's third and fourth updates: 3,004 servers, web shells that survive the patch, a Python implant that finds its server on the Ethereum blockchain, a Rust miner, and machine keys stolen from memory on Remote Desktop gateways. Field Effect's updates 3 to 6: a script that tries to disable security tools and sets up six kinds of persistence, web shell attempts, four more ways of delivering payloads, the TDGate payload and a Windows event 4663 detection. New indicator rows; new conditions in every query, Sigma and Suricata rule and the checker; a new 4663 query; and Test-NemesIIS.ps1 checks web shells, the new persistence, files, hashes and servers. Advice added: regenerate machine keys even after patching, invalidate sessions, and treat domain credentials as exposed if a domain controller was hit. Read in full: Huntress's indicator file, Field Effect's report through Update 6 and Microsoft's advisory data. Huntress's updates 3 and 4 we read word for word through a fetch tool, because its site blocks our downloads.</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · BREAKING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1458</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1458</guid>
     <pubDate>Wed, 09 Dec 2026 14:58:00 -0700</pubDate>
@@ -113,7 +129,7 @@
     <description>Huntress's second update: more than 1,579 servers in about 1,437 organizations, a hands-on attacker on a domain controller checking SentinelOne's rollback settings, a cloud credential sweep, a second cryptominer, and new shell and loader servers. Added its indicators to the table, queries, Sigma and Suricata rules, the checker and Test-NemesIIS.ps1, and advice to treat a cloud VM's own role or identity as exposed. Read in full: Huntress's 4pm ET update. Microsoft's advisory still says "Exploited: No".</description>
   </item>
   <item>
-    <title>UPDATE · BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>UPDATE · BREAKING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1350</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1350</guid>
     <pubDate>Wed, 09 Dec 2026 13:50:00 -0700</pubDate>
@@ -121,12 +137,12 @@
     <description>Attackers have moved past testing. Added Bitdefender's report (attempted Mallox ransomware deployments, a Cobalt Strike campaign from 38.33.137.0/24, a print-spooler escalation, its indicator list and hashes) and Rapid7's (the beacon's settings, and attackers stealing ASP.NET machine keys to get back in after a patch). New indicator rows and checker rules. New queries: the stager from any parent back to 25 November (Bitdefender saw the loader on SQL Servers without IIS), PowerShell script blocks, the beacon in proxy and firewall logs, named pipes, and an iis2bleed log pattern; three new Sigma rules, Suricata rules from Rapid7's beacon settings, and links to Bitdefender's osquery queries. Test-NemesIIS.ps1 now checks payload files and hashes, the stager from any parent, script blocks, new accounts, tasks and services, and live connections and beacon-shaped processes; NemesIIS_LeakScope.ps1 maps ASP.NET's auto-generated machine keys to app pools. The machine-key advice is now: regenerate it if the server was exploited at all. Added the UK NCSC's and Canada's alerts, CERT-EU's advisory with an iis2bleed log pattern, and a link to Kevin Beaumont's Defender queries. Read in full: Bitdefender's advisory and indicator file, Rapid7's post, CERT-EU's and Beazley's advisories, the NCSC and Canadian alerts, Microsoft's advisory data (still "Exploited: No"). We couldn't open the NHS England and Turkish alerts.</description>
   </item>
   <item>
-    <title>BREAKING: NemesIIS: Windows web servers running ASP.NET are being taken over with one request</title>
+    <title>BREAKING: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1246</link>
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-09-1246</guid>
     <pubDate>Wed, 09 Dec 2026 12:46:00 -0700</pubDate>
     <category>Breaking</category>
-    <description>First published. Read in full: Huntress's report with its 9 December update, Field Effect's report, Searchlight Cyber's announcement and full write-up, VulnCheck's analysis, watchTowr's page, Microsoft's advisory, Azure WAF rules and Exchange team post, CISA's KEV entry and NVD's record. GreyNoise, Previdian and Blackpoint numbers are via BleepingComputer. The hunting queries and scripts are ours, written from the published indicators and from what we've seen first-hand on affected servers: attackers printing environment variables, searching config files for API tokens and reading AWS credential files. A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, and Microsoft confirms it: nearly 3,400 servers hit, including Etherscan, the US Patent and Trademark Office and Kentucky; ransomware from a single request; AI-run intrusions; Cobalt Strike, web shells and stolen machine keys that survive patching. New compromises have slowed, but unpatched servers are hit again within minutes. A second exploited IIS flaw, CVE-2026-105519, has an emergency out-of-band Windows update that does not include the NemesIIS fix. Install the December .NET Framework update and the out-of-band Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks.</description>
+    <description>First published. Read in full: Huntress's report with its 9 December update, Field Effect's report, Searchlight Cyber's announcement and full write-up, VulnCheck's analysis, watchTowr's page, Microsoft's advisory, Azure WAF rules and Exchange team post, CISA's KEV entry and NVD's record. GreyNoise, Previdian and Blackpoint numbers are via BleepingComputer. The hunting queries and scripts are ours, written from the published indicators and from what we've seen first-hand on affected servers: attackers printing environment variables, searching config files for API tokens and reading AWS credential files. Archived live coverage from 9 to 14 December. The full story: a one-request takeover of IIS servers running classic ASP.NET, thousands of servers hit, ransomware, and the hunting kit to check yours.</description>
   </item>
   <item>
     <title>UPDATE · DEVELOPING: The NSA's elliptic-curve warning: what we know, and what we don't</title>

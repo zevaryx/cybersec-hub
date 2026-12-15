@@ -19,13 +19,14 @@
 const BREAKING = /*DATA*/[
   {
     "id": "nemesiis",
-    "status": "DEVELOPING",
+    "status": "RETIRED",
     "feedStatus": "BREAKING",
     "statusSince": "2026-12-13T01:22:00-07:00",
-    "title": "NemesIIS: Windows web servers running ASP.NET are being taken over with one request",
+    "statusSinceAs": "DEVELOPING",
+    "title": "NemesIIS: how one request took over thousands of IIS servers, and how to check yours",
     "url": "news/breaking/nemesiis/",
-    "updated": "2026-12-14 22:10 MST",
-    "summary": "A pre-authentication code execution flaw in classic ASP.NET on IIS (CVE-2026-142748) is being exploited, and Microsoft confirms it: nearly 3,400 servers hit, including Etherscan, the US Patent and Trademark Office and Kentucky; ransomware from a single request; AI-run intrusions; Cobalt Strike, web shells and stolen machine keys that survive patching. New compromises have slowed, but unpatched servers are hit again within minutes. A second exploited IIS flaw, CVE-2026-105519, has an emergency out-of-band Windows update that does not include the NemesIIS fix. Install the December .NET Framework update and the out-of-band Windows update, and restart; Server 2012 R2 has no fix listed. The patches by version, stopgaps, indicators of compromise, hunting queries for Defender, Sentinel, Splunk, Elastic, Sigma and Suricata, and PowerShell checks."
+    "updated": "2026-12-14 22:57 MST",
+    "summary": "Archived live coverage from 9 to 14 December. The full story: a one-request takeover of IIS servers running classic ASP.NET, thousands of servers hit, ransomware, and the hunting kit to check yours."
   },
   {
     "id": "ecc-break",
