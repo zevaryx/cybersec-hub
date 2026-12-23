@@ -23,10 +23,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Cpath d='M16 4 29 27H3z' fill='none' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3Cpath d='M16 12v8M16 23v1' stroke='%23ff3b5c' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preload" href="../../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../shared/deck.css">
-<link rel="stylesheet" href="../../../hub.css?v=2026-12-11">
+<link rel="stylesheet" href="../../../hub.css?v=2026-12-22">
 <link rel="stylesheet" href="article.css">
 </head>
 <body class="hub article-page">
+<a class="skip-link" href="#main">Skip to the content</a>
 
 <header class="hub-head">
   <div class="hub-wrap">
@@ -40,7 +41,7 @@
   </div>
 </header>
 
-<main class="hub-wrap article">
+<main id="main" tabindex="-1" class="hub-wrap article">
   <nav class="toc" aria-labelledby="toc-h">
     <h2 id="toc-h" class="hub-h2">On this page</h2>
     <ol>
@@ -661,6 +662,7 @@ for f in cert*.pem; do openssl x509 -in "$f" -noout -subject -text | grep -E 'su
       <summary><span class="eli-tag" data-level="expert">Expert</span> what "weaker" could mean</summary>
       <div class="eli-body">
         <p>A 256-bit prime-order curve has a ~2<sup>256</sup> group, and the best known generic attack on its discrete logarithm problem (Pollard rho) costs ~2<sup>128</sup> group operations. That's why P-256 and X25519 are rated at 128-bit security, and P-384 at 192. No sub-exponential classical attack on prime-field elliptic-curve discrete logs was known for well-chosen curves, which is why they replaced RSA (attacked by the sub-exponential number field sieve).</p>
+        <p class="muted-note"><b>Correction, 22 December 2026:</b> that was out of date. A paper claiming one had been public since 28 October; its authors say it doesn't help at 256 bits. <a href="../../2026-12-nsa-elliptic-curve-warning/#algorithms-note">Details in our article</a>.</p>
         <p>The advisory's pattern, everything around 256 bits flagged and P-384 and RSA-3072 kept, fits an attack whose cost grows with the group size and lands within reach of a well-funded attacker at 256 bits but not at 384. It also fits pairing-based groups, which are around 255 bits. It doesn't tell us whether the attack targets the discrete log in general, a structure shared by these curves, or something about implementations. Until the discoveries are published, size-based conclusions are inference.</p>
       </div>
     </details>
@@ -907,5 +909,6 @@ for f in cert*.pem; do openssl x509 -in "$f" -noout -subject -text | grep -E 'su
 </footer>
 <script src="app.js"></script>
 <script src="../../../update-log.js"></script>
+<script src="../../article-nav.js?v=2026-12-22"></script>
 </body>
 </html>
