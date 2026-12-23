@@ -116,7 +116,7 @@
   }
 
   // --------------------------------------------------------------------------- scanner demo
-  const GH_FAKE = "ghp_" + "EXAMPLE".repeat(5).slice(0, 36);
+  const GH_FAKE = "ghp_" + "EXAMPLE".repeat(6).slice(0, 36);
   const AWS_FAKE = "AKIA" + "7QXDEMOONLY5FAKE";
   const SN = {
     leaky: ["+++ b/deploy/config.py", `+AWS_ACCESS_KEY_ID = "${AWS_FAKE}"`, '+EXAMPLE_KEY_ID = "AKIAIOSFODNN7EXAMPLE"', `+GITHUB_TOKEN = "${GH_FAKE}"`,

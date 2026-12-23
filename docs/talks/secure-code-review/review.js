@@ -91,8 +91,8 @@
           cwe: "CWE-79" },
         { id: "redirect", lines: [7, 8], title: "Redirect to any address the link says", sev: "Should fix",
           why: "next is sent back as the destination, so a link on our domain can send people to any other site, which makes phishing links look trustworthy.",
-          fix: ['const ok = typeof next === "string" && next.startsWith("/") && !next.startsWith("//");', 'res.redirect(ok ? next : "/");'],
-          comment: "Should fix: `next` is used as the redirect target as-is, so `/go?next=https://elsewhere.example` bounces people off our domain. Could we only allow paths that start with a single `/`, or match against a short list?",
+          fix: ['const ORIGIN = "https://shop.example";', 'let url = null;', 'try { url = new URL(next || "/", ORIGIN); } catch {}   // unparsable', 'res.redirect(url && url.origin === ORIGIN ? url.href : "/");'],
+          comment: "Should fix: `next` is used as the redirect target as-is, so `/go?next=https://elsewhere.example` bounces people off our domain. Could we parse it against our own origin and reject anything that lands elsewhere, or match against a short list? Checking that it starts with `/` isn't enough: `/\\elsewhere.example` gets through.",
           cwe: "CWE-601" }
       ],
       decoys: [{ line: 2, why: "A default value is fine. It's the next line that decides what happens to the text." }]
@@ -219,7 +219,7 @@
           cwe: "CWE-338" },
         { id: "lifetime", lines: [8, 9], title: "The check ignores expiry and one-time use", sev: "Blocking",
           why: "created is saved but never looked at, and the row isn't deleted after use, so an old email stays a working key. Compare with == also coerces types: be explicit.",
-          fix: ['if (!row || Date.now() - row.created > 30 * 60 * 1000) return false;', 'db.resetTokens.delete(userId);                  // single use', 'return timingSafeEqual(hash(supplied), row.tokenHash);'],
+          fix: ['if (!row || Date.now() - row.created > 30 * 60 * 1000) return false;', 'if (!timingSafeEqual(sha256(supplied), row.tokenHash)) return false;', 'db.resetTokens.delete(userId);                  // single use, only after a match', 'return true;'],
           comment: "Blocking: we save `created` but never check it, and the token isn't deleted after use, so an old reset email keeps working. Could we expire it (say 30 minutes), delete it on use, and compare with a constant-time function?",
           cwe: "CWE-640" },
         { id: "plain", lines: [3], title: "The token is stored as-is", sev: "Should fix",
@@ -360,7 +360,7 @@
     { id: "shell", re: /\b(os\.system|subprocess\.\w+\([^)]*shell\s*=\s*True|child_process|\bexec\s*\(|\bexecSync\s*\(|\bpopen\s*\()/, label: "A shell command", why: "A shell reads ; and $( ) as commands. If any part is user text, it can run commands.", fix: "pass an argument array without a shell (execFile, subprocess.run([...]))" },
     { id: "eval", re: /\beval\s*\(|\bnew\s+Function\s*\(|\bFunction\s*\(\s*['"`]/, label: "Text run as code", why: "eval turns data into code.", fix: "parse data (JSON.parse); use a lookup table, not eval" },
     { id: "html", re: /\binnerHTML\b|\bdocument\.write\b|\bdangerouslySetInnerHTML\b|\|\s*safe\b|\bMarkup\(/, label: "HTML written from text", why: "Text placed in markup can carry tags and script.", fix: "textContent, or a template engine that escapes by default" },
-    { id: "redirect", re: /\bredirect\s*\(\s*(req|request)\./i, label: "Redirect to a request value", why: "Anyone can build a link that sends people elsewhere.", fix: "allow only local paths or a short list" },
+    { id: "redirect", re: /\bredirect\s*\(\s*(req|request)\./i, label: "Redirect to a request value", why: "Anyone can build a link that sends people elsewhere.", fix: "allow only your own origin or a short list" },
     { id: "path", re: /\b(readFile|readFileSync|createReadStream|sendFile|open)\s*\([^)]*(req\.|request\.|\+\s*\w*(file|name|path))/i, label: "A file path from the request", why: "../ can step outside the folder you meant.", fix: "resolve the path and check it's inside the folder (or use an id)" },
     { id: "secret", re: /\b(api[_-]?key|secret|passwd|password|token|private[_-]?key)\w*\s*[:=]\s*['"][^'"\s]{6,}['"]/i, label: "A secret in the source", why: "Anything in Git stays in Git history.", fix: "read it from the environment or a secret store" },
     { id: "weakhash", re: /\b(md5|sha1)\b/i, label: "A weak or fast hash", why: "Fine for a checksum, wrong for passwords and signatures.", fix: "Argon2id for passwords; SHA-256 or better for integrity" },

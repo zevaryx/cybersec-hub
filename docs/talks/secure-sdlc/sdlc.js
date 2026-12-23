@@ -250,9 +250,12 @@
     return d.getTime();
   }
   const SEV = { critical: { name: "Critical", triage: 2, fix: 7 }, high: { name: "High", triage: 5, fix: 30 }, medium: { name: "Medium", triage: 10, fix: 90 }, low: { name: "Low", triage: 15, fix: 180 } };
+  // Project Zero's "Full X" window, by the date the report is made.
+  const pzDays = (t) => t >= Date.UTC(2028, 0, 3) ? 30 : t >= Date.UTC(2027, 1, 2) ? 60 : 90;
+
   /** What is due when, for a vulnerability report that arrived at `received` (ms, UTC).
       Our own targets are invented examples. The 3 business days is the figure in CISA's VDP template.
-      Project Zero's 90 days (7 if actively exploited) is the researcher's side. CRA: early warning 24 h, notification 72 h,
+      Project Zero's window (90 days, 60 from 2 Feb 2027, 30 from 3 Jan 2028; 7 if actively exploited) is the researcher's side. CRA: early warning 24 h, notification 72 h,
       final report 14 days after a corrective measure is available (actively exploited vulnerabilities, manufacturers). */
   function reportClock(o) {
     const sev = SEV[o.severity] || SEV.high;
@@ -263,7 +266,7 @@
     const fixDays = o.exploited ? Math.min(sev.fix, 7) : sev.fix;
     const fixAt = t0 + fixDays * DAY;
     items.push({ key: "fix", label: "Fix available", at: fixAt, basis: `Example target: ${plural(fixDays, "day", "days")}${o.exploited ? " because it is being exploited" : ` for ${sev.name}`}.`, who: "you" });
-    items.push({ key: "publish", label: "Researcher may go public", at: t0 + (o.exploited ? 7 : 90) * DAY, basis: o.exploited ? "Google Project Zero's policy: 7 days if actively exploited." : "Google Project Zero's policy: 90 days (details 30 days after a patch if you ship in time). Other researchers set their own.", who: "researcher" });
+    items.push({ key: "publish", label: "Researcher may go public", at: t0 + (o.exploited ? 7 : pzDays(t0)) * DAY, basis: o.exploited ? "Google Project Zero's policy: 7 days if actively exploited." : `Google Project Zero's policy: ${pzDays(t0)} days after the report, fixed or not. Other researchers set their own.`, who: "researcher" });
     if (o.exploited && o.euProduct) {
       items.push({ key: "cra24", label: "EU early warning", at: t0 + 24 * 3600000, basis: "CRA: early warning within 24 hours of becoming aware of an actively exploited vulnerability.", who: "you (CRA)" });
       items.push({ key: "cra72", label: "EU full notification", at: t0 + 72 * 3600000, basis: "CRA: a full notification within 72 hours.", who: "you (CRA)" });

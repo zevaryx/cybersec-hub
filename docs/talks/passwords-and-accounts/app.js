@@ -137,7 +137,7 @@
       `SHA-1(password) = ${sp("k", prefix)}${sp("m", suffix)}\n\n` +
       `${sp("c", "your device sends:")}   ${sp("k", prefix)}   ${sp("m", "(5 characters, nothing else)")}\n` +
       `${sp("c", "service replies:")}     ${sp("m", "every leaked hash starting with " + prefix + ", e.g.")}\n` +
-      fake.map((s) => `   ${s === suffix ? sp("bad", s) : s}`).join("\n") + `\n   ${sp("m", "… hundreds more")}\n\n` +
+      fake.map((s) => `   ${s === suffix ? sp("bad", s) : s}`).join("\n") + `\n   ${sp("m", "… about two thousand more")}\n\n` +
       (pw ? (found ? `${sp("bad", "found: this password has appeared in breaches. Never use it.")}` : `${sp("ok", "not in this sample")} ${sp("m", "(the real check covers billions of leaked passwords)")}`) : sp("m", "type a password"));
   }
 

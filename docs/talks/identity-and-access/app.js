@@ -164,7 +164,7 @@
     let out = `${sp("k", "Dana's job:")} ${esc(JOBS[drift.job][0])}\n${sp("k", "needs:")}     ${esc([...need].join(", "))}\n${sp("k", "has:")}       ${drift.access.size} permissions` +
       (extra.length ? `  ${sp("bad", "(" + extra.length + " not needed)")}` : `  ${sp("ok", "(exactly the job)")}`) + "\n\n" + drift.log.slice(-5).map((l) => sp("m", l)).join("\n");
     if (extra.length) out += `\n${sp("bad", "extra: " + extra.join(", "))}`;
-    if (drift.t >= 36 && !$("drift-review").checked) out += `\n\n${sp("y", "Three years in: Dana can approve payments, export the audit and read production. Dana mentors the interns.")}`;
+    if (drift.t >= 36 && !$("drift-review").checked) out += `\n\n${sp("y", "Three years in: Dana can still run payroll and use the bank portal, approve discounts, read the whole shared drive, and has a temporary admin grant from month six.")}`;
     $("drift-out").innerHTML = out;
   }
 

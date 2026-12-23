@@ -622,7 +622,7 @@
       ["A valid proof means the statement is true (up to the system's tiny error).", 0, "That's soundness: a false statement is accepted only with negligible probability, assuming the maths holds and the implementation is right."],
       ["The statement is the one you actually care about.", 1, "A proof of \"age is at least 18\" doesn't say whose age. Choosing and checking the statement is a design job."],
       ["The data that went into the statement was honest.", 1, "A proof that a computation ran correctly says nothing about whether its inputs were true."],
-      ["The program or circuit that encodes the statement has no bugs.", 1, "A proof is about the encoded statement, bugs included. Frozen Heart and Zcash's 2018 flaw are the same lesson in different places."],
+      ["The program or circuit that encodes the statement has no bugs.", 1, "A proof is about the encoded statement, bugs included. In 2026 Zcash fixed a missing check in its Orchard circuit that had been there since 2022."],
       ["Nobody can tell who you are.", 1, "Network address, timing, how small the crowd is and what else you send can still identify you."],
       ["It will stay secure once large quantum computers exist.", 2, "Discrete-log and pairing-based systems would not; hash-based STARKs are believed to."],
     ];

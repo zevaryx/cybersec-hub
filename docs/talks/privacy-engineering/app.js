@@ -120,7 +120,8 @@
         return `<li class="${on ? "on" : "off"}"><b>${esc(s.label)}</b><span>${on ? "holds it" : "—"}</span><small>${esc(s.owner)} · ${ret}</small></li>`;
       }).join("");
       $("dm-stats").innerHTML = stat(w.count + " / " + w.total, "places hold it", w.count > 4 ? "fast" : "") + stat(w.noOwner, "with no owner", w.noOwner ? "fast" : "slow") + stat(w.noExpiry, "with no expiry", w.noExpiry ? "fast" : "slow");
-      note("dm-note", `# ${P.MAP_FIELDS.find((f) => f[0] === cur)[1].toLowerCase()} lives in ${w.count} of ${w.total} stores. The ones nobody owns are the logs and the vendors' tools.`);
+      const orphans = w.hits.filter((s) => s.owner === "(nobody)").map((s) => s.label.toLowerCase());
+      note("dm-note", `# ${P.MAP_FIELDS.find((f) => f[0] === cur)[1].toLowerCase()} lives in ${w.count} of ${w.total} stores. ` + (orphans.length ? `Nobody owns: ${orphans.join(", ")}.` : "Each of those has an owner."));
     }
     $("dm-fields").addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (!b) return; cur = b.dataset.f; render(); });
     render();
@@ -218,7 +219,7 @@
       if (n > 20) note("dp-note", `# the average of ${n} answers is ${P.mean(runs).toFixed(1)}: close to ${TRUE}. Fresh noise on the same question averages away, which is why every answer spends budget.`, "y");
       else if (e < 0.2) note("dp-note", "# strong privacy, and the answers are mostly noise. Nobody can learn about one person from this, and nobody can use it either.", "y");
       else if (e > 20) note("dp-note", "# at this ε you are publishing the true number with extra steps.", "y");
-      else note("dp-note", "# noise of about 1/ε: at ε = 1 you're typically off by one, and one person's presence can't be told from the answer.");
+      else note("dp-note", "# noise of about 1/ε: at ε = 1 you're typically off by one, and one person's presence is hard to tell from the answer.");
     }
     $("dp-eps").addEventListener("input", () => { runs.length = 0; render(); });
     $("dp-ask").addEventListener("click", () => { runs.push(P.noisyCount(TRUE, eps())); render(); });

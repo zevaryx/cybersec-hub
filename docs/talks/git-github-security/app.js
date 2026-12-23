@@ -60,7 +60,7 @@
     { q: "Staged a file by mistake", cmd: "git restore --staged secrets.env", why: "unstages it; your file is untouched" },
     { q: "Want to throw away my changes to one file", cmd: "git restore app.js", why: "back to the last commit. Careful: those changes are gone" },
     { q: "Need to undo a commit that's already pushed", cmd: "git revert 9a1f3c7", why: "adds a new commit that undoes it; history stays honest for everyone" },
-    { q: "Committed to main instead of a branch (not pushed)", cmd: "git branch my-feature\ngit reset --hard HEAD~1\ngit switch my-feature", why: "the commit moves to a new branch; main goes back one" },
+    { q: "Committed to main instead of a branch (not pushed)", cmd: "git branch my-feature\ngit reset --keep HEAD~1\ngit switch my-feature", why: "the commit moves to a new branch; main goes back one. --keep stops rather than lose uncommitted work" },
     { q: "Reset too far and lost my commits", cmd: "git reflog\ngit branch rescue 4c2e0b9", why: "the reflog remembers where your branch has been; branch from the right line" },
     { q: "Rebased my own branch and need to push it", cmd: "git push --force-with-lease", why: "like --force, but refuses if someone else pushed since you fetched" },
   ];
@@ -123,7 +123,7 @@
     y.push("jobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:");
     if (WF.trig === "prt") y.push(`      - uses: actions/checkout@11bd719…\n        with: { ref: ${sp("bad", "${{ github.event.pull_request.head.sha }}")} }`);
     else y.push("      - uses: actions/checkout@11bd719…");
-    y.push(`      - uses: tj-actions/changed-files${WF.pin === "tag" ? sp("bad", "@v45") : WF.pin === "sha" ? sp("ok", "@0e58ed8…") + sp("m", " (full 40-char SHA)") : sp("ok", "@v45") + sp("m", "  # resolved by actions.lock")}`);
+    y.push(`      - uses: tj-actions/changed-files${WF.pin === "tag" ? sp("bad", "@v45") : WF.pin === "sha" ? sp("ok", "@2f7c5bf…") + sp("m", " (v46.0.1, full 40-char SHA)") : sp("ok", "@v46") + sp("m", "  # resolved by actions.lock")}`);
     if (WF.inj === "inline") y.push(`      - run: echo "${sp("bad", "${{ github.event.pull_request.title }}")}"`);
     else y.push(`      - env: { TITLE: "\${{ github.event.pull_request.title }}" }\n        run: echo ${sp("ok", '"$TITLE"')}`);
     const f = [];

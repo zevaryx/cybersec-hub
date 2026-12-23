@@ -380,11 +380,11 @@
     const seen = new Set();
     const slideNo = {};
     document.querySelectorAll(".slide").forEach((s) => { slideNo[s.id] = s.querySelector("h2") ? s.querySelector("h2").textContent : s.id; });
-    $("ow-grid").innerHTML = A.OWASP.slice().sort((x, y) => x.id25.localeCompare(y.id25)).map((o) => `<button type="button" data-o="${o.id}" aria-pressed="false"><small>${o.id25}</small>${esc(o.area)}</button>`).join("");
+    $("ow-grid").innerHTML = A.OWASP.slice().sort((x, y) => x.num.localeCompare(y.num)).map((o) => `<button type="button" data-o="${o.id}" aria-pressed="false"><small>${o.num}</small>${esc(o.area)}</button>`).join("");
     function show(id) {
       const o = A.OWASP.find((x) => x.id === id); seen.add(id);
       setPressed("ow-grid", "data-o", id);
-      $("ow-title").textContent = o.id25 + " · " + o.area;
+      $("ow-title").textContent = o.num + " · " + o.area;
       $("ow-control").textContent = o.control;
       $("ow-where").innerHTML = `In this talk: <a href="#${o.slide}">${esc(slideNo[o.slide] || o.slide)}</a>`;
       note("ow-note", seen.size === A.OWASP.length ? "# ten of ten: now say where each one lives in your own design." : `# ${seen.size} of ${A.OWASP.length} looked at.`, seen.size === A.OWASP.length ? "ok" : "");

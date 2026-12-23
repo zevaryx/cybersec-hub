@@ -56,10 +56,10 @@
       web: "Only PBKDF2 (deriveBits). Do password hashing on the server with a library.", py: "argon2-cffi: PasswordHasher().hash(pw) · .verify(stored, pw)", other: "libsodium crypto_pwhash_str · Node scrypt" },
     sign: { use: "ML-DSA where your library has it; meanwhile ECDSA P-384 or RSA-PSS (3072-bit+). Keep the algorithm swappable", why: "Anyone can check a signature; only the key holder can make one. Verify with a key you already trust. (Ed25519 and P-256 were the usual answer until the NSA flagged 256-bit curves in December 2026.)",
       never: "A checksum used as a signature. Verifying with whatever key the message names. An algorithm hard-coded where you can't change it.",
-      web: 'crypto.subtle.sign({ name: "ECDSA", hash: "SHA-384" }, key, data), with a P-384 key', py: "ec.generate_private_key(ec.SECP384R1()) · .sign(msg, ec.ECDSA(hashes.SHA384()))", other: "Node generateKeyPairSync(\"ec\", { namedCurve: \"P-384\" }) · Tink PublicKeySign" },
+      web: 'crypto.subtle.sign({ name: "ECDSA", hash: "SHA-384" }, key, data), with a P-384 key', py: "mldsa.MLDSA65PrivateKey.generate() (cryptography 48+) · or ec.generate_private_key(ec.SECP384R1()) · .sign(msg, ec.ECDSA(hashes.SHA384()))", other: "Node generateKeyPairSync(\"ml-dsa-65\"), or (\"ec\", { namedCurve: \"P-384\" }) · Tink PublicKeySign" },
     kx: { use: "A protocol with post-quantum key exchange: TLS 1.3 (X25519MLKEM768) or SSH (mlkem768x25519). X25519 or ECDH P-256 plus HKDF is classical only", why: "Two parties end up with the same secret without sending it. It does not tell you who you're talking to: authenticate the other side too.",
       never: "Using the raw shared secret as a key. An exchange nobody authenticates (anyone can sit in the middle). Classical-only exchange for data that must stay secret for years.",
-      web: "Let the browser's TLS do it · by hand: deriveBits with ECDH or X25519, then HKDF (classical only)", py: "Let TLS (ssl) or SSH do it · by hand: X25519PrivateKey.exchange(peer) · HKDF(...), classical only", other: "libsodium crypto_kx_* / crypto_box (X25519) · Tink hybrid encryption: check for a post-quantum option" },
+      web: "Let the browser's TLS do it · by hand: deriveBits with ECDH or X25519, then HKDF (classical only)", py: "Let TLS (ssl) or SSH do it · by hand: X25519PrivateKey.exchange(peer) · HKDF(...), classical only", other: "libsodium 1.0.22+ crypto_kem_* (X-Wing: ML-KEM-768 + X25519); crypto_kx_* is classical only · Tink hybrid encryption: check for a post-quantum option" },
     hash: { use: "SHA-256 (SHA-2) or SHA-3, or BLAKE2 / BLAKE3 when you need speed", why: "A fingerprint of data. If someone could swap the file and the hash together, the hash proves nothing: sign it, or fetch it from somewhere they can't change.",
       never: "MD5 or SHA-1 for anything security-related. A hash stored right beside the file as 'proof'.",
       web: 'crypto.subtle.digest("SHA-256", data)', py: "hashlib.sha256(data).hexdigest()", other: "Node createHash(\"sha256\") · libsodium crypto_generichash (BLAKE2b)" },
@@ -71,7 +71,7 @@
       web: "crypto.getRandomValues(new Uint8Array(32))", py: "secrets.token_urlsafe(32)", other: "Node crypto.randomBytes(32) · libsodium randombytes_buf" },
     pubenc: { use: "HPKE (RFC 9180) or a sealed box / hybrid encryption from libsodium or Tink, with a post-quantum KEM where offered", why: "Public-key encryption is for small things like keys. These constructions pick a fresh symmetric key per message and wrap it for you.",
       never: "Raw RSA over your data. RSA with no padding. Encrypting big files directly with a public key.",
-      web: "RSA-OAEP only to wrap a small key (crypto.subtle.encrypt)", py: "RSA with OAEP padding for small keys · or a library's hybrid scheme", other: "libsodium crypto_box_seal (X25519 underneath) · Tink HybridEncrypt/HybridDecrypt" },
+      web: "RSA-OAEP only to wrap a small key (crypto.subtle.encrypt)", py: "cryptography 48+: hpke.Suite(KEM.MLKEM768_X25519, KDF.HKDF_SHA256, AEAD.AES_128_GCM)", other: "libsodium crypto_kem_* (X-Wing), then secretbox; crypto_box_seal is X25519 only · Tink HybridEncrypt/HybridDecrypt" },
   };
   function job(k) {
     const j = JOBS[k];

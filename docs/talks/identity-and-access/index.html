@@ -105,7 +105,7 @@
     </div>
     <div class="stack">
       <div class="card"><b>A never-expiring admin token</b><span>Zeabur, October 2026: long-lived admin tokens in a config repository let an attacker read millions of customer secrets, unnoticed for over 16 hours.</span></div>
-      <div class="card"><b>A key nobody revoked</b><span>LiteLLM, October 2026: an admin key committed in May was used five months later to steal developers' GitHub tokens.</span></div>
+      <div class="card"><b>A key nobody revoked</b><span>LiteLLM, October 2026: an admin key committed in May was used over four months later to steal developers' GitHub tokens.</span></div>
       <p class="note">Both from <a href="../../news/2026-10-black-october/">Cyber in the News: Black October</a>, with sources.</p>
     </div>
   </div>
@@ -253,13 +253,13 @@
     <div class="stack">
       <ul class="rules">
         <li>With a stolen password, an attacker can trigger sign-in prompts over and over, at 2am, until someone taps <b>Approve</b> to make it stop.</li>
-        <li><b>Number matching</b> shows a number on the sign-in screen that you must type into the app. The attacker can't make you see it.</li>
+        <li><b>Number matching</b> shows a number on the sign-in screen that you must type into the app. A blind tap can't let them in.</li>
         <li>Also: limit how many prompts can be sent, show where the sign-in is from, and give people a "this wasn't me" button that alerts security.</li>
       </ul>
       <p class="callout"><b>TELL PEOPLE</b> A prompt you didn't ask for means your password is known. Deny it, and report it.</p>
     </div>
   </div>
-  <div class="notes"><p class="time">~4 min</p><ul><li><b class="show">Show</b><span>Send prompts without number matching: they keep coming; each has Approve and Deny. Then tick number matching: the prompt asks for a number only the real sign-in screen shows.</span></li><li><b class="tip">Egg</b><span>Approve the 10th prompt.</span></li><li><b class="next">Next</b><span>"The real fix is passkeys. How do you roll them out?"</span></li></ul></div>
+  <div class="notes"><p class="time">~4 min</p><ul><li><b class="show">Show</b><span>Send prompts without number matching: they keep coming; each has Approve and Deny. Then tick number matching: the prompt asks for a number only the real sign-in screen shows.</span></li><li><b class="tip">Tip</b><span>Number matching is not phishing-resistant: a fake sign-in page or a caller can still give the person the number. NIST SP 800-63B-4 says anything entered by hand doesn't count as phishing-resistant.</span></li><li><b class="tip">Egg</b><span>Approve the 10th prompt.</span></li><li><b class="next">Next</b><span>"The real fix is passkeys. How do you roll them out?"</span></li></ul></div>
 </section>
 
 <section class="slide" id="passkey-rollout" data-part="2" data-num="11">

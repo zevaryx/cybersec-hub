@@ -29,14 +29,15 @@
   /** Check a new password the way NIST SP 800-63B-4 suggests. mfa=true: the password is one of two factors. */
   function checkPassword(pw, { mfa = false, username = "", maxLen = 128 } = {}) {
     const n = cps(pw), min = mfa ? 8 : 15, bytes = utf8(pw.normalize("NFC")).length, out = [];
-    const lower = pw.normalize("NFC").toLowerCase(), u = username.trim().toLowerCase();
+    const lower = pw.normalize("NFC").toLowerCase(), u = username.trim().normalize("NFC").toLowerCase();
     out.push(n >= min ? { id: "len", ok: true, text: `${n} characters (minimum ${min}${mfa ? ", with a second factor" : ", on its own"})` }
       : { id: "len", ok: false, text: `${n} characters: needs at least ${min}${mfa ? " (with a second factor)" : " (on its own)"}` });
     out.push(n <= maxLen ? { id: "max", ok: true, text: `accepted up to ${maxLen} characters (NIST: allow at least 64), spaces and Unicode included` }
       : { id: "max", ok: false, text: `over ${maxLen} characters: this demo's cap (allow at least 64 in real life)` });
-    const blocked = BLOCK.has(lower), ctx = !!u && u.length >= 3 && lower.includes(u);
+    // NIST compares the whole password, never substrings: the username, repeated or with digits and symbols on the end
+    const blocked = BLOCK.has(lower), ctx = !!u && [lower, lower.replace(/[\d!@#$%^&*._\-\s]+$/, "")].some((s) => !!s && s.split(u).join("") === "");
     out.push(blocked ? { id: "block", ok: false, text: "on the blocklist: a commonly used or breached password. Say why, and ask for another" }
-      : ctx ? { id: "block", ok: false, text: "contains the username: an expected guess. Ask for another" }
+      : ctx ? { id: "block", ok: false, text: "just the username, or a simple variant of it: an expected guess. Ask for another" }
         : { id: "block", ok: true, text: "not on the toy blocklist (a real check asks a breached-password list, below)" });
     out.push({ id: "comp", ok: true, text: "no rule about upper case, digits or symbols: complexity rules make people predictable, not strong" });
     if (bytes > 72) out.push({ id: "bcrypt", ok: null, text: `${bytes} bytes: bcrypt ignores everything after byte 72. Argon2id has no such limit` });
@@ -270,7 +271,8 @@
     }
   }
   const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-  /** Ten recovery codes, 16 random Base32 characters each (80 bits). Stored as SHA-256 hashes, single use. */
+  /** Ten recovery codes, 16 random Base32 characters each (80 bits), single use. Stored as plain SHA-256 to keep the demo short:
+   *  NIST SP 800-63B-4 wants secrets under 112 bits salted and hashed like passwords. */
   class RecoveryCodes {
     constructor(n = 10) { this.codes = []; this.rows = []; for (let i = 0; i < n; i++) { const c = this._make(); this.codes.push(c); this.rows.push({ hash: sha256hex(this._norm(c)), used: false }); } }
     _make() { const r = randBytes(16); let s = ""; for (const b of r) s += B32[b & 31]; return s.match(/.{4}/g).join("-"); }

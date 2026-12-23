@@ -149,13 +149,13 @@
       <ol class="steps steps-plain">
         <li>Your device hashes the password (SHA-1).</li>
         <li>It sends only the <b>first 5 characters</b> of the hash.</li>
-        <li>The service replies with every leaked hash that starts the same way: hundreds of them.</li>
+        <li>The service replies with every leaked hash that starts the same way: about two thousand.</li>
         <li>Your device looks for the rest of its hash in that list, privately.</li>
       </ol>
-      <div class="card"><b>Why this is safe</b><span>Five characters match hundreds of different leaked passwords, so the service never learns which one is yours. Password managers and browsers run this check for you.</span></div>
+      <div class="card"><b>Why this is safe</b><span>Five characters match about two thousand leaked passwords, so the service never learns which one is yours. Password managers and browsers run this check for you.</span></div>
     </div>
   </div>
-  <div class="notes"><p class="time">~3 min</p><ul><li><b class="show">Show</b><span>Type "password123": the first 5 characters of its hash are all that's sent, and the rest is found in the sample reply. Try something random: not found.</span></li><li><b class="say">Say</b><span>This trick is called k-anonymity: you hide in a crowd of hundreds of matches.</span></li><li><b class="tip">Tip</b><span>Recommend checking your email address at haveibeenpwned.com tonight; it's on the final checklist.</span></li><li><b class="next">Next</b><span>"Time to discuss."</span></li></ul></div>
+  <div class="notes"><p class="time">~3 min</p><ul><li><b class="show">Show</b><span>Type "password123": the first 5 characters of its hash are all that's sent, and the rest is found in the sample reply. Try something random: not found.</span></li><li><b class="say">Say</b><span>This trick is called k-anonymity: you hide in a crowd of about two thousand matches.</span></li><li><b class="tip">Tip</b><span>Recommend checking your email address at haveibeenpwned.com tonight; it's on the final checklist. A live reply holds about 2,000 hash endings (checked 22 December 2026).</span></li><li><b class="next">Next</b><span>"Time to discuss."</span></li></ul></div>
 </section>
 
 <section class="slide slide-checkpoint" id="checkpoint-1" data-part="1" data-num="07">
@@ -165,7 +165,7 @@
     <ol class="checkpoint">
       <li><p>Your password is strong but reused on 10 sites. One site leaks. What happens next?</p><details><summary>Hint</summary><p>Think about what an attacker's bot does with a fresh list of emails and passwords.</p></details><details class="answer"><summary>Answer</summary><p>Bots try that email and password on many other sites within hours. Strength doesn't matter once the password itself is known; only uniqueness and two-factor help.</p></details></li>
       <li><p>A site emails you your password when you click "forgot password". What does that tell you?</p><details><summary>Hint</summary><p>Could it do that if it only stored a hash?</p></details><details class="answer"><summary>Answer</summary><p>It stores your password in a reversible way, so a leak would expose it directly. Make sure that password is used nowhere else.</p></details></li>
-      <li><p>The leak checker only receives 5 characters of your password's hash. Why can't it work out your password?</p><details><summary>Hint</summary><p>How many leaked passwords share those 5 characters?</p></details><details class="answer"><summary>Answer</summary><p>Hundreds of different leaked hashes start with the same 5 characters, and the matching happens on your device, so the service can't tell which one you checked.</p></details></li>
+      <li><p>The leak checker only receives 5 characters of your password's hash. Why can't it work out your password?</p><details><summary>Hint</summary><p>How many leaked passwords share those 5 characters?</p></details><details class="answer"><summary>Answer</summary><p>About two thousand leaked hashes start with the same 5 characters, and the matching happens on your device, so the service can't tell which one you checked.</p></details></li>
     </ol>
   </div>
   <div class="notes"><p class="time">5 min</p><ul><li><b class="show">Show</b><span>Pairs talk for 2 minutes, then take two or three answers. The timer starts by itself.</span></li><li><b class="say">Say</b><span>Q1 is the key one: strength doesn't save a reused password.</span></li><li><b class="tip">Tip</b><span>Timing: Part 1 should finish around minute 20.</span></li></ul></div>

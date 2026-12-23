@@ -163,7 +163,7 @@
       $("rc-list").innerHTML = k.items.map((i) => { const w = L.fmtWhen(i.at, received); return `<li class="${/^cra/.test(i.key) ? "cra" : i.who === "researcher" ? "res" : ""}"><span class="rc-when"><b>${w.rel}</b><small>${w.day}</small></span><span class="rc-what"><b>${esc(i.label)}</b><small>${esc(i.basis)}</small></span><span class="rc-who">${esc(i.who)}</span></li>`; }).join("");
       if (severity === "critical" && exploited && eu) note("rc-note", "# three clocks at once: yours, the researcher's and the EU's. This is why you rehearse the first day before you need it.", "bad");
       else if (exploited && eu) note("rc-note", "# the EU early warning is the first thing due, and it's due before you've fixed anything. Decide who files it.", "y");
-      else if (exploited) note("rc-note", "# exploited bugs shorten your own fix target and the researcher's 90 days to 7.", "y");
+      else if (exploited) note("rc-note", "# exploited bugs shorten your own fix target and the researcher's deadline to 7.", "y");
       else note("rc-note", "# the dates above are examples: set targets you can keep, and publish them.");
     }
     for (const id of ["rc-date", "rc-sev", "rc-exploited", "rc-eu"]) $(id).addEventListener("input", render);

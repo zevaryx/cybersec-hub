@@ -450,7 +450,7 @@
       ["Alice signs with her private key. Why can anyone check it, but nobody forge it?", "Who has the private key? Who has the public key?",
         "Checking needs only the public key, which everyone has. Making a signature needs the private key, and working it out from the public key is the hard puzzle (factoring or curve maths)."],
       ["Your browser connects to a bank. What can an eavesdropper see, and what stays secret?", "Think about ECDH: what is public, what is private?",
-        "They see which site you contact, its certificate, the public key-exchange values, and the size and timing of the traffic. The shared key, the pages, your cookies and your password stay secret."]],
+        "They usually see which site you contact, the public key-exchange values, and the size and timing of the traffic (TLS 1.3 encrypts the certificate; older versions show it). The shared key, the pages, your cookies and your password stay secret."]],
   ];
   function checkpoints() {
     document.querySelectorAll(".checkpoint[data-cp]").forEach((el) => {

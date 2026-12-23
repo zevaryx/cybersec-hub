@@ -460,16 +460,16 @@
 
   // ------------------------------------------------------------------ 13. the OWASP map
   const OWASP = [
-    { id: "pi", area: "Prompt injection", id25: "LLM01", slide: "inject", control: "Assume it will work. Limit what a tricked model can do: tools, scopes, approvals." },
-    { id: "sid", area: "Sensitive information disclosure", id25: "LLM02", slide: "data", control: "Keep secrets and personal data out of prompts and logs. Scope what retrieval can reach." },
-    { id: "ea", area: "Excessive agency", id25: "LLM06", slide: "tools", control: "Fewer tools, narrower scopes, approval for the consequential ones." },
-    { id: "oh", area: "Improper output handling", id25: "LLM05", slide: "output", control: "Escape, parameterise, validate against a schema, allowlist what can render." },
-    { id: "sc", area: "Supply chain", id25: "LLM03", slide: "supply", control: "Pin, review and re-approve models, plugins and tool servers." },
-    { id: "poison", area: "Data and model poisoning", id25: "LLM04", slide: "supply", control: "Know where training, fine-tuning and retrieval data come from. Treat editable sources as untrusted." },
-    { id: "leak", area: "System prompt leakage", id25: "LLM07", slide: "data", control: "Put nothing in a system prompt you couldn't publish. Enforce rules in code." },
-    { id: "vec", area: "Vector and embedding weaknesses", id25: "LLM08", slide: "threat", control: "Check the asker's permissions at retrieval. Don't let the index mix tenants." },
-    { id: "mis", area: "Misinformation", id25: "LLM09", slide: "threat", control: "Show sources people can open. Don't let a made-up answer drive an action without a check." },
-    { id: "cons", area: "Unbounded consumption", id25: "LLM10", slide: "monitor", control: "Rate limits, token and cost caps, timeouts, per-user budgets." },
+    { id: "pi", area: "Prompt injection", num: "LLM01", slide: "inject", control: "Assume it will work. Limit what a tricked model can do: tools, scopes, approvals." },
+    { id: "sid", area: "Sensitive information disclosure", num: "LLM02", slide: "data", control: "Keep secrets and personal data out of prompts and logs. Scope what retrieval can reach." },
+    { id: "ea", area: "Excessive agency", num: "LLM03", slide: "tools", control: "Fewer tools, narrower scopes, approval for the consequential ones." },
+    { id: "oh", area: "Improper output handling", num: "LLM10", slide: "output", control: "Escape, parameterise, validate against a schema, allowlist what can render." },
+    { id: "sc", area: "Supply chain", num: "LLM04", slide: "supply", control: "Pin, review and re-approve models, plugins and tool servers." },
+    { id: "poison", area: "Data and model poisoning", num: "LLM05", slide: "supply", control: "Know where training, fine-tuning and retrieval data come from. Treat editable sources as untrusted." },
+    { id: "leak", area: "Hidden context exposure", num: "LLM08", slide: "data", control: "Put nothing in prompts or hidden context you couldn't publish. Enforce rules in code." },
+    { id: "vec", area: "Vector and embedding weaknesses", num: "LLM09", slide: "threat", control: "Check the asker's permissions at retrieval. Don't let the index mix tenants." },
+    { id: "mis", area: "Misinformation", num: "LLM07", slide: "threat", control: "Show sources people can open. Don't let a made-up answer drive an action without a check." },
+    { id: "cons", area: "Unbounded consumption", num: "LLM06", slide: "monitor", control: "Rate limits, token and cost caps, timeouts, per-user budgets." },
   ];
 
   // ------------------------------------------------------------------ 14. the title-slide terminal

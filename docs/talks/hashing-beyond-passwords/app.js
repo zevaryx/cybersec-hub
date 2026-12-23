@@ -39,9 +39,9 @@
     const t = v.trim().toLowerCase();
     let n;
     if (v === "") n = "# the hash of nothing is famous. The empty file's Git ID, e69de29…, turns up in every repository that has an empty file.";
-    else if (t === "abc") n = "# 'abc' is the first test message in the SHA-256 standard's examples. If yours ends in ba7816bf, the maths works.";
+    else if (t === "abc") n = "# 'abc' is the first test message in the SHA-256 standard's examples. If yours starts with ba7816bf, the maths works.";
     else if (t === "password") n = "# a hash can't be undone, but 'password' is in every wordlist, so anyone can just hash their guesses. That's the next-door talk, Passwords and Accounts.";
-    else if (t === "the quick brown fox jumps over the lazy dog") n = "# the classic test sentence. Add a full stop and every character of the hash changes.";
+    else if (t === "the quick brown fox jumps over the lazy dog") n = "# the classic test sentence. Add a full stop and almost every character of the hash changes.";
     else if (t === "shattered") n = "# SHAttered, 2017: two different PDFs with one SHA-1. Their SHA-256 hashes were different, as they should be.";
     else n = "# same text, same hash, on every machine, forever. Change one letter and the whole thing changes. That's the trick the whole talk rests on.";
     note("hero-note", n);

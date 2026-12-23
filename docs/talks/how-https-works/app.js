@@ -203,7 +203,7 @@
       !dateOk && ["Expired", "NET::ERR_CERT_DATE_INVALID", "The certificate has expired (or your device's clock is wrong)."],
       !sigOk && ["Tampered", "Certificate is not valid", "The signature doesn't match: the certificate was altered."],
       !rootOk && ["Unknown issuer", "NET::ERR_CERT_AUTHORITY_INVALID", "Your browser doesn't trust whoever issued this certificate."],
-      p256 && ["P-256 CA", "P-256 CA key (our label)", "Chrome and Edge distrust P-256 CA keys from 15 March 2027."]].filter(Boolean);
+      p256 && ["P-256 CA", "P-256 CA key (our label)", "Chrome, Edge, Firefox and Apple distrust P-256 CA keys from 15 March 2027."]].filter(Boolean);
     $("cert-verdict").className = `verdict ${problems.length ? "warn" : "ok"}`;
     $("cert-verdict").innerHTML = problems.length
       ? `<b>⚠ Your connection is not private</b>${problems.map(([t, code, d]) => problems.length === 5 ? `<p><span>${esc(code)}</span></p>` : `<p><span>${esc(code)}</span>${esc(d)}</p>`).join("")}` +

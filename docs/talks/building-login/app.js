@@ -313,7 +313,7 @@
       RC.rows.slice(0, 4).map((r) => `  sha256 ${esc(r.hash.slice(0, 20))}…  ${r.used ? "used" : "unused"}`).join("\n") + `\n  ${sp("m", "… (10 hashes in all, no codes)")}`;
   }
   function rcInit() {
-    click("rc-gen", () => { RC = new A.RecoveryCodes(); rcDraw(); say("rc-note", "", "# the codes are random, and only their hashes are kept. Try the first one."); $("rc-in").value = RC.codes[0]; });
+    click("rc-gen", () => { RC = new A.RecoveryCodes(); rcDraw(); say("rc-note", "", "# the codes are random, and only their hashes are kept (a real system hashes these like passwords). Try the first one."); $("rc-in").value = RC.codes[0]; });
     click("rc-use", () => {
       if (!RC) return say("rc-note", "", '# press "Make 10 codes" first.');
       const r = RC.redeem($("rc-in").value); rcDraw();

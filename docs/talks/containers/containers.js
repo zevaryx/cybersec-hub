@@ -89,8 +89,8 @@
   ];
   function stageContents(multi) { return STAGE_ITEMS.filter((it) => multi ? it[2] : true); }
   const DOCKERFILES = {
-    single: ["FROM golang:1.25", "WORKDIR /src", "COPY . .", "RUN go build -o /app ./cmd/server", "CMD [\"/app\"]"],
-    multi: ["FROM golang:1.25 AS build", "WORKDIR /src", "COPY . .", "RUN CGO_ENABLED=0 go build -o /app ./cmd/server", "", "FROM gcr.io/distroless/static-debian13:nonroot", "COPY --from=build /app /app", "CMD [\"/app\"]"],
+    single: ["FROM golang:1.27", "WORKDIR /src", "COPY . .", "RUN go build -o /app ./cmd/server", "CMD [\"/app\"]"],
+    multi: ["FROM golang:1.27 AS build", "WORKDIR /src", "COPY . .", "RUN CGO_ENABLED=0 go build -o /app ./cmd/server", "", "FROM gcr.io/distroless/static-debian13:nonroot", "COPY --from=build /app /app", "CMD [\"/app\"]"],
   };
 
   // --------------------------------------------------------------------------- 6. what code that got in can do
@@ -228,7 +228,7 @@
   const DF_PRESETS = {
     bad: ["FROM ubuntu:latest", "", "ENV DB_PASSWORD=hunter2", "ARG NPM_TOKEN", "", "RUN apt-get update && apt-get install -y build-essential nodejs npm", "RUN curl -fsSL https://example.com/setup.sh | bash", "", "WORKDIR /app", "COPY . .", "COPY .env /app/.env", "RUN npm ci && npm run build", "RUN chmod -R 777 /app", "", "EXPOSE 3000", "CMD [\"node\", \"dist/server.js\"]"].join("\n"),
     better: ["FROM node:22 AS build", "WORKDIR /src", "COPY package*.json ./", "RUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci", "COPY src ./src", "RUN npm run build", "", "FROM gcr.io/distroless/nodejs22-debian13:nonroot@" + DIGEST_EXAMPLE, "WORKDIR /app", "COPY --from=build /src/dist ./dist", "USER 65532:65532", "EXPOSE 3000", "CMD [\"dist/server.js\"]"].join("\n"),
-    scratch: ["FROM golang:1.25 AS build", "WORKDIR /src", "COPY go.mod go.sum ./", "COPY cmd ./cmd", "RUN CGO_ENABLED=0 go build -o /app ./cmd/server", "", "FROM scratch", "COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/", "COPY --from=build /app /app", "USER 10001", "ENTRYPOINT [\"/app\"]"].join("\n"),
+    scratch: ["FROM golang:1.27 AS build", "WORKDIR /src", "COPY go.mod go.sum ./", "COPY cmd ./cmd", "RUN CGO_ENABLED=0 go build -o /app ./cmd/server", "", "FROM scratch", "COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/", "COPY --from=build /app /app", "USER 10001", "ENTRYPOINT [\"/app\"]"].join("\n"),
   };
 
   // --------------------------------------------------------------------------- 9. scan triage (made-up findings)
@@ -287,7 +287,7 @@
     ["A hostPath volume (especially /)", "Reads and writes on the node's own filesystem: its config, other pods' data, sometimes its credentials.", "Use emptyDir, a persistent volume or a CSI driver."],
     ["hostPID, hostNetwork, hostIPC", "Sees the node's processes or shares its network. Sniffing and tampering become possible.", "Keep them false. Use a Service or an ingress for traffic."],
     ["The SYS_ADMIN capability", "Close to a skeleton key: mounts, namespaces and much of what makes isolation work.", "Drop ALL capabilities and add back one at a time."],
-    ["An old container runtime on the node", "A runtime bug breaks every wall at once. runc had breakouts in January 2024 and November 2025.", "Patch the runtime and the node image routinely, and turn on user namespaces where you can."],
+    ["An old container runtime on the node", "A runtime bug breaks every wall at once. runc had breakouts in January 2024 and November 2025, and more high-severity bugs in November and December 2026.", "Patch the runtime and the node image routinely, and turn on user namespaces where you can."],
   ];
 
   // --------------------------------------------------------------------------- 12. Pod Security Standards
