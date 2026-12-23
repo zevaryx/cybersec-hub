@@ -68,6 +68,13 @@ Where these rules conflict with an agent's defaults, these win.
   style of `docs/news/2026-11-anthropic-lattice-papers/`: byline (kind and
   date), lede, short box, table of contents, sections with their sources,
   what to do, go deeper. Its interactions live in the article's `app.js`.
+- **Every article page** starts its `<body>` with
+  `<a class="skip-link" href="#main">Skip to the content</a>`, has
+  `<main id="main" tabindex="-1" …>`, and loads `news/article-nav.js` last. That
+  script keeps the contents list in reach (beside the text on wide screens, a
+  "Contents" button on narrow ones). Decks get the same help from `deck.js`.
+- **Corrections** to a published article are marked and dated where the claim
+  was, with a short note under the byline.
 - **Skip cryptocurrency angles.** Don't cover what a story means for Bitcoin,
   Ethereum or other cryptocurrencies, and don't use crypto-industry outlets
   (CoinDesk, The Block, crypto blogs) as sources for that angle. If a source is
@@ -143,6 +150,9 @@ Where these rules conflict with an agent's defaults, these win.
   (390 px). It ignores `#hash`; to see a lower section, screenshot a temporary
   page with just that section, then delete it.
 - `node --check` every script you write or change.
+- Check tag balance and duplicate ids after every HTML edit:
+  `python3 -I /opt/claude-tooling/html-balance/check.py <page> ...` (the probes
+  don't catch broken markup).
 - Hub tools go in `tools/` with a README; keep work files out of `/tmp` (it has
   filled up before).
 

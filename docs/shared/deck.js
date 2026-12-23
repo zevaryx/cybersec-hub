@@ -21,8 +21,11 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked: fine */ } },
   };
-  // reaching the last slide marks this talk read for the hub's progress bars, in this browser only (keyed by folder name; see hub.js)
-  const READ_KEY = "hub-read:" + location.pathname.replace(/index\.html$/, "").split("/").filter(Boolean).pop();
+  // reaching the last slide marks this talk read for the hub's progress bars, in this browser only (keyed by folder name; see hub.js).
+  // A news round-up's deck lives in <article>/slides/, so it uses the article's folder: "slides" would be shared by every round-up.
+  const FOLDERS = location.pathname.replace(/index\.html$/, "").split("/").filter(Boolean);
+  if (FOLDERS[FOLDERS.length - 1] === "slides") FOLDERS.pop();
+  const READ_KEY = "hub-read:" + FOLDERS[FOLDERS.length - 1];
   const markRead = () => { if (!store.get(READ_KEY)) store.set(READ_KEY, new Date().toISOString().slice(0, 10)); };
   const chan = "BroadcastChannel" in window ? new BroadcastChannel(`deck-${TALK_ID}`) : null;
   let cur = 0;
@@ -33,8 +36,22 @@
   const skip = (s) => (s && s.dataset.skip ? " · SKIPPABLE" : "");
   const notesOf = (s) => (s.querySelector(".notes") || {}).innerHTML || "<p>No notes for this slide.</p>";   // our own static markup
 
+  // ---------------------------------------------------------------------------- keyboard and screen-reader help
+  // "Skip to the slides" as the first stop for Tab, and a hidden line that reads out each new slide's title
+  const skipLink = document.createElement("a");
+  skipLink.className = "skip-link";
+  skipLink.href = "#" + (slides[0] ? slides[0].id : "");
+  skipLink.textContent = "Skip to the slides";
+  document.body.prepend(skipLink);
+  const live = document.createElement("p");
+  live.className = "sr-only";
+  live.setAttribute("aria-live", "polite");
+  document.body.append(live);
+  $("ui-count").removeAttribute("aria-live");          // the hidden line says the number and the title together
+
   // ---------------------------------------------------------------------------- slide furniture
   slides.forEach((s, i) => {
+    s.tabIndex = -1;                                   // focusable from code, not a Tab stop
     const part = +s.dataset.part;
     s.setAttribute("aria-roledescription", "slide");
     s.setAttribute("aria-label", `${i + 1} of ${slides.length}: ${titleOf(s).trim()}`);
@@ -129,8 +146,12 @@
   function show(i, broadcast = true) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
     const s = slides[cur];
+    const had = document.activeElement, keyboard = had && had !== document.body && had.matches(":focus-visible");
+    const inOldSlide = had && had.closest(".slide") && !s.contains(had);
     slides.forEach((el, j) => el.classList.toggle("current", j === cur));
-    if (document.activeElement && document.activeElement !== document.body && !s.contains(document.activeElement)) document.activeElement.blur();
+    if (inOldSlide && mode() === "slides") s.focus({ preventScroll: true });      // carry on from the new slide
+    else if (had && had !== document.body && !s.contains(had) && !(keyboard && had.closest(".deck-ui, .presenter"))) had.blur();
+    if (mode() === "slides") live.textContent = `Slide ${cur + 1} of ${slides.length}: ${titleOf(s).trim()}`;
     if (location.hash !== "#" + s.id) history.replaceState(null, "", "#" + s.id);
     $("ui-count").textContent = `${cur + 1} / ${slides.length}`;
     $("progress-bar").style.width = `${((cur + 1) / slides.length) * 100}%`;
@@ -190,20 +211,28 @@
   wake();
 
   function toggleNotes() { $("notes-panel").hidden = !$("notes-panel").hidden; }
+  let overviewFrom = null;                             // where focus returns when the overview closes
+  function hideOverview() {
+    if ($("overview").hidden) return;
+    $("overview").hidden = true;
+    if (overviewFrom && overviewFrom !== document.body && overviewFrom.isConnected) overviewFrom.focus({ preventScroll: true });
+    overviewFrom = null;
+  }
   function toggleOverview() {
     const o = $("overview");
     if (o.hidden) {
+      overviewFrom = document.activeElement;
       $("overview-list").innerHTML = slides.map((s, i) =>
         `<li class="${i === cur ? "here" : ""}"><button type="button" data-i="${i}"><small>${i + 1} · ${s.querySelector(".eyebrow") ? s.querySelector(".eyebrow").textContent : ""}</small>${titleOf(s)}${s.dataset.skip ? '<em class="skip">skippable</em>' : ""}</button></li>`).join("");
       o.hidden = false;
       const here = o.querySelector(".here button");
       if (here) here.focus();
-    } else o.hidden = true;
+    } else hideOverview();
   }
-  function closeOverlays() { $("overview").hidden = true; $("notes-panel").hidden = true; }
-  $("overview-list").addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) { show(+b.dataset.i); $("overview").hidden = true; } });
-  $("overview-close").addEventListener("click", () => ($("overview").hidden = true));
-  $("overview").addEventListener("click", (e) => { if (e.target.id === "overview") $("overview").hidden = true; });
+  function closeOverlays() { hideOverview(); $("notes-panel").hidden = true; }
+  $("overview-list").addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) { overviewFrom = null; $("overview").hidden = true; show(+b.dataset.i); if (mode() === "slides") slides[cur].focus({ preventScroll: true }); } });
+  $("overview-close").addEventListener("click", hideOverview);
+  $("overview").addEventListener("click", (e) => { if (e.target.id === "overview") hideOverview(); });
 
   function fullscreen() {
     const d = document;
@@ -227,6 +256,7 @@
   // links to other slides (e.g. the roadmap) jump inside the deck
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
+    if (a === skipLink) { e.preventDefault(); slides[cur].focus({ preventScroll: mode() === "slides" }); return; }
     if (!a || mode() === "scroll") return;
     e.preventDefault();
     show(indexOf(a.getAttribute("href").slice(1)));

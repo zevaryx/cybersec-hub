@@ -57,12 +57,44 @@ function show(name) {
 for (const a of tabs) {
   a.addEventListener('click', e => {
     e.preventDefault();
+    clearSearch();
     history.replaceState(null, '', '#' + a.dataset.track);
     show(a.dataset.track);
   });
 }
+// ---------------------------------------------------------------- search: every word must appear in a card's title, tags or description
+const searchForm = document.querySelector('.talk-search');
+const searchBox = searchForm.querySelector('input');
+const searchStatus = searchForm.querySelector('.search-status');
+const plain = s => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[-\u2010-\u2015]/g, ' ');
+const talkCards = [...document.querySelectorAll('.talk-card')].map(card => ({
+  card,
+  text: plain(['h3', '.talk-tags', '.card-pitch'].map(q => card.querySelector(q).textContent).join(' ') + ' ' + card.closest('.track').id),
+}));
+function search() {
+  const words = plain(searchBox.value).split(/\s+/).filter(Boolean);
+  document.body.classList.toggle('searching', words.length > 0);
+  if (!words.length) {
+    for (const t of talkCards) t.card.hidden = false;
+    searchStatus.textContent = '';
+    show(location.hash.slice(1));
+    return;
+  }
+  let n = 0;
+  for (const t of talkCards) { t.card.hidden = !words.every(w => t.text.includes(w)); if (!t.card.hidden) n++; }
+  for (const t of tracks) t.hidden = !t.querySelector('.talk-card:not([hidden])');
+  for (const a of tabs) a.removeAttribute('aria-current');
+  searchStatus.textContent = n ? `${n} ${n === 1 ? 'talk' : 'talks'} found, across all tracks.` : 'No talks match. Try a shorter word.';
+}
+function clearSearch() { if (searchBox.value) { searchBox.value = ''; search(); } }
+searchForm.hidden = false;
+searchForm.addEventListener('submit', e => e.preventDefault());
+searchBox.addEventListener('input', search);
+searchBox.addEventListener('keydown', e => { if (e.key === 'Escape') clearSearch(); });
+
 draw();
 show(location.hash.slice(1));
+if (searchBox.value) search();                          // the browser may restore the box after Back
 // coming back from a deck in another tab: pick up what it marked
 addEventListener('storage', e => { if (!e.key || e.key.startsWith('hub-read:')) draw(); });
 addEventListener('pageshow', e => { if (e.persisted) draw(); });
