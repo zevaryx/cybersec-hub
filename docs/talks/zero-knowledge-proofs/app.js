@@ -596,8 +596,8 @@
   function systems() {
     const ROWS = [
       { n: "Schnorr proof (this talk)", setup: false, setupT: "none", size: "tiny: about 512 bits as a signature", tiny: true, pq: false, pqT: "no (discrete logs)" },
-      { n: "Groth16 (a SNARK)", setup: true, setupT: "yes, for each program", size: "3 group elements", tiny: true, pq: false, pqT: "no (pairings)" },
-      { n: "PLONK-style (a SNARK)", setup: true, setupT: "yes, but one that many programs can share", size: "small: hundreds of bytes", tiny: true, pq: false, pqT: "no (pairings)" },
+      { n: "Groth16 (a SNARK)", setup: true, setupT: "yes, for each program", size: "3 group elements", tiny: true, pq: false, pqT: "no (pairings: named at risk)" },
+      { n: "PLONK-style (a SNARK)", setup: true, setupT: "yes, but one that many programs can share", size: "small: hundreds of bytes", tiny: true, pq: false, pqT: "no (pairings: named at risk)" },
       { n: "STARK", setup: false, setupT: "none (transparent)", size: "large: tens of KB or more", tiny: false, pq: true, pqT: "believed yes (hash functions only)" },
       { n: "Bulletproofs", setup: false, setupT: "none", size: "674 bytes for a 64-bit range proof, growing slowly", tiny: true, pq: false, pqT: "no (discrete logs)" },
     ];
@@ -624,7 +624,7 @@
       ["The data that went into the statement was honest.", 1, "A proof that a computation ran correctly says nothing about whether its inputs were true."],
       ["The program or circuit that encodes the statement has no bugs.", 1, "A proof is about the encoded statement, bugs included. In 2026 Zcash fixed a missing check in its Orchard circuit that had been there since 2022."],
       ["Nobody can tell who you are.", 1, "Network address, timing, how small the crowd is and what else you send can still identify you."],
-      ["It will stay secure once large quantum computers exist.", 2, "Discrete-log and pairing-based systems would not; hash-based STARKs are believed to."],
+      ["It will stay secure once large quantum computers exist.", 2, "Discrete-log and pairing-based systems would not; hash-based STARKs are believed to. For pairings, don't wait for the quantum computer: US agencies said in December 2026 to mitigate them immediately."],
     ];
     const answered = new Array(Q.length).fill(null);
     $("lm-quiz").innerHTML = Q.map((q, i) => `<div class="q" id="lm-q-${i}"><p>${esc(q[0])}</p><div class="seg-pick" data-q="${i}" role="group" aria-label="Answer">${OPT.map((o, j) => `<button type="button" data-v="${j}" aria-pressed="false">${o}</button>`).join("")}</div></div>`).join("");
@@ -650,7 +650,7 @@
       "Is it interactive? If it uses Fiat-Shamir, does the hash cover the whole statement and every commitment?",
       "Is there a trusted setup? Who ran it, and what happens if its secret leaked?",
       "Which proof system and library is it, and has it been independently reviewed?",
-      "What does it assume (discrete logs, pairings, hashes)? Does it matter if quantum computers arrive, or that NSA's December 2026 advisory flags pairings and most elliptic curves?",
+      "What does it assume (discrete logs, pairings, hashes)? If it uses pairings, which US agencies said in December 2026 to mitigate immediately, what is the plan and the date?",
       "Who produced the inputs, and could the prover lie about them?",
       "What still leaks around the proof: network address, timing, linkability between uses?",
     ];
