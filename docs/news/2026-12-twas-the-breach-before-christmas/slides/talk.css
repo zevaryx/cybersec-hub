@@ -1,0 +1,53 @@
+/* talk.css: styles for "Cyber in the News: 'Twas the Breach Before Christmas". The shared theme is in ../../../shared/deck.css. */
+
+.roadmap-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.span-2 { grid-column: 1 / -1; }
+.eyebrow .tag { margin-left: 4px; font-size: .9em; }
+.card > b .tag { margin-left: 6px; }
+code { font: .9em var(--mono); color: var(--yellow); }
+.prompt input { max-width: 100%; min-width: 4ch; }
+.prompt input:focus-visible { border-bottom: 2px solid var(--yellow); }
+
+/* sources under every story */
+.src { font: .62em/1.5 var(--mono); letter-spacing: .06em; color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; margin-top: auto; }
+.src a { color: var(--cyan); }
+.slide-body.stack:has(> .src) { grid-template-rows: auto; align-content: stretch; }
+
+/* stats */
+.stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* the hash box */
+.try-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hashout b { color: var(--cyan); font-weight: 600; }
+.hero-term .comment, .try-term .comment { min-height: 3.2em; }
+.try-term { display: grid; gap: 8px; font: .8em var(--mono); align-content: start; }
+
+/* "still unknown" box */
+.unknown { border-left: 3px solid var(--yellow); padding: 6px 12px; color: var(--muted); }
+.unknown b { color: var(--yellow); }
+
+/* title: only "Breach" glitches; the words around it match the shared .glitch type */
+.title-copy h1 .big { justify-self: start; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; line-height: .95; font-size: min(5.2em, 11.5cqi); color: var(--fg); text-shadow: 0 0 18px var(--pink-glow); }
+.title-copy h1 .big .glitch { font-size: 1em; }
+
+/* title: a string of fairy lights under the title. One bulb keeps flickering: it's the one somebody forgot to patch. */
+.lights { display: flex; gap: clamp(8px, 1.6cqi, 22px); margin: .2em 0 .6em; padding: 0; list-style: none; position: relative; }
+.lights::before { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: var(--line); }
+.lights i { position: relative; width: clamp(8px, 1cqi, 13px); height: clamp(12px, 1.5cqi, 18px); margin-top: 3px; border-radius: 50% 50% 45% 45%; background: var(--c, var(--cyan)); box-shadow: 0 0 10px var(--c, var(--cyan)); animation: glow 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -.3s); }
+.lights i:nth-child(4n+1) { --c: var(--pink); } .lights i:nth-child(4n+2) { --c: var(--cyan); }
+.lights i:nth-child(4n+3) { --c: var(--yellow); } .lights i:nth-child(4n) { --c: #7cff6b; }
+.lights i.unpatched { animation: flicker 3.2s steps(1, end) infinite; }
+@keyframes glow { from { opacity: .55; } to { opacity: 1; } }
+@keyframes flicker { 0%, 46%, 52%, 58%, 100% { opacity: 1; } 48%, 55% { opacity: .1; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .lights i, .lights i.unpatched { animation: none; } }
+@media print { .lights i { animation: none; } }
+
+/* narrow screens (scroll view) */
+@media (max-width: 900px) {
+  .mode-scroll .roadmap-5, .mode-scroll .stats-4, .mode-scroll .stats-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .mode-scroll .roadmap-5, .mode-scroll .stats-4, .mode-scroll .stats-3 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) { .mode-scroll .slide-end .big-q { font-size: 2em; } }

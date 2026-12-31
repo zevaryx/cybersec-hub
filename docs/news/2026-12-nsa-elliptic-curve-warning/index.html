@@ -33,7 +33,8 @@
     <p class="eyebrow"><a href="../../" class="hub-crumb">// ZEVARYX · CYBERSEC HUB</a> · <a href="../" class="hub-crumb">NEWS</a> · STORY</p>
     <h1 class="article-title">The NSA's elliptic-curve warning: what we know, and what we don't</h1>
     <p class="article-meta"><span class="tag tag-c">Story</span> <time datetime="2026-12-13">13 December 2026</time> <span>· about 18 minutes to read, plus an expert section</span></p>
-    <p class="lede">On 2 December 2026 the NSA told the owners of US national security systems to "immediately accelerate the transition to post-quantum cryptography", because AI companies had disclosed "discoveries that impact the security of some cryptography currently in use". Three days later OpenAI and Anthropic said the discoveries were theirs. Nobody official has named the algorithms, but unnamed sources, browsers and most cryptographers point the same way: 256-bit elliptic curves such as P-256 and X25519. The government says it isn't "an immediate and widespread threat". The news has slowed; the questions haven't been answered. This is where things stand, what has already changed, and what to do.</p>
+    <p class="lede">On 2 December 2026 the NSA told the owners of US national security systems to "immediately accelerate the transition to post-quantum cryptography", because AI companies had disclosed "discoveries that impact the security of some cryptography currently in use". Three days later OpenAI and Anthropic said the discoveries were theirs. Nobody official named the algorithms at first, but unnamed sources, browsers and most cryptographers pointed the same way: 256-bit elliptic curves such as P-256 and X25519. <a href="../2026-12-nist-names-the-algorithms/">On 30 December the government confirmed it.</a> The government says it isn't "an immediate and widespread threat". The news has slowed; the questions haven't been answered. This is where things stand, what has already changed, and what to do.</p>
+    <p class="muted-note" id="update-31"><b>Updated 31 December 2026.</b> The algorithms now have official names. On 30 December five US agencies listed what to replace first, including P-256 and Ed25519, and NIST ended their approval for new use after 2027. <a href="../2026-12-nist-names-the-algorithms/">Our follow-up story</a> has the details. This page stays as the record of what was known before then.</p>
     <p class="muted-note" id="correction"><b>Updated 22 December 2026.</b> Correction: we wrote that no sub-exponential attack was known on well-chosen curves. <a href="#algorithms-note">One had been public since 28 October</a>; its authors say it doesn't help at 256 bits. We also added Firefox's, Apple's and Google's certificate changes, and new advice from Germany's BSI.</p>
     <p class="present-bar"><a class="btn btn-ghost btn-sm" href="../breaking/ecc-break/">Our live coverage, 2–10 December, archived</a></p>
   </div>
@@ -70,7 +71,7 @@
       <ul class="rules">
         <li><b>The warning:</b> the NSA, CISA and the White House's cyber office said on 2 December that AI companies had disclosed weaknesses in "some cryptography currently in use". The NSA told national security systems to move to post-quantum cryptography immediately. The same statement says the advances "do not present an immediate and widespread threat".</li>
         <li><b>Who found them:</b> OpenAI and Anthropic, confirmed by the two companies on 5 December. The weaknesses "are in the underlying mathematics and have always existed", "do not affect NIST’s post-quantum standards" and "aren’t an immediate threat to the public".</li>
-        <li><b>What's affected:</b> officially unnamed. The New York Times' unnamed sources say elliptic-curve cryptography, "a weaker version" of it, with no quantum computer needed. The NSA's own inventory list, and cryptographers' readings of it, point at 256-bit curves: P-256, X25519 and Ed25519. P-384 and RSA-3072 are still the government's stopgaps.</li>
+        <li><b>What's affected:</b> officially unnamed until 30 December, when <a href="../2026-12-nist-names-the-algorithms/#named">the government listed them</a>. Before that, the New York Times' unnamed sources said elliptic-curve cryptography, "a weaker version" of it, with no quantum computer needed. The NSA's own inventory list, and cryptographers' readings of it, point at 256-bit curves: P-256, X25519 and Ed25519. P-384 and RSA-3072 are still the government's stopgaps.</li>
         <li><b>Already changed:</b> Chrome, Edge, Firefox and Apple stop trusting P-256 certificate authorities on 15 March 2027. Let's Encrypt recommends P-384 or RSA-3072. Cloudflare, OpenAI and Anthropic moved their own post-quantum deadlines into 2027.</li>
         <li><b>Still unknown:</b> which curves, how much weaker, what an attack costs (the Times' sources say "hundreds of millions to billions of dollars", but not per what), and whether the NSA's reported rules for AI cryptography research become formal.</li>
         <li><b>Do:</b> update everything; switch key exchange to a post-quantum hybrid (X25519MLKEM768, mlkem768x25519-sha256); check your certificate chain for a P-256 CA before 15 March; start an inventory of 256-bit curves. <b>Don't:</b> panic, turn post-quantum off, or buy anything sold on this headline.</li>
@@ -129,14 +130,14 @@
     <h2 id="unknown-h">What we still don't know</h2>
     <p>This is why we've closed our live coverage rather than declared the story finished. Each of these could change the advice, and none has an answer yet.</p>
     <ul class="rules">
-      <li><b>Which algorithms.</b> No government or lab has named a curve. "A weaker version of ECC" and the advisory's list point at 256-bit curves, but that's inference and unnamed sources. Kobeissi thinks it's "all 128-bit security elliptic curves, not just P-256".</li>
+      <li><b>Which algorithms.</b> <a href="../2026-12-nist-names-the-algorithms/#named">Answered on 30 December.</a> When we published, no government or lab had named a curve. "A weaker version of ECC" and the advisory's list point at 256-bit curves, but that's inference and unnamed sources. Kobeissi thinks it's "all 128-bit security elliptic curves, not just P-256".</li>
       <li><b>How much weaker.</b> Nobody has published a figure. Alfred Menezes has guessed at a cube-root attack, about 2<sup>85</sup> operations for P-256, and calls it "just speculation" (<a href="#expert">explained below</a>).</li>
       <li><b>What the price tag means.</b> "Hundreds of millions to billions of dollars", but per key, or once for every key on a curve? Schwabe: "If you need to do that once and then you can decrypt all traffic in WhatsApp, that’s a different story." Per key, it's out of reach for criminals but not for a government with a target. Once for everything, it's a bargain for any intelligence agency.</li>
-      <li><b>Whether RSA is affected.</b> The advisory doesn't flag it and the FT's sources say no. Cloudflare's CEO says to assume it is.</li>
+      <li><b>Whether RSA is affected.</b> Not on the 30 December list. The advisory doesn't flag it and the FT's sources say no. Cloudflare's CEO says to assume it is.</li>
       <li><b>Who else knows.</b> The labs warned that "a well-resourced foreign adversary, particularly China, was likely close behind", per the Times' sources, and the NSA says foreign intelligence services are "actively targeting" the labs.</li>
       <li><b>Whether the research rules become real.</b> Reuters "could not determine whether the proposals are envisioned as formal requirements". The NSA hasn't said whether it asked for a pause.</li>
       <li><b>When it will be published,</b> if ever. The labs are "not publishing our methods or exact discovery timelines".</li>
-      <li><b>NIST's new timeline.</b> It promised "a revised and more aggressive deprecation timeline" on 3 December, with no date. It hasn't appeared.</li>
+      <li><b>NIST's new timeline.</b> It promised "a revised and more aggressive deprecation timeline" on 3 December, with no date. <a href="../2026-12-nist-names-the-algorithms/#dates">It appeared on 30 December.</a></li>
     </ul>
     <p>When any of these is answered, we'll write a new story rather than reopen the old one.</p>
   </section>
@@ -206,8 +207,8 @@
     <table class="pred-table">
       <thead><tr><th scope="col">Algorithm</th><th scope="col">Where it stands</th></tr></thead>
       <tbody>
-        <tr class="row-bad"><td>256-bit elliptic curves: P-256, X25519, Ed25519</td><td><b>Move first.</b> Flagged by the advisory's inventory step, the likely target, and Chrome's and Edge's P-256 cutoff is set.</td></tr>
-        <tr class="row-bad"><td>EdDSA (any), pairing-based crypto (BLS12-381 and similar), DSA, old Diffie-Hellman groups</td><td><b>Move.</b> Flagged by name.</td></tr>
+        <tr class="row-bad"><td>256-bit elliptic curves: P-256, X25519, Ed25519</td><td><b>Move first.</b> Flagged by the advisory's inventory step, the likely target, and the browsers' P-256 cutoff is set. <b>Added 31 December:</b> <a href="../2026-12-nist-names-the-algorithms/#dates">NIST deprecated P-256 and Ed25519</a>, and ends new use after 2027.</td></tr>
+        <tr class="row-bad"><td>EdDSA (any), pairing-based crypto (BLS12-381 and similar), DSA, old Diffie-Hellman groups</td><td><b>Move.</b> Flagged by name. <b>Added 31 December:</b> DSA, pairings and old Diffie-Hellman groups "should be mitigated immediately", say the US agencies.</td></tr>
         <tr class="row-mid"><td>RSA-2048</td><td>Last resort: "2K may be required for legacy support in certain instances."</td></tr>
         <tr class="row-mid"><td>RSA-3072 and up, P-384, P-521</td><td><b>Stopgaps.</b> Approved in the NSA's older suite (CNSA 1.0) and named as the base size for roots while you migrate. Plan beyond them; Cloudflare's CEO wouldn't count on them, and Germany's BSI says 384-bit curves could also drop below its security target if new results are confirmed and improved.</td></tr>
         <tr class="row-ok"><td>ML-KEM (key exchange), ML-DSA (signatures), LMS and XMSS (firmware signing)</td><td><b>The destination.</b> Not affected, say the labs and NIST.</td></tr>
@@ -352,6 +353,7 @@ ssh -v you@server exit 2&gt;&amp;1 | grep "kex: algorithm"
   <section class="article-sec related" aria-labelledby="related-h">
     <h2 id="related-h" class="hub-h2">Go deeper</h2>
     <ul class="related-list">
+      <li><a href="../2026-12-nist-names-the-algorithms/">The US names the algorithms: P-256 and Ed25519 have a year left</a>: our follow-up, 31 December.</li>
       <li><a href="../../talks/post-quantum-migration/">Post-Quantum Migration</a>: inventories, hybrids and crypto-agility, in order.</li>
       <li><a href="../../talks/elliptic-curves/">Elliptic Curves, Properly</a>: what P-256 and X25519 are, and why they won.</li>
       <li><a href="../../talks/pki-in-depth/">Public Key Infrastructure in Depth</a>: roots, chains and rotating them.</li>
@@ -366,7 +368,7 @@ ssh -v you@server exit 2&gt;&amp;1 | grep "kex: algorithm"
 
 <footer class="hub-foot">
   <div class="hub-wrap">
-    <p>Made by <a href="https://github.com/zevaryx">zevaryx</a>. Everything here is checked against the sources listed, as of 13 December 2026, with the updates marked 22 December. Corrections welcome in <a href="https://github.com/zevaryx/cybersec-hub/discussions">GitHub Discussions</a>.</p>
+    <p>Made by <a href="https://github.com/zevaryx">zevaryx</a>. Everything here is checked against the sources listed, as of 13 December 2026, with the updates marked 22 and 31 December. Corrections welcome in <a href="https://github.com/zevaryx/cybersec-hub/discussions">GitHub Discussions</a>.</p>
     <p><a href="../../feed.xml">RSS feed</a> · Fonts: Chakra Petch and JetBrains Mono (SIL Open Font License).</p>
   </div>
 </footer>

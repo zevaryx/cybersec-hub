@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The US names the algorithms: P-256 and Ed25519 have a year left · zevaryx</title>
+<meta name="description" content="On 30 December 2026 five US agencies named the cryptography at risk from AI labs' discoveries, and NIST deprecated P-256 and Ed25519 on the spot. New use ends after 2027. What was named, the new dates, how long your algorithms have, and what we still don't know.">
+<meta name="theme-color" content="#07060f">
+<link rel="canonical" href="https://zevaryx.github.io/cybersec-hub/news/2026-12-nist-names-the-algorithms/">
+<link rel="alternate" type="application/rss+xml" title="zevaryx · cybersec hub" href="https://zevaryx.github.io/cybersec-hub/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zevaryx · cybersec hub">
+<meta property="og:title" content="The US names the algorithms: P-256 and Ed25519 have a year left">
+<meta property="og:description" content="Five US agencies named the cryptography at risk, and NIST moved its deadlines up by eight years. The new dates, how long your algorithms have, and what to do first.">
+<meta property="og:url" content="https://zevaryx.github.io/cybersec-hub/news/2026-12-nist-names-the-algorithms/">
+<meta property="og:image" content="https://zevaryx.github.io/cybersec-hub/news/2026-12-nist-names-the-algorithms/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The headline: The US names the algorithms: P-256 and Ed25519 have a year left.">
+<meta property="article:published_time" content="2026-12-31T00:45:00-07:00">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Crect x='5' y='7' width='22' height='18' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Cpath d='M9 13h14M9 18h9' stroke='%23ff2e88' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../shared/deck.css">
+<link rel="stylesheet" href="../../hub.css?v=2026-12-22">
+<link rel="stylesheet" href="article.css">
+</head>
+<body class="hub article-page">
+<a class="skip-link" href="#main">Skip to the content</a>
+
+<header class="hub-head">
+  <div class="hub-wrap">
+    <p class="eyebrow"><a href="../../" class="hub-crumb">// ZEVARYX · CYBERSEC HUB</a> · <a href="../" class="hub-crumb">NEWS</a> · STORY</p>
+    <h1 class="article-title">The US names the algorithms: P-256 and Ed25519 have a year left</h1>
+    <p class="article-meta"><span class="tag tag-c">Story</span> <time datetime="2026-12-31">31 December 2026</time> <span>· about 8 minutes for the news, 20 more for the background</span></p>
+    <p class="lede">For four weeks the US government said that AI labs had found weaknesses in some of the internet's cryptography, and wouldn't say which. On 30 December it did. Five agencies named four groups of algorithms to replace first, and the standards agency, NIST, deprecated the 256-bit elliptic curves used across the web, in passkeys and in SSH keys that same day. They stop being allowed for new use after 31 December 2027, eight years sooner than NIST planned in October. Nobody has published the attacks. This picks up where <a href="../2026-12-nsa-elliptic-curve-warning/">our first story</a> stopped.</p>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" class="hub-wrap article">
+  <section id="short" class="article-sec">
+    <div class="short-box">
+      <h2>In short</h2>
+      <ul class="rules">
+        <li><b>Replace now:</b> DSA, outdated Diffie-Hellman groups and pairing-based cryptography. The agencies call them "the most vulnerable" and say they "should be mitigated immediately".</li>
+        <li><b>Replace quickly:</b> elliptic curves other than P-384 and P-521. P-256 and Ed25519 are named.</li>
+        <li><b>NIST's new dates:</b> curves under 384 bits are deprecated now and disallowed for new use after 31 December 2027. RSA, P-384 and larger curves are deprecated after 2028. All of them are planned to end after 2032.</li>
+        <li><b>It isn't an emergency.</b> "Our assessment has not changed," the agencies write. On 2 December they said the advances "do not present an immediate and widespread threat". There is still no practical public attack on P-256.</li>
+        <li><b>Hybrids are fine.</b> A curve that NIST no longer allows on its own can still be one half of a hybrid with post-quantum cryptography, which is what browsers already use.</li>
+        <li><b>If you only use the internet:</b> keep your browser, phone and apps updated. Keep using your passkeys.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="toc" aria-labelledby="toc-h">
+    <h2 id="toc-h" class="hub-h2">On this page</h2>
+    <ol>
+      <li><span class="part">The news</span>
+        <ol>
+          <li><a href="#short">In short</a></li>
+          <li><a href="#named">What was named</a></li>
+          <li><a href="#dates">NIST's new dates</a></li>
+          <li><a href="#check">How long has yours got?</a></li>
+          <li><a href="#briefing">What officials told reporters</a></li>
+          <li><a href="#do">What to do</a></li>
+          <li><a href="#unknown">What's answered, and what isn't</a></li>
+        </ol>
+      </li>
+      <li><span class="part">How we got here</span>
+        <ol>
+          <li><a href="#cuberoot">The 2<sup>86</sup> number was already on paper</a></li>
+          <li><a href="#settled">What that settles, and what it doesn't</a></li>
+          <li><a href="#papers">The new public attacks</a></li>
+          <li><a href="#bsi">Germany: replace 256-bit curves</a></li>
+          <li><a href="#letter">The cryptographers' letter</a></li>
+          <li><a href="#openai">The labs' limits, and OpenAI's way in</a></li>
+          <li><a href="#amodei">What Anthropic's CEO said on "60 Minutes"</a></li>
+          <li><a href="#money">The $2 billion</a></li>
+          <li><a href="#also">Also since our first story</a></li>
+        </ol>
+      </li>
+      <li><span class="part">Reference</span>
+        <ol>
+          <li><a href="#timeline">Timeline</a></li>
+          <li><a href="#sources">Sources</a></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+
+  <section id="named" class="article-sec" aria-labelledby="named-h">
+    <h2 id="named-h">What was named</h2>
+    <p>The <a href="https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography">joint statement</a> comes from the Office of the Director of National Intelligence, the Office of the National Cyber Director, the NSA, CISA and NIST. It lists the algorithms that "should be migrated to PQC on an accelerated timeline". <span class="kind" data-kind="verified">verified</span></p>
+    <div class="table-wrap">
+    <table class="pred-table">
+      <thead><tr><th scope="col">What</th><th scope="col">Where you might meet it</th><th scope="col">How fast</th></tr></thead>
+      <tbody>
+        <tr class="row-bad"><td><b>DSA</b>, the Digital Signature Algorithm</td><td>Old SSH keys, old signing systems. NIST already disallows it for new signatures.</td><td rowspan="3">"should be mitigated immediately": switch to approved cryptography, remove the exposure, or add layers of protection until you can</td></tr>
+        <tr class="row-bad"><td><b>Deprecated Diffie-Hellman groups</b>, "such as IKE groups 22, 23 and 24"</td><td>Old VPN settings</td></tr>
+        <tr class="row-bad"><td><b>Pairing-based cryptography</b></td><td>Some zero-knowledge proofs, BLS signatures, some privacy and identity systems</td></tr>
+        <tr class="row-mid"><td><b>Prime-field elliptic curves other than P-384 or P-521</b>, "such as EC DH P-256, EC DSA P-256, or Ed25519"</td><td>Website certificates, passkeys, SSH keys, code signing, phones</td><td>"should be quickly transitioned"</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Two things the statement leaves out matter as much:</p>
+    <ul class="rules">
+      <li><b>RSA isn't on the list.</b> NIST still gives it an earlier end than before, because of quantum computers as well as the new research.</li>
+      <li><b>X25519 isn't named.</b> It's the curve most browsers use to agree keys. It's a prime-field curve that isn't P-384 or P-521, so we read it as covered, but that's our reading. <span class="kind" data-kind="speculation">our inference</span></li>
+    </ul>
+    <p>The statement doesn't describe the attacks, say how much weaker anything is, or name the labs. OpenAI and Anthropic said on 5 December that the findings were theirs.</p>
+  </section>
+
+  <section id="dates" class="article-sec" aria-labelledby="dates-h">
+    <h2 id="dates-h">NIST's new dates</h2>
+    <p>On 3 December NIST promised "a revised and more aggressive deprecation timeline". <a href="https://csrc.nist.gov/news/2026/accelerating-cryptographic-algorithm-transition">Here it is</a>, on <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">a web page</a> that NIST says it will keep updating. It replaces the dates in the transition report NIST finished only in October. <span class="kind" data-kind="verified">verified</span></p>
+    <div class="table-wrap">
+    <table class="pred-table">
+      <thead><tr><th scope="col">When</th><th scope="col">What changes</th><th scope="col">The plan in October</th></tr></thead>
+      <tbody>
+        <tr class="row-bad"><td>Now</td><td>Curves under 384 bits, including P-256 and Ed25519, are <b>deprecated</b>. "NIST recommends migrating off these curves now." Diffie-Hellman with one old kind of parameters (NIST calls them FIPS 186-type) is disallowed.</td><td>Deprecated after 2030</td></tr>
+        <tr class="row-bad"><td>After 31 Dec 2027</td><td>Those curves are <b>disallowed</b> for new signatures and new keys. Checking old signatures, and recovering keys for data that's already protected, stays allowed.</td><td>Disallowed after 2035</td></tr>
+        <tr class="row-mid"><td>After 31 Dec 2028</td><td>RSA (2048 bits and up), P-384 and larger curves, and Diffie-Hellman are <b>deprecated</b>.</td><td>Deprecated after 2030</td></tr>
+        <tr class="row-mid"><td>After 31 Dec 2032</td><td>Public-key algorithms that a quantum computer could break are "planned to be generally <b>disallowed</b>".</td><td>Disallowed after 2035</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="rules">
+      <li><b>"Deprecated" isn't "broken".</b> NIST's definition: it "may still be used in the specified manner but may present some level of security risk", and whoever relies on it must weigh that risk.</li>
+      <li><b>Who has to obey?</b> NIST's rules bind US federal systems and the products sold to them. Everyone else follows by contract, by regulation, or because their suppliers do.</li>
+      <li><b>Hybrids survive.</b> After the cutoff, elliptic-curve key exchange "can still be one input to an approved composite (hybrid) key-establishment technique, such as one that combines it with ML-KEM". A disallowed signature algorithm can likewise still be one component of a dual signature.</li>
+      <li><b>The replacements are the same:</b> ML-KEM for agreeing keys, ML-DSA and SLH-DSA for signatures. NIST says it "has assessed the recent research and remains confident in the security of its PQC standards".</li>
+    </ul>
+    <p class="egg-note">P-256's last approved day for new signatures is New Year's Eve 2027. If you're reading this on the day we published it, that's exactly one year away. As resolutions go, it's a specific one.</p>
+  </section>
+
+  <section id="check" class="article-sec" aria-labelledby="check-h">
+    <h2 id="check-h">How long has yours got?</h2>
+    <p>Type an algorithm: P-256, Ed25519, RSA-2048, P-384, X25519, ML-KEM. It answers from NIST's page as it stood on 30 December, and nothing you type leaves your browser. To check a whole SSH key, use <a href="../2026-12-nsa-elliptic-curve-warning/#check">the checker in our first story</a>.</p>
+    <div class="checker">
+      <label for="alg-in">Algorithm</label>
+      <textarea id="alg-in" rows="1" spellcheck="false" autocomplete="off" placeholder="P-256"></textarea>
+      <output id="alg-out" for="alg-in" aria-live="polite"></output>
+    </div>
+  </section>
+
+  <section id="briefing" class="article-sec" aria-labelledby="briefing-h">
+    <h2 id="briefing-h">What officials told reporters</h2>
+    <p>Senior administration officials, unnamed, briefed reporters the same day. None of this is in the written statement. <span class="kind" data-kind="reported">reported</span></p>
+    <ul class="rules">
+      <li><b>What the labs have.</b> <a href="https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/">Nextgov/FCW</a>: the officials described mathematical techniques that make it "drastically faster" to work out a private key from public information. For some of the algorithms, it adds, a quantum computer isn't necessarily needed.</li>
+      <li><b>How hard the attacks are.</b> On the "immediate" group, one official said: "we view this as a fairly low-resource attack comparatively". Attacks on ordinary elliptic curves would need significantly more, officials told <a href="https://www.cbsnews.com/news/nsa-upgraded-encryption-ai-attacks/">CBS News</a>.</li>
+      <li><b>Why now.</b> Not because it got worse. "We haven’t seen anything that has made it more dire," one official said, according to <a href="https://cyberscoop.com/federal-agencies-warn-mitigate-encryption-algorithms-post-quantum-immediately/">CyberScoop</a>. The aim is to help defenders with limited time put the right things first.</li>
+      <li><b>What they worry about most.</b> Critical infrastructure that still relies on DSA, years after the government began phasing it out.</li>
+      <li><b>What they wouldn't answer.</b> Whether China or anyone else has found the same attacks, or used them.</li>
+      <li><b>More is coming.</b> CISA and NIST are expected to publish further guidance within days, according to <a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades">The Record</a>.</li>
+    </ul>
+  </section>
+
+  <section id="do" class="article-sec" aria-labelledby="do-h">
+    <h2 id="do-h">What to do</h2>
+    <div class="do-grid">
+      <div><h3><span class="tag tag-c">Everyone</span></h3><ul class="rules"><li>Keep your phone, browser and apps updated. That's how the replacements reach you.</li><li>Keep your passkeys. Most use P-256, but they still stop phishing, which is the attack you'll actually meet.</li><li>Ignore anyone who calls, texts or emails to "upgrade your encryption".</li></ul></div>
+      <div><h3><span class="tag tag-y">Developers</span></h3><ul class="rules"><li>Search your code and keys for DSA and pairings first, then P-256, Ed25519 and X25519.</li><li>Use hybrid key exchange, X25519MLKEM768, wherever your TLS library has it.</li><li>For new signatures, use ML-DSA where you can and P-384 where you can't.</li><li>Keep the algorithm a setting, so the next change is a small one.</li></ul></div>
+      <div><h3><span class="tag tag-ok">Security teams</span></h3><ul class="rules"><li>Switch off IKE groups 22, 23 and 24 on your VPNs today, and retire any DSA keys.</li><li>Rank the rest the way the statement does: high-value systems first, then data that must stay secret for years, keys that others trust, and anything facing the internet.</li><li>Check certificate chains before 15 March, when browsers stop trusting P-256 certificate authorities.</li><li>Put 31 December 2027 in supplier contracts and renewals now.</li></ul></div>
+    </div>
+    <p>Our first story has <a href="../2026-12-nsa-elliptic-curve-warning/#do">the longer list</a>, and <a href="../../talks/post-quantum-migration/">Post-Quantum Migration</a> walks through a plan.</p>
+  </section>
+
+  <section id="unknown" class="article-sec" aria-labelledby="unknown-h">
+    <h2 id="unknown-h">What's answered, and what isn't</h2>
+    <p>These are the open questions from our first story.</p>
+    <aside class="callout" data-kind="verified">
+      <p class="callout-label">Answered on 30 December</p>
+      <ul class="rules">
+        <li><b>Which algorithms?</b> The four groups above.</li>
+        <li><b>When is NIST's new timeline?</b> Now, and it's eight years faster for 256-bit curves.</li>
+        <li><b>Is RSA affected?</b> It isn't on the list. Nobody has said outright that it's unaffected.</li>
+      </ul>
+    </aside>
+    <aside class="callout" data-kind="speculation">
+      <p class="callout-label">Still unknown</p>
+      <ul class="rules">
+        <li><b>How much weaker,</b> and whether an attack's cost is per key or paid once.</li>
+        <li><b>What the attacks are,</b> and whether they're related to <a href="#papers">the public papers</a>.</li>
+        <li><b>Who else has them.</b></li>
+        <li><b>When, if ever, the labs publish.</b></li>
+        <li><b>Whether the NSA's reported research rules become formal,</b> and who gets into OpenAI's pilot.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <p class="part-label" aria-hidden="true">// How we got here</p>
+  <p class="muted-note">The rest is what we learned between our first story and the announcement. It was written before 30 December, and it's still the best public evidence of what's going on underneath.</p>
+
+  <section id="cuberoot" class="article-sec" aria-labelledby="cuberoot-h">
+    <h2 id="cuberoot-h">The 2<sup>86</sup> number was already on paper</h2>
+    <p>Breaking an elliptic-curve key means working backwards from the public key to the private one. For a 256-bit curve like P-256, the best known way takes about 2<sup>128</sup> steps, the square root of the number of points on the curve. That number is so large that it's the whole basis of the curve's security. <a href="#papers">New attacks</a> published since October do better on paper for much bigger keys, but not at this size.</p>
+    <p>The guess going around since early December is that the AI labs found a <em>cube-root</em> attack instead. The cube root of 2<sup>256</sup> is about 2<sup>85.3</sup>, which is why you'll see both 2<sup>85</sup> and 2<sup>86</sup> quoted. We covered Menezes's version of this guess in <a href="../2026-12-nsa-elliptic-curve-warning/#expert">our first story</a>.</p>
+    <p>On 14 December Daniel J. Bernstein and Tanja Lange published "<a href="https://projectbullrun.org/statements/20261214-cuberoot.html">Cube-root attacks</a>". It opens:</p>
+    <blockquote>"Many people appear to be panicking on the basis of a rumor that AI has figured out how to build an attack machine that would use 2<sup>86</sup> elliptic-curve computations to break any particular NIST P-256 key targeted by the attacker."</blockquote>
+    <p>Their "Non-uniform cracks in the concrete" paper from 2012, they write, "already explained how to build such a machine". They also give the reasons the paper called it "useless for attackers":</p>
+    <table class="numbers">
+      <thead><tr><th>Cost</th><th>Size</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Building the machine</td><td>2<sup>170</sup> operations</td><td>"an infeasible amount of computation". That's far more work than simply breaking one key the normal way, at 2<sup>128</sup>.</td></tr>
+        <tr><td>Storage</td><td>a table of 2<sup>86</sup> entries</td><td>"an infeasible amount of storage". Even at one byte an entry, that's about 77,000 zettabytes (our arithmetic).</td></tr>
+        <tr><td>Waiting</td><td>2<sup>86</sup> latency</td><td>"an infeasible amount of time to wait" for each key.</td></tr>
+      </tbody>
+    </table>
+    <p>We read the paper itself (the <a href="https://cr.yp.to/nonuniform/nonuniform-20130914.pdf">2013 full version</a>, published at Asiacrypt 2013), and the numbers match. It says the security of P-256 "has thus dropped to approximately 2<sup>86</sup>" only in a particular way of counting, and adds: "Note that the precomputation here is on the scale of 2<sup>170</sup>". Its abstract is blunt: these attacks "are not realistic; do not indicate any actual security problem; do not indicate any risk to cryptographic users".</p>
+    <p>That's the paper's real point, and the statement repeats it: "Asking merely about the number of computations used per key is, as our paper emphasizes, asking the wrong question." It's the same question Peter Schwabe raised in our first story: is a price tag per key, or paid once for every key on a curve?</p>
+  </section>
+
+  <section id="settled" class="article-sec" aria-labelledby="settled-h">
+    <h2 id="settled-h">What that settles, and what it doesn't</h2>
+    <aside class="callout" data-kind="verified">
+      <p class="callout-label">Settled</p>
+      <ul class="rules">
+        <li><b>The 2<sup>86</sup> figure on its own proves nothing.</b> A machine that uses about that many computations per P-256 key has been public since 2012, and it's impractical. A headline number without the setup cost, storage and waiting time leaves out the part that matters.</li>
+      </ul>
+    </aside>
+    <aside class="callout" data-kind="speculation">
+      <p class="callout-label">Not settled</p>
+      <ul class="rules">
+        <li><b>Whether the labs found something new.</b> Bernstein and Lange describe two camps: commentators "convinced that the source of rumors is simply rediscovery of the 2012 machine", and others "convinced that there are feasible attacks". They don't pick one. A cube-root attack that skipped the 2<sup>170</sup> setup would be a genuinely new result. The <a href="#papers">new public attacks</a> don't settle it: they work differently, and at 256 bits their authors say the standard attack still wins. In 2015, Neal Koblitz and Alfred Menezes's paper "<a href="https://eprint.iacr.org/2015/1018">A Riddle Wrapped in an Enigma</a>" weighed theories about why the NSA had dropped P-256, this among them. Its verdict on the 2012 attack: "from a practical standpoint, as Bernstein and Lange pointed out, it is worthless. However, it is conceivable that the NSA has found (or believes that there might exist) a similar algorithm that requires far less precomputation." The authors offered a duller explanation too: P-256 "might succumb to classical Pollard-rho attacks (or small improvements thereof) in the next few decades". Eleven years on, the question is the same one.</li>
+        <li><b>Whether P-256 is safe.</b> "We do not mean to endorse overconfident statements regarding the security of NIST P-256 or of any other form of cryptography," they write. They've warned for years about "software flaws, improved cryptanalysis, and quantum attacks".</li>
+      </ul>
+    </aside>
+    <h3>Their complaint about the NSA</h3>
+    <p>The statement is as much about how the news came out as about the maths. "NSA’s severely ambiguous dribbles of information have led to chaos, with speculation-fueled panic on one end of the spectrum and panic fatigue on the other." Many people who choose cryptography "require public evidence as protection against mistakes and against sabotage, so if there is actually a feasible attack then NSA’s failure to provide evidence is slowing down important upgrades."</p>
+    <p>They also want an apology. In 2021 the NSA's <a href="https://web.archive.org/web/20210830074805/https://media.defense.gov/2021/Aug/04/2002821837/-1/-1/1/Quantum_FAQs_20210804.PDF">quantum computing FAQ</a> told national security system customers that "NSA does not recommend and policy does not allow implementing or using unapproved, non-standard or experimental cryptographic algorithms. The field of quantum-resistant cryptography is no exception." (We checked the archived copy.) Bernstein and Lange read that as asking developers "to delay post-quantum work for years until after standardization", and say "NSA owes everyone an apology". They had recommended more than ten years ago that developers add post-quantum cryptography "as another layer of security", alongside elliptic curves rather than instead of them. That's the hybrid approach browsers use now.</p>
+    <p class="egg-note">Their statement is published on projectbullrun.org. BULLRUN was the NSA's codename for its program against encryption, revealed in 2013. The statement's link for "sabotage" goes to one of the leaked documents.</p>
+  </section>
+
+  <section id="papers" class="article-sec" aria-labelledby="papers-h">
+    <h2 id="papers-h">The new public attacks</h2>
+    <p>While everyone was guessing at the labs' secret, researchers outside them published attacks of their own. We missed the first when we wrote our first story, and have since corrected it. That the papers exist, and what they claim, is <span class="kind" data-kind="verified">verified</span>. Whether the maths is right isn't: none has been peer reviewed.</p>
+    <h3>What "sub-exponential" means</h3>
+    <p>With the standard attack on elliptic curves, every two bits you add to the key double the attacker's work. That's <em>exponential</em> growth, and it's why elliptic-curve keys can be so short. In a <em>sub-exponential</em> attack, the work still grows, but each extra bit adds less than the one before. Make the key long enough and that attack always wins.</p>
+    <p>"Long enough" is the catch. These attacks carry so much overhead that, at the sizes people use, the old way is still quicker. RSA has lived with sub-exponential attacks for decades, which is why its keys are thousands of bits long. Until October, no such attack was publicly known for well-chosen elliptic curves like P-256.</p>
+    <h3>Who published what</h3>
+    <table class="numbers">
+      <thead><tr><th>Who and when</th><th>What they claim</th><th>What they say about 256 bits</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://eprint.iacr.org/2026/3187">Akshima, Eike Kiltz and six others</a>, mostly at Ruhr University Bochum. First released 28 October; on ePrint 9 December</td><td>The first general sub-exponential attack on curves over prime fields, the kind P-256 uses. It builds on a result by OpenAI.</td><td>"asymptotic and conditional, and the algorithm is galactic", meaning it only pays off far beyond sizes met in practice. "no improvement over Pollard’s rho", the standard attack, for P-256 and Ed25519.</td></tr>
+        <tr><td><a href="https://hexagonmath.org/2612.02490v1">Kaiyi Zhang</a>, Tsinghua University, 15 to 16 December</td><td>A much faster-growing gain, on any elliptic curve.</td><td>"Neither time bound predicts a practical crossover."</td></tr>
+        <tr><td><a href="https://hexagonmath.org/2612.03048v1">Eike Kiltz</a>, Bochum, 16 December</td><td>Zhang's result, improved within about a day.</td><td>"Large hidden constants currently make this attack impractical for NIST P-256".</td></tr>
+      </tbody>
+    </table>
+    <p>How far off is the first one? The authors' rough estimate is that it would overtake the standard attack only when the key's length in bits is itself a number about 300 trillion digits long (the digit count is our arithmetic).</p>
+    <h3>Written mostly by AI</h3>
+    <p>Zhang's and Kiltz's papers are both labelled "Primarily AI-generated text", and both used OpenAI's Codex. Zhang's says "no part of the work has been both checked and understood by a human". Kiltz's says that of "Most parts". Part of Zhang's result comes with a proof checked by computer, but his paper says the specific speed it claims "has no end-to-end formal verification".</p>
+    <p>Scott Aaronson, who wrote about Zhang's result on 16 December, says OpenAI <a href="https://scottaaronson.blog/?p=10496">banned Zhang's account</a> along the way, "in line with the apparent new policy of blocking the use of frontier AIs for cryptanalytic research". That's Aaronson's account; we haven't seen OpenAI confirm it. <span class="kind" data-kind="reported">reported</span> Zhang has since replaced his own article about the work with a note: "To prevent public panic, this article has been taken down." His papers are still up, and he has signed the cryptographers' letter.</p>
+    <aside class="callout" data-kind="verified">
+      <p class="callout-label">Don't mix up 2<sup>87</sup> and 2<sup>86</sup></p>
+      <ul class="rules">
+        <li><b>The rumour's 2<sup>86</sup></b> is roughly the cube root of a 256-bit curve's size. It's also the per-key cost of Bernstein and Lange's 2012 machine, once the infeasible 2<sup>170</sup> setup is done.</li>
+        <li><b>Kiltz's 2<sup>87</sup></b> is what his formula gives at 256 bits "Ignoring the hidden factors". It isn't a cost. His next sentence says why: "The hidden constants are large, so our bound does not imply a practical attack." At this size, he writes, Pollard's rho "remains the most efficient known classical algorithm".</li>
+        <li><b>They come from different methods.</b> That they land so close together isn't evidence that the rumour was right.</li>
+      </ul>
+    </aside>
+    <h3>Is this what the labs found?</h3>
+    <p>Nobody outside knows. Aaronson thinks Zhang's work is "likely comprising part (though perhaps only part) of what the frontier labs and intelligence agencies have known about but withheld from the public". <span class="kind" data-kind="speculation">speculation</span> We haven't found any comment on the papers from the labs or the NSA, and the 30 December statement doesn't mention them.</p>
+    <p>What has changed is the direction. Elliptic curves had short keys because nobody had publicly found an attack of this kind. Now there are several, and Kiltz names the next step himself: "The main open problem is to reduce these constants enough to make the attack practical." There is still no practical public attack on P-256.</p>
+    <p>Not every new paper holds up. <a href="https://eprint.iacr.org/2026/3020">One from 24 November</a> claims a different sub-exponential method; <a href="https://eprint.iacr.org/2026/3145">a reply</a> a week later says that, as written, it's slower than trying every key at any realistic size.</p>
+  </section>
+
+  <section id="bsi" class="article-sec" aria-labelledby="bsi-h">
+    <h2 id="bsi-h">Germany: replace 256-bit curves</h2>
+    <p>On 18 December Germany's cyber agency, the BSI, <a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html">updated its advice</a>. It was the first government agency we found to change what it recommends because of the new research, twelve days before NIST. <span class="kind" data-kind="verified">verified</span></p>
+    <blockquote lang="de">"Insbesondere sollten elliptische Kurven mit einer Schlüssellänge von 256 Bit vorsorglich durch Kurven mit einer Schlüssellänge von mindestens 384 Bit zeitnah abgelöst werden."</blockquote>
+    <p><b>Our translation:</b> In particular, elliptic curves with a key length of 256 bits should, as a precaution, be replaced promptly with curves with a key length of at least 384 bits.</p>
+    <ul class="rules">
+      <li><b>It's the second choice.</b> The BSI still wants a quick move to post-quantum cryptography. Longer keys are for systems that can't make that move soon, and shouldn't delay it.</li>
+      <li><b>384 bits may not be enough for long.</b> If the results are confirmed and improved further, it says, both 256-bit and 384-bit curves could fall below the 120-bit security level its guideline aims for (our paraphrase).</li>
+      <li><b>It isn't an alarm.</b> The BSI says the work is "noch nicht wissenschaftlich validiert" (not yet scientifically validated, our translation), sees no acute threat, and doesn't expect the attacks as published to be practical even for attackers with very large resources.</li>
+      <li><b>Hybrids are still fine.</b> Its <a href="https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html">guideline page</a> says X25519MLKEM768, the hybrid we recommend, can be used. That page puts the new claims down to AI-generated publications, but doesn't name any.</li>
+    </ul>
+  </section>
+
+  <section id="letter" class="article-sec" aria-labelledby="letter-h">
+    <h2 id="letter-h">The cryptographers' letter</h2>
+    <p>On 11 December, cryptographers published <a href="https://cryptography-letter.ai/">"A Statement from Cryptography Researchers"</a>. It answers the limits Anthropic and OpenAI put on their models after the discoveries: since 8 December, Anthropic's rules bar using Claude to develop new ways to break widely used cryptography, and the two labs said they would stop their models helping to build new attacks.</p>
+    <p>The letter is four short paragraphs. Its request: "We call on Anthropic and OpenAI to change course by providing the cryptography community with access to state-of-the-art models under narrow safeguards against misuse." Its reasoning: "Because adversaries can use other models to look for the same vulnerabilities, restrictions that impede defenders can give attackers an advantage." It doesn't say who would qualify or how access would work. <span class="kind" data-kind="verified">verified</span></p>
+    <p>The signers include Turing Award winner Martin Hellman, AES designers Joan Daemen and Vincent Rijmen, Bruce Schneier, PGP creator Phil Zimmermann, Dan Boneh and Matthew Green. The list kept growing: Business Insider counted about 200 on 12 December, Axios more than 200 on 14 December, and Science at least 305 on 16 December. By 22 December the page itself listed more than 300 (our count).</p>
+    <ul class="rules">
+      <li><b>Henry Corrigan-Gibbs, UC Berkeley</b>, to Business Insider: "Right at that moment when we need new cryptography most urgently, they've stripped cryptographers of the tools to design those new systems." His worst case is attackers using open-source models to find flaws researchers can no longer look for.</li>
+      <li><b>Bruce Schneier</b>, to Scientific American: "Do you think if Anthropic blocks it, then the Chinese will stop doing cryptographic research on there with their models?"</li>
+      <li><b>The labs' own argument.</b> Their 5 December joint statement makes the letter's central point: it cites Shafi Goldwasser's warning that slowing legitimate research won't stop adversaries. The disagreement is over who gets to do that research. Neither lab replied to Axios, Business Insider or The Register at the time. OpenAI has since announced <a href="#openai">a pilot</a>.</li>
+    </ul>
+    <h3>What Science added, 16 December</h3>
+    <p><a href="https://www.science.org/content/article/cryptographers-sound-alarm-ai-firms-limit-access-frontier-models">Science</a> spoke to two of the letter's organisers and heard what the limits are like to work under.</p>
+    <ul class="rules">
+      <li><b>They aren't asking for everything.</b> Corrigan-Gibbs, one of the organisers: "Unfettered access to the public for the most powerful models is not something that anyone I’ve talked to in the community thinks is wise today". His complaint is that the restrictions "are quite broad and prevent this defensive use of the models to develop new cryptography."</li>
+      <li><b>Work is being lost.</b> Ran Canetti, Boston University, who signed: "I keep getting this window saying: ‘No, we don’t allow cybersecurity research,’". He says everything in the session is lost when that happens. He has emailed both labs several times and had no reply. That's his account; the article doesn't say which lab's tool it was.</li>
+      <li><b>Chris Peikert, University of Michigan,</b> the other organiser: "When attackers have these tools … defenders need them as well".</li>
+      <li><b>Steven Bellovin, Columbia University,</b> hadn't signed but would have if asked. His advice on the findings: "Publish and be damned. … You’re not going to do anyone any favors by hiding this stuff."</li>
+      <li><b>The two labs' rules differ.</b> Anthropic's are in its published usage policy. OpenAI, Science noted, "has not published a specific policy". Anthropic, OpenAI and the NSA didn't respond to Science.</li>
+    </ul>
+    <h3>What Axios added, 14 December</h3>
+    <p>All from one unnamed "person familiar with the discussions" unless noted. <span class="kind" data-kind="reported">reported</span></p>
+    <ul class="rules">
+      <li>The government's involvement delayed the labs' briefings to industry by "roughly six weeks". Some outside experts first heard on 23 November, and big tech firms were briefed at Anthropic's headquarters on 2 December.</li>
+      <li>Some banks agreed to "an accelerated four-month timeline" to finish their encryption upgrades.</li>
+      <li>From Axios's own reporting: the labs briefed House lawmakers, the NSA held classified briefings for tech and security firms, and NSA director Gen. Joshua Rudd said in a statement that foreign intelligence services are targeting the labs' models, research and staff.</li>
+      <li>Axios also says Anthropic CEO Dario Amodei put Chinese labs "about six months" behind in a "60 Minutes" interview. The interview transcript says something slightly different; see below.</li>
+      <li>Nicky Mouha of KeyCryptic: "The real responsibility here is on OpenAI and Anthropic to make their results public, but unfortunately, they don't want to do that."</li>
+    </ul>
+  </section>
+
+  <section id="openai" class="article-sec" aria-labelledby="openai-h">
+    <h2 id="openai-h">The labs' limits, and OpenAI's way in</h2>
+    <p>On 21 December, near the end of <a href="https://openai.com/index/introducing-gpt-6-2-cyber/">a post about a new security model</a>, OpenAI said it has added safeguards "across our models" against breaking widely used cryptography. Then it conceded part of the cryptographers' point: <span class="kind" data-kind="verified">verified</span></p>
+    <blockquote>"We recognize that these safeguards can also get in the way of legitimate research, including in areas of mathematics. Much of our confidence in the cryptography we rely on today comes from decades of independent exploratory research."</blockquote>
+    <p>It plans to "iteratively extend trusted access through a pilot program", called Daybreak for Cryptography. The post doesn't mention the letter, so we aren't calling this a reply. It doesn't say who will qualify, when the pilot starts, or what researchers will be allowed to do. We've found nothing similar from Anthropic.</p>
+    <p>Google has since joined them. In a post on 27 December it said it's adding safeguards to its newest Gemini models against breaking widely used encryption, and that some schemes "are not as secure as previously thought against an attacker using AI or a quantum computer", <a href="https://cyberscoop.com/google-gemini-carbon-neon-cryptography-guardrails-pqc/">CyberScoop reported</a>. <span class="kind" data-kind="reported">reported</span></p>
+  </section>
+
+  <section id="amodei" class="article-sec" aria-labelledby="amodei-h">
+    <h2 id="amodei-h">What Anthropic's CEO said on "60 Minutes"</h2>
+    <p>Ross Douthat interviewed Dario Amodei for "60 Minutes", broadcast on 13 December. We read a full transcript published by The Singju Post; Gizmodo's quotes match it apart from punctuation. <span class="kind" data-kind="verified">verified</span></p>
+    <ul class="rules">
+      <li><b>What the discovery is:</b> "This isn't something that AI has done. This is something that was already true about the math of how the world works. So the way I would describe it is our cryptography, our codes were never as secure as we thought they were." He wouldn't give details, "for obvious reasons", and said: "we've not rendered everything insecure."</li>
+      <li><b>When:</b> "Anthropic in roughly September made some discoveries about this." The New York Times had reported October.</li>
+      <li><b>How long the lead lasts:</b> "Anything we discover, 2 months later, it'll be discovered by the other frontier labs, which indeed it was. 6 to 12 months later, it will be discovered by Chinese models." That's a range, not the "about six months" Axios reported.</li>
+      <li><b>The NSA:</b> Anthropic went to the NSA and other AI companies, and "we've also been a voice that has pushed them, that has encouraged them towards public disclosure", meaning that the weaknesses exist, "Not what they are."</li>
+      <li><b>The long run:</b> "codes will be broken, but the next generation of AI models will be able to make better codes." He called that his "strong suspicion", and said "no one knows the answer to this for sure."</li>
+    </ul>
+  </section>
+
+  <section id="money" class="article-sec" aria-labelledby="money-h">
+    <h2 id="money-h">The $2 billion</h2>
+    <p>You may have read that Congress gave the NSA $2 billion because of the encryption scare. Part of that is in the text of the bill, and part isn't.</p>
+    <ul class="rules">
+      <li><b>In the text:</b> section 165 of <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm">H.R. 1520</a>, the stopgap funding bill passed by both chambers, gives the Department of Defense an extra $2,000,000,000 "for cybersecurity and artificial intelligence", to spend by 30 September 2027. The NSA is part of that department, but the bill never names it, and section 165 doesn't mention encryption. <span class="kind" data-kind="verified">verified</span></li>
+      <li><b>Only reported:</b> that the money is meant for the NSA. <a href="https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/">TechCrunch</a>, citing Politico, says lawmakers left closed-door briefings on AI and encryption "rattled" and wanted the money to help the agency "respond to AI threats". TechCrunch also gives the signing date, 12 December. We haven't been able to read Politico's article. <span class="kind" data-kind="reported">reported</span></li>
+      <li><b>One critic's view:</b> Christopher Soghoian, to TechCrunch: "NSA basically scared — they terrified Congress into giving them more money."</li>
+    </ul>
+  </section>
+
+  <section id="also" class="article-sec" aria-labelledby="also-h">
+    <h2 id="also-h">Also since our first story</h2>
+    <p class="muted-note">Pieces from before 13 December that we hadn't covered are marked with their date.</p>
+    <ul class="rules">
+      <li><b>New York, 11 December</b> (<a href="https://dps.ny.gov/system/files/documents/2026/12/Order%20Directing%20Appropriate%20Actions%20in%20Response%20to%20Developments%20in%20Cryptography.pdf">order</a>): the state's utility regulator told ten major utilities to plan their move, "targeting adoption of PQC for the most critical systems no later than March 15, 2027". <span class="kind" data-kind="verified">verified</span></li>
+      <li><b>House leaders, 22 December</b> (<a href="https://cyberscoop.com/house-leaders-press-financial-industry-on-quantum-era-encryption/">CyberScoop</a>): the heads of the Financial Services and Intelligence committees, from both parties, asked 48 finance trade groups for a "cryptographic sprint", calling the move a "no-fail mission". <span class="kind" data-kind="reported">reported</span></li>
+      <li><b>Bruce Schneier, 9 December</b> (<a href="https://www.schneier.com/blog/archives/2026/12/ais-cryptography-breakthroughs-present-a-danger-and-an-opportunity.html">essay first published in The Guardian</a>): "We don’t know the details of what the AI discovered, but there’s evidence that the NSA knew about this type of attack a decade ago. And that the attack isn’t practical enough to subvert any real-world security—yet." On the reported pause: "Pauses on cryptoanalytic research by the frontier AI companies are not a solution." He doesn't say what the evidence is. <span class="kind" data-kind="speculation">analysis</span></li>
+      <li><b>Marin Ivezic, PostQuantum.com, 5 December</b> (<a href="https://postquantum.com/post-quantum/is-p256-broken/">"Is P-256 Broken?"</a>): unnamed sources, "some of them in government", told him one US AI lab has "found a path" to breaking a public-key algorithm family and expects "to need six months or more to demonstrate it". He writes that no agency or company has confirmed it. <span class="kind" data-kind="reported">reported</span></li>
+    </ul>
+  </section>
+
+  <section id="timeline" class="article-sec" aria-labelledby="timeline-h">
+    <h2 id="timeline-h">Timeline</h2>
+    <p class="muted-note">From 13 December. <a href="../2026-12-nsa-elliptic-curve-warning/#timeline">Everything before that</a> is in our first story.</p>
+    <ol class="timeline">
+      <li><time datetime="2026-12-13">13 Dec</time> We publish <a href="../2026-12-nsa-elliptic-curve-warning/">our first story</a> and archive the live coverage.</li>
+      <li><time datetime="2026-12-13">13 Dec</time> Dario Amodei on "60 Minutes": other labs found it within about 2 months, and Chinese models will in 6 to 12 months. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-14">14 Dec</time> Axios: government involvement delayed the labs' industry briefings by about six weeks; some banks agree to a four-month upgrade timeline. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-12-14">14 Dec</time> Bernstein and Lange: the rumoured 2<sup>86</sup> machine is their 2012 design, and useless to attackers. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-16">16 Dec</time> Kaiyi Zhang's sub-exponential attack on elliptic curves is dated, a day after its release; Eike Kiltz improves it the same day. Neither beats the standard attack at 256 bits, the authors say. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-18">18 Dec</time> Germany's BSI: replace 256-bit curves with at least 384 bits, as a precaution, where post-quantum isn't possible soon. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-21">21 Dec</time> OpenAI says it plans Daybreak for Cryptography, a trusted-access pilot. <span class="kind" data-kind="verified">verified</span></li>
+      <li><time datetime="2026-12-27">27 Dec</time> Google adds codebreaking limits to its newest Gemini models. <span class="kind" data-kind="reported">reported</span></li>
+      <li><time datetime="2026-12-30">30 Dec</time> Five US agencies name the algorithms. NIST deprecates P-256 and Ed25519 and publishes new dates. <span class="kind" data-kind="verified">verified</span></li>
+    </ol>
+    <h3>What's coming</h3>
+    <ol class="timeline future">
+      <li><time datetime="2027-02-23">23 Feb 2027</time> Windows stops trusting P-256 root certificates. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-03-15">15 Mar 2027</time> Chrome, Edge, Firefox and Apple stop trusting P-256 certificate authorities. New York's target for its utilities' most critical systems. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2027-12-31">31 Dec 2027</time> Last day P-256 and Ed25519 are allowed for new use under NIST's rules. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2028-12-31">31 Dec 2028</time> Last day before RSA and P-384 are deprecated. <span class="kind" data-kind="scheduled">scheduled</span></li>
+      <li><time datetime="2032-12-31">31 Dec 2032</time> NIST's planned end for all of them. <span class="kind" data-kind="scheduled">scheduled</span></li>
+    </ol>
+  </section>
+
+  <section id="sources" class="article-sec" aria-labelledby="sources-h">
+    <h2 id="sources-h">Sources</h2>
+    <h3>Primary</h3>
+    <ul class="sources">
+      <li>ODNI, ONCD, NSA, CISA and NIST, 30 Dec 2026: "<a href="https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography">USG Follow-Up Joint Statement on Post Quantum Cryptography</a>" (read in full)</li>
+      <li>NIST, 30 Dec 2026: "<a href="https://csrc.nist.gov/news/2026/accelerating-cryptographic-algorithm-transition">Accelerating Cryptographic Algorithm Transition Timelines</a>" (read in full) and <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines">Transition Timelines</a> (read the summary and definitions, and the signature and key-establishment tables)</li>
+      <li>New York Public Service Commission, 11 Dec 2026: <a href="https://dps.ny.gov/system/files/documents/2026/12/Order%20Directing%20Appropriate%20Actions%20in%20Response%20to%20Developments%20in%20Cryptography.pdf">order to utilities on cryptography</a> (read the passages on elliptic curves and the deadline)</li>
+      <li>Daniel J. Bernstein and Tanja Lange, 14 Dec 2026: "<a href="https://projectbullrun.org/statements/20261214-cuberoot.html">Cube-root attacks</a>" (read in full)</li>
+      <li>Daniel J. Bernstein and Tanja Lange: "Non-uniform cracks in the concrete: the power of free precomputation", Asiacrypt 2013; <a href="https://eprint.iacr.org/2012/318">ePrint 2012/318</a>, <a href="https://cr.yp.to/nonuniform/nonuniform-20130914.pdf">full version</a> (read the abstract and the P-256 sections)</li>
+      <li>NSA, August 2021: "<a href="https://web.archive.org/web/20210830074805/https://media.defense.gov/2021/Aug/04/2002821837/-1/-1/1/Quantum_FAQs_20210804.PDF">Quantum Computing and Post-Quantum Cryptography FAQs</a>", archived copy (read the passage quoted)</li>
+      <li>Neal Koblitz and Alfred J. Menezes, 2015: "<a href="https://eprint.iacr.org/2015/1018">A Riddle Wrapped in an Enigma</a>", ePrint 2015/1018 (20 Oct 2015, updated 19 May 2018; read in full)</li>
+      <li>"A Statement from Cryptography Researchers", 11 Dec 2026: <a href="https://cryptography-letter.ai/">cryptography-letter.ai</a> (read in full, archived copy of 14 Dec; signers recounted on the live page, 22 Dec)</li>
+      <li>Akshima, Renas Bacho, Yu-Hsuan Huang, Eike Kiltz, Aysan Nishaburi, Samin Nooripoor, Noah Tittelbach and Emiel Wiedijk: "<a href="https://eprint.iacr.org/2026/3187">A Subexponential Time Algorithm for Elliptic Curve Discrete Logarithm</a>", ePrint 2026/3187; preprint, not peer reviewed (read the abstract, section 1.2 on results and limitations, and section 1.4 on practical impact, in <a href="https://github.com/bochum-crypto/subexponential-ecdl">version 1.0 of 2 Dec</a>; not the proofs)</li>
+      <li>Kaiyi Zhang, 16 Dec 2026: "<a href="https://hexagonmath.org/2612.02490v1">Elliptic Curve Discrete Logarithms in L[1/2] Time</a>"; preprint, not peer reviewed (read the abstract, the theorem statements in section 1, and the verification and provenance notes; not the proofs)</li>
+      <li>Eike Kiltz, 16 Dec 2026: "<a href="https://hexagonmath.org/2612.03048v1">Elliptic Curve Discrete Logarithms in L[1/2, 2] Time</a>"; preprint, not peer reviewed (read the abstract, sections 1 to 1.2 including Remark 1.3 on practical impact, and the AI disclosure; not the proofs)</li>
+      <li>BSI, 15 Dec 2026, updated 18 Dec: "<a href="https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html">Auswirkungen fortschrittlicher KI-Modelle auf Kryptografie</a>" (read in full, in German), and the <a href="https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Standards-und-Zertifizierung/Technische-Richtlinien/TR-nach-Thema-sortiert/tr02102/tr02102_node.html">TR-02102 page</a> (read the new application notes)</li>
+      <li>OpenAI, 21 Dec 2026: "<a href="https://openai.com/index/introducing-gpt-6-2-cyber/">Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak</a>" (read in full)</li>
+      <li>US Congress: <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm">H.R. 1520, enrolled bill</a> (read section 165; searched the rest for the NSA)</li>
+      <li>Mozilla: "<a href="https://groups.google.com/a/mozilla.org/g/dev-security-policy/c/Hz2eddjL68c">Mozilla’s PQ Transition and Intent to Distrust P-256 CA Certificates for TLS in Firefox on March 15, 2027</a>" (read in full); Apple: <a href="https://raw.githubusercontent.com/apple/apple-root-program/main/policy.md">Root Program policy</a> (read section 1.7.1)</li>
+    </ul>
+    <h3>Reporting</h3>
+    <ul class="sources">
+      <li>On the 30 December briefing: <a href="https://www.nextgov.com/cybersecurity/2026/12/us-officials-detail-cryptography-most-risk-recent-ai-labs-discoveries/418028/">Nextgov/FCW</a>, <a href="https://www.cbsnews.com/news/nsa-upgraded-encryption-ai-attacks/">CBS News</a>, <a href="https://cyberscoop.com/federal-agencies-warn-mitigate-encryption-algorithms-post-quantum-immediately/">CyberScoop</a> and <a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades">The Record</a> (all read in full)</li>
+      <li>CyberScoop on <a href="https://cyberscoop.com/google-gemini-carbon-neon-cryptography-guardrails-pqc/">Google's Gemini limits</a> and <a href="https://cyberscoop.com/house-leaders-press-financial-industry-on-quantum-era-encryption/">the House letter</a> (both read in full; we haven't read Google's post or the letter)</li>
+      <li>Axios, 14 Dec 2026: "<a href="https://www.axios.com/2026/12/14/cryptographers-open-letter-openai-anthropic">Cryptographers blast OpenAI, Anthropic over NSA encryption secrecy</a>" (read in full)</li>
+      <li>Business Insider, 12 Dec 2026: "<a href="https://www.businessinsider.com/anthropic-cryptography-research-ban-open-letter-academics-encryption-cybersecurity-2026-12">Over 200 academics and industry leaders slam Anthropic's cryptography research limits</a>" (read in full)</li>
+      <li>Scientific American: "<a href="https://www.scientificamerican.com/article/scientists-call-out-anthropic-openai-saying-preventing-ai-from-codebreaking-is-riskier-in-the-long-term/">Scientists call out Anthropic, OpenAI, saying preventing AI from code breaking is riskier in the long term</a>" (read in full)</li>
+      <li>Science, 16 Dec 2026: "<a href="https://www.science.org/content/article/cryptographers-sound-alarm-ai-firms-limit-access-frontier-models">Cryptographers sound alarm as AI firms limit access to frontier models</a>" (read in full)</li>
+      <li>The Register, 11 Dec 2026: "<a href="https://www.theregister.com/ai-and-ml/2026/12/11/crypto-wizards-beg-openai-and-anthropic-for-access-to-latest-super-models/5316228">Crypto-wizards beg OpenAI and Anthropic for access to latest super-models</a>" (read in full)</li>
+      <li>Gizmodo, 14 Dec 2026: "<a href="https://gizmodo.com/dario-amodei-says-ai-didnt-break-encryption-it-was-already-broken-2000852413">Dario Amodei says AI didn't break encryption, it was already broken</a>" (read in full)</li>
+      <li>CBS News, 13 Dec 2026: "<a href="https://www.cbsnews.com/news/9-takeaways-anthropic-ceo-dario-amodeis-60-minutes-interview">9 takeaways from Anthropic CEO Dario Amodei's 60 Minutes interview</a>" (read in full)</li>
+      <li>TechCrunch, 22 Dec 2026: "<a href="https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/">Are we in the middle of the next crypto war?</a>" (read in full)</li>
+    </ul>
+    <h3>Transcript</h3>
+    <ul class="sources">
+      <li>The Singju Post: "<a href="https://singjupost.com/transcript-dario-amodei-interview-with-ross-douthat-on-60-minutes/">Transcript: Dario Amodei Interview with Ross Douthat on 60 Minutes</a>" (third-party transcript; read the cryptography and China passages in full)</li>
+    </ul>
+    <h3>Analysis</h3>
+    <ul class="sources">
+      <li>Bruce Schneier, 9 Dec 2026: "<a href="https://www.schneier.com/blog/archives/2026/12/ais-cryptography-breakthroughs-present-a-danger-and-an-opportunity.html">AI’s Cryptography Breakthroughs Present a Danger—and an Opportunity</a>" (read in full)</li>
+      <li>Marin Ivezic, PostQuantum.com, 5 Dec 2026 (updated 6 Dec): "<a href="https://postquantum.com/post-quantum/is-p256-broken/">What I’m Hearing About a Possible P-256 Break, and Why I’d Migrate Fast and With Discipline</a>" (read in full)</li>
+      <li>Scott Aaronson, 16 Dec 2026: "<a href="https://scottaaronson.blog/?p=10496">Kaiyi Zhang’s (and GPT’s) advance on elliptic curve discrete log</a>" (read the post in full, not all the comments)</li>
+      <li>Kaiyi Zhang: "<a href="https://www.kaiyizhang.com/articles/discrete-logarithms.html">Some Progress on the Discrete Logarithm Problem</a>" (taken down by its author; read only the notice)</li>
+    </ul>
+  </section>
+
+  <section class="article-sec related" aria-labelledby="related-h">
+    <h2 id="related-h" class="hub-h2">Go deeper</h2>
+    <ul class="related-list">
+      <li><a href="../2026-12-nsa-elliptic-curve-warning/">The NSA's elliptic-curve warning: what we know, and what we don't</a>: our first story, with the full list of what to do and an SSH key checker.</li>
+      <li><a href="../../talks/elliptic-curves/">Elliptic Curves, Properly</a>: what P-256 is, and why the square root matters.</li>
+      <li><a href="../../talks/post-quantum-migration/">Post-Quantum Migration</a>: hybrids and crypto-agility, in order.</li>
+      <li><a href="../">All news</a> · <a href="../../">The hub</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="hub-foot">
+  <div class="hub-wrap">
+    <p>Made by <a href="https://github.com/zevaryx">zevaryx</a>. Everything here is checked against the sources listed, as of 31 December 2026. Corrections welcome in <a href="https://github.com/zevaryx/cybersec-hub/discussions">GitHub Discussions</a>.</p>
+    <p><a href="../../feed.xml">RSS feed</a> · Fonts: Chakra Petch and JetBrains Mono (SIL Open Font License).</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+<script src="../article-nav.js?v=2026-12-22"></script>
+</body>
+</html>

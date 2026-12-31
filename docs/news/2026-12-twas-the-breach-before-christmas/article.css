@@ -1,0 +1,50 @@
+/* article.css: page styles for the December 2026 round-up article. Loaded after hub.css; everything is scoped to .article-page. */
+
+/* who each story is for */
+.article-page .story-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: -6px 0 14px; }
+.article-page .story-tags .tag { font-size: .7rem; }
+.article-page .short-box .tag { font-size: .7rem; }
+
+/* part labels in the table of contents and above each part */
+.article-page .toc .part { color: var(--muted); font: 600 .78rem var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.article-page .part-label { margin: clamp(40px, 6vw, 64px) 0 0; font: 700 .78rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--pink); }
+.article-page .part-label + .article-sec { margin-top: 10px; }
+
+/* the "Go deeper" line at the end of a story */
+.article-page .deeper { color: var(--muted); font-size: .95rem; }
+.article-page .deeper b { color: var(--fg); }
+
+/* the hash-it-yourself box in the banks story */
+.article-page .try-box { margin: 18px 0; max-width: 34em; }
+.article-page .try-box > p { margin: 0 0 8px; color: var(--muted); font-size: .95rem; }
+.article-page .try-box .hero-term { font-size: .95rem; padding: 16px 18px; }
+.article-page .try-box .prompt { gap: 0 4px; }
+.article-page .try-box #ssn-in { max-width: 100%; min-width: 4ch; }
+.article-page .try-box #ssn-in:focus-visible { border-bottom: 2px solid var(--yellow); }
+
+/* small stat row inside a story */
+.article-page .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+.article-page .stat-row li { padding: 10px 12px; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--cyan); color: var(--muted); font-size: .9rem; min-width: 0; }
+.article-page .stat-row b { display: block; font: 700 1.25rem/1.2 var(--mono); color: var(--cyan); margin-bottom: 4px; }
+
+.article-page code { overflow-wrap: anywhere; }
+
+/* the hash box's crack button and timing line */
+.article-page .try-box .try-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.article-page .try-box .hashout b { color: var(--cyan); font-weight: 600; }
+
+/* animated title, matching the deck's title slide (shared .glitch from deck.css, sized for the article heading) */
+.article-page .article-title .glitch { font-size: 1em; line-height: 1.1; letter-spacing: inherit; text-transform: none; text-shadow: inherit; display: inline-block; }
+
+/* the deck's fairy lights under the title. One bulb keeps flickering: it's the one somebody forgot to patch. */
+.article-page .title-lit { width: fit-content; max-width: 100%; }   /* shrink to the title, so the lights span exactly its width */
+.article-page .lights { display: flex; justify-content: space-between; gap: 8px; margin: 2px 0 14px; padding: 0; position: relative; }
+.article-page .lights::before { content: ""; position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: var(--line); }
+.article-page .lights i { position: relative; width: 10px; height: 14px; margin-top: 3px; border-radius: 50% 50% 45% 45%; background: var(--c, var(--cyan)); box-shadow: 0 0 10px var(--c, var(--cyan)); animation: glow 2.4s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -.3s); }
+.article-page .lights i:nth-child(4n+1) { --c: var(--pink); } .article-page .lights i:nth-child(4n+2) { --c: var(--cyan); }
+.article-page .lights i:nth-child(4n+3) { --c: var(--yellow); } .article-page .lights i:nth-child(4n) { --c: #7cff6b; }
+.article-page .lights i.unpatched { animation: flicker 3.2s steps(1, end) infinite; }
+@keyframes glow { from { opacity: .55; } to { opacity: 1; } }
+@keyframes flicker { 0%, 46%, 52%, 58%, 100% { opacity: 1; } 48%, 55% { opacity: .1; box-shadow: none; } }
+@media (prefers-reduced-motion: reduce) { .article-page .lights i, .article-page .lights i.unpatched { animation: none; } }
+@media print { .article-page .lights i { animation: none; } }

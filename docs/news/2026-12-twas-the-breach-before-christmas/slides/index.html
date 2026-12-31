@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber in the News: 'Twas the Breach Before Christmas</title>
+<meta name="description" content="Cyber in the News, December 2026: the NSA says move to post-quantum now, NemesIIS takes over IIS servers, HashiCorp's and TeamCity's build systems, DoorDash's 273.9 million addresses, Woolworths, Avant, banks sending Social Security numbers to Reddit and X, the 'all of Portugal' claim, fake Roblox tools, unemployment portals and myColorado offline, the FBI's undone patch, the State Department's payment system, and AI agents running intrusions. A talk by zevaryx.">
+<meta name="theme-color" content="#07060f">
+<link rel="canonical" href="https://zevaryx.github.io/cybersec-hub/news/2026-12-twas-the-breach-before-christmas/slides/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="zevaryx · cybersec hub">
+<meta property="og:title" content="Cyber in the News: 'Twas the Breach Before Christmas">
+<meta property="og:description" content="December 2026's security news, explained: what broke, the idea behind it, and what you should actually do.">
+<meta property="og:url" content="https://zevaryx.github.io/cybersec-hub/news/2026-12-twas-the-breach-before-christmas/slides/">
+<meta property="og:image" content="https://zevaryx.github.io/cybersec-hub/news/2026-12-twas-the-breach-before-christmas/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The title slide: 'Twas the Breach Before Christmas in neon, under a string of fairy lights, beside a terminal hashing a made-up Social Security number.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060f'/%3E%3Crect x='5' y='7' width='22' height='18' fill='none' stroke='%2300f0ff' stroke-width='2.5'/%3E%3Cpath d='M9 13h14M9 18h9' stroke='%23ff2e88' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preload" href="../../../shared/fonts/chakra-petch-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../shared/fonts/jetbrains-mono-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../shared/deck.css">
+<link rel="stylesheet" href="talk.css">
+<!-- Talk settings for the shared slide engine (shared/deck.js). -->
+<script type="application/json" id="deck-config">
+{ "id": "news-2026-12-twas-the-breach-before-christmas", "title": "Cyber in the News: 'Twas the Breach Before Christmas", "footer": "NEWS · DEC 2026", "subtitle": "CYBER IN THE NEWS · DECEMBER 2026",
+  "parts": [{ "name": "The keys to everything", "minutes": 33 }, { "name": "Your data, everywhere", "minutes": 19 },
+            { "name": "Knocked offline", "minutes": 24 }, { "name": "Machines in the attack chain", "minutes": 7 },
+            { "name": "Wrap-up", "minutes": 6 }] }
+</script>
+<script>
+  /* pick the layout before first paint: slides on a big screen, scrolling on a phone */
+  (function () {
+    var m = null;
+    try { m = localStorage.getItem("deck-mode"); } catch (e) {}
+    var v = /[?&]view=(slides|scroll)/.exec(location.search);
+    if (v) m = v[1];
+    if (location.search.indexOf("presenter") >= 0) m = "presenter";
+    if (!m) m = innerWidth >= 900 && innerHeight >= 500 ? "slides" : "scroll";
+    document.documentElement.className = "mode-" + m;
+  })();
+</script>
+</head>
+<body>
+
+<nav class="scroll-nav" aria-label="Parts of the talk">
+  <a href="../../" class="brand hub-back" title="All episodes">‹ NEWS</a>
+  <a href="#title" class="brand">'TWAS THE BREACH <span>BEFORE CHRISTMAS</span></a>
+  <div class="scroll-parts">
+    <a href="#nsa-ecc" data-part="1"><b>01</b>Keys</a>
+    <a href="#doordash" data-part="2"><b>02</b>Your data</a>
+    <a href="#unemployment" data-part="3"><b>03</b>Offline</a>
+    <a href="#ai-agents" data-part="4"><b>04</b>Machines</a>
+    <a href="#what-to-do" data-part="5"><b>05</b>Wrap-up</a>
+  </div>
+  <button type="button" class="btn btn-ghost btn-sm to-slides" data-mode="slides">Slides view</button>
+</nav>
+
+<main class="deck">
+<div class="stage" id="stage">
+
+
+<!-- ======================================================================= INTRO -->
+<section class="slide slide-title" id="title" data-part="0" data-num="01">
+  <div class="slide-body title-grid">
+    <div class="title-copy">
+      <p class="eyebrow">// CYBER IN THE NEWS · DECEMBER 2026 · FOR EVERY TRACK</p>
+      <h1><span class="big">'Twas the <span class="glitch" data-text="Breach">Breach</span></span> <span>Before Christmas</span></h1>
+      <p class="lights" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i class="unpatched" style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></p>
+      <p class="lede">The US names the cryptography to replace. One request takes over a Windows web server. Build robots turn on their owners. Banks hand your Social Security number to ad trackers, "hashed". December's damage came from secrets that were easier to reach than anyone thought.</p>
+      <p class="keys-hint"><kbd>→</kbd> next <kbd>N</kbd> notes <kbd>P</kbd> presenter <kbd>O</kbd> overview <kbd>F</kbd> full screen</p>
+      <div class="follow"><img src="qr.svg" alt="QR code linking to this month's round-up at zevaryx.github.io/cybersec-hub" width="96" height="96"><p>Follow along on your phone:<br><a href="https://zevaryx.github.io/cybersec-hub/news/2026-12-twas-the-breach-before-christmas/">zevaryx.github.io/cybersec-hub</a><br><span class="credit">Made by <a href="https://github.com/zevaryx">zevaryx</a></span></p></div>
+    </div>
+    <div class="frame hero-term">
+      <div class="term-bar"><span>ad tracker</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <label class="prompt" for="t-in">$ hash --ssn&nbsp;<input id="t-in" value="123-45-6789" spellcheck="false" autocomplete="off" inputmode="numeric" maxlength="11" aria-describedby="t-note"></label>
+      <output class="hashout" id="t-out" for="t-in" aria-live="polite"></output>
+      <div class="try-actions"><button type="button" class="btn btn-sm" id="t-crack">Work it back out</button></div>
+      <p class="comment" id="t-note" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="notes"><p class="time">~1 min</p><ul><li><b class="say">Say</b><span>December's round-up: thirty-seven stories in about ninety minutes. The thread running through them is secrets: a server's machine key, a CI runner's environment, a vendor's login, a hashed number, a scan of your passport. Every story slide lists its sources at the bottom, and says when something is reported rather than confirmed.</span></li><li><b class="show">Show</b><span>The ad tracker box: type a made-up nine-digit number, then "Work it back out". That's the banks story in Part 2; it runs entirely in the browser. Ask people not to type their real number.</span></li><li><b class="tip">Eggs</b><span>Type 078-05-1120 (the 1938 Woolworth wallet card) or 219-09-9999 (the SSA's own 1940 pamphlet). Never-issued numbers (starting 000, 666 or 9) get a joke. One fairy light keeps flickering: it's the unpatched one. The browser console has a rhyme.</span></li><li><b class="next">Next</b><span>"Here's the plan."</span></li></ul></div>
+</section>
+
+<section class="slide" id="roadmap" data-part="0" data-num="02">
+  <header class="slide-head"><p class="eyebrow">// THE PLAN</p><h2>Thirty-seven stories, five parts</h2></header>
+  <div class="slide-body">
+    <ol class="roadmap roadmap-5">
+      <li><a href="#nsa-ecc"><small>PART 1 · 33 MIN</small><b>The keys to everything</b></a><span>The US names the algorithms</span><span>NemesIIS, and Trend Micro</span><span>HashiCorp, GitHub and Redis</span><span>TeamCity, Ivanti and Citrix</span><span>PAN-OS, FortiManager and PaperCut</span><span>Cisco, iPhone and hacking kits</span></li>
+      <li><a href="#doordash"><small>PART 2 · 19 MIN</small><b>Your data, everywhere</b></a><span>DoorDash: 273.9M addresses</span><span>Woolworths</span><span>Avant and Guitar Center</span><span>Banks, trackers and SSNs</span><span>HMRC: 8.5M people</span><span>"All of Portugal" for sale?</span><span>Fake Roblox tools</span></li>
+      <li><a href="#unemployment"><small>PART 3 · 24 MIN</small><b>Knocked offline</b></a><span>Unemployment and health-insurance sites</span><span>State payrolls and myColorado</span><span>The FBI, DOJ and 80 agencies</span><span>Cyber Command, State and the Postal Service</span><span>LG Energy Solution and Allstate</span></li>
+      <li><a href="#ai-agents"><small>PART 4 · 7 MIN</small><b>Machines in the attack chain</b></a><span>Three AI-run intrusions, and what stopped them</span><span>Gemini code, stolen</span></li>
+      <li><a href="#what-to-do"><small>PART 5 · 6 MIN</small><b>Wrap-up</b></a><span>What should you do?</span><span>Questions</span></li>
+    </ol>
+    <p class="callout"><b>WHO IT'S FOR</b> Every story is tagged: <span class="tag tag-c">General</span> <span class="tag tag-y">Developer</span> <span class="tag tag-ok">Security</span></p>
+  </div>
+  <div class="notes"><p class="time">~1 min</p><ul><li><b class="say">Say</b><span>First the keys: cryptography, servers and build systems that everything else trusts. Then your data, which turned up everywhere from Reddit to a cybercrime forum. Then government services, and some companies, that went offline. Then AI agents doing the attacking, and what actually stopped them. Ending on what to do.</span></li><li><b class="tip">Check</b><span>Timing (31 December): about 91 minutes (2 intro, 33, 19, 24, 7, 6). If you need time back, Trend Micro, the Postal Service, Allstate, Portugal and the State Department can each drop to one sentence, TeamCity can merge into the HashiCorp slide's "Do" line, and Cyber Command can merge into the DOJ slide.</span></li><li><b class="next">Next</b><span>"Starting with the maths under the internet."</span></li></ul></div>
+</section>
+
+<!-- ======================================================================= PART 1 -->
+<section class="slide" id="nsa-ecc" data-part="1" data-num="03">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 01 · <span class="tag tag-c">General</span> <span class="tag tag-y">Developer</span> <span class="tag tag-ok">Security</span></p><h2>The US names the algorithms, P-256 included</h2></header>
+  <div class="slide-body stack">
+    <div class="stats stats-4">
+      <div class="stat"><b>2 Dec</b><span>NSA: "immediately accelerate" the move to post-quantum</span></div>
+      <div class="stat"><b>5 Dec</b><span>OpenAI and Anthropic confirm their models found the weaknesses</span></div>
+      <div class="stat"><b>30 Dec</b><span>Five agencies name what to replace; NIST deprecates P-256 and Ed25519</span></div>
+      <div class="stat"><b>End of 2027</b><span>new use of those curves stops, eight years earlier than planned</span></div>
+    </div>
+    <div class="cols-2">
+      <ul class="rules">
+        <li><b>"Mitigated immediately":</b> DSA, outdated Diffie-Hellman groups, pairing-based cryptography. <b>Quickly:</b> elliptic curves other than P-384 and P-521.</li>
+        <li>The labs: the weaknesses "are in the underlying mathematics and have always existed", and "do not affect NIST's post-quantum standards".</li>
+        <li><b>Not an emergency:</b> "Our assessment has not changed," say the agencies: not "an immediate and widespread threat". The attacks are still secret, and there's no practical public one on P-256.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> public-key maths has always been a bet that some problems stay hard. Post-quantum algorithms are a different bet, already standardised and already shipping.</li>
+        <li><b>Do:</b> keep your browser, phone and OS updated; they already use hybrid post-quantum key exchange. Keep your passkeys. Running systems? Retire DSA, turn on <code>X25519MLKEM768</code>, and plan the rest for 2027.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="../../2026-12-nist-names-the-algorithms/">Our follow-up</a> and <a href="../../2026-12-nsa-elliptic-curve-warning/">first story</a>, with all primary sources · <a href="https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography" target="_blank" rel="noopener">Joint statement</a> and <a href="https://csrc.nist.gov/projects/crypto-transitions/timelines" target="_blank" rel="noopener">NIST's timelines</a> (30 Dec) · OpenAI and Anthropic (5 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>Allies agreed on the urgency, not the panic: Australia "supports the US advisory position" and India's CERT-In rated it critical; the UK, Germany, France, the European Commission, Singapore and New Zealand kept their existing deadlines. In early December the New York Times' unnamed sources put an attack's cost at "hundreds of millions to billions of dollars", without saying whether per key or once.</span></li><li><b class="say">Say</b><span>Deprecated isn't broken: NIST means still usable, at your own risk. RSA isn't on the list, but NIST deprecates it, with P-384, after 2028. X25519 isn't named; it fits the description, and that's our reading. The hybrid browsers use is fine.</span></li><li><b class="tip">Check</b><span>NIST and CISA said more guidance would follow within days of 30 December. NIST updates its timelines page, so re-read it before presenting.</span></li><li><b class="next">Next</b><span>"From the maths to a single request."</span></li></ul></div>
+</section>
+
+<section class="slide" id="nemesiis" data-part="1" data-num="04">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 02 · <span class="tag tag-ok">Security</span> <span class="tag tag-y">Developer</span></p><h2>NemesIIS: one request, one server</h2></header>
+  <div class="slide-body stack">
+    <div class="stats stats-4">
+      <div class="stat"><b>9.8</b><span>CVSS for CVE-2026-142748 in classic ASP.NET: no password, default install</span></div>
+      <div class="stat"><b>8 Dec</b><span>Microsoft's fix; exploited by the next morning</span></div>
+      <div class="stat"><b>3,000+</b><span>servers hit by 10 December, by Huntress's count alone</span></div>
+      <div class="stat"><b>12 Dec</b><span>CISA's deadline for federal agencies</span></div>
+    </div>
+    <div class="cols-2">
+      <ul class="rules">
+        <li>Attackers moved fast past testing: ransomware, a self-spreading worm (ESET), Cobalt Strike (Rapid7), and theft of the server's ASP.NET machine key (Rapid7 and Huntress), which lets them forge their way back in after a patch.</li>
+        <li><b>Two catches:</b> the fix is a separate .NET Framework update, not the monthly Windows update, and it only works after a restart. Windows Server 2012 and 2012 R2 have no fix listed.</li>
+        <li>Found by a researcher "assisted by OpenAI's Daybreak models". Kevin Beaumont: "You do not need to buy AI tooling to spot this, nor fight AI with AI."</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> a patch closes the hole; it doesn't evict whoever already came through it. When the server's own keys are stolen, patching is step one of several.</li>
+        <li><b>Do:</b> if you run IIS (including Exchange, WSUS or Remote Desktop Web Access), install the December .NET Framework update and the 10 December Windows update (CVE-2026-105519), restart, then check for compromise. If you find it, rotate every secret the site could read and regenerate the machine key.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="../../2026-12-nemesiis/">Our full story: patches, indicators, hunting queries and two PowerShell checkers</a> · Microsoft advisory CVE-2026-142748 · CISA KEV · Huntress, Bitdefender, Rapid7, Field Effect</p>
+  </div>
+  <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>If anyone in the room runs Windows web servers, this is the one slide to act on today. The full story has Test-NemesIIS.ps1, which checks the patch and looks for the published indicators.</span></li><li><b class="show">Show</b><span>Optional: open the live coverage page's "Seen first-hand" section; we've seen API-key hunting on exploited servers ourselves (unattributed).</span></li><li><b class="tip">Check</b><span>Recheck the server count, Microsoft's "exploited" flag (it changed to Yes on 10 December) and whether Server 2012 R2 has a fix before presenting. As of 31 December Microsoft's table still lists nothing older than Server 2016. Until 23 December an error kept the updates from being offered to Hyper-V systems. Ransomware is confirmed: Huntress saw it in a limited number of incidents, and CISA marks the flaw as used in ransomware campaigns. Microsoft confirmed the worm on 15 December.</span></li><li><b class="next">Next</b><span>"One of those servers belonged to a security company."</span></li></ul></div>
+</section>
+
+<section class="slide" id="trendmicro" data-part="1" data-num="05">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 03 · <span class="tag tag-ok">Security</span></p><h2>Trend Micro: a security company, caught by NemesIIS</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>15 December: Trend Micro said NemesIIS reached "a specific resource server for Japan", found while it was patching.</li>
+        <li>Taken: partner-portal names, company names, emails, usernames and portal passwords. Passwords reset; no logins seen with them.</li>
+        <li>It had found more than 50,000 possibly affected assets across the group. No count of people, or how passwords were stored.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> one forgotten server is enough, even at a company whose business is finding them.</li>
+        <li><b>Do (partners):</b> change that password anywhere you reused it, and distrust account emails "from Trend Micro".</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/" target="_blank" rel="noopener">BleepingComputer</a> · quoting Trend Micro's notice (15 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~1 min</p><ul><li><b class="say">Say</b><span>Not a dig at Trend Micro: they found it while patching, and said so. The point is scale: 50,000 assets to check, and one was enough.</span></li><li><b class="tip">Check</b><span>Recheck for a count of affected partners, or how the passwords were stored.</span></li><li><b class="next">Next</b><span>"Next, the machines that build software."</span></li></ul></div>
+</section>
+
+<section class="slide" id="hashicorp" data-part="1" data-num="06">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 04 · SUPPLY CHAIN · <span class="tag tag-y">Developer</span> <span class="tag tag-ok">Security</span></p><h2>HashiCorp: the build robots turned</h2></header>
+  <div class="slide-body stack">
+    <div class="stats stats-3">
+      <div class="stat"><b>5 Dec</b><span>a HashiCorp automation account opens routine-looking pull requests across its repositories</span></div>
+      <div class="stat"><b>8 Dec</b><span>HashiCorp: no evidence its Signore signing key was "compromised or exfiltrated"</span></div>
+      <div class="stat"><b>9–14 Dec</b><span>HCP Terraform suspended, then restored on the 14th</span></div>
+    </div>
+    <div class="cols-2">
+      <ul class="rules">
+        <li>Per the RoseSecurity reconstruction, the code sent each CI runner's environment variables to an outside service, through an Actions step and through Go <code>init()</code> functions, which run as soon as a package loads.</li>
+        <li>A workflow called "docs-link-check" checked no links: on a self-hosted runner it asked GitHub for an identity token and tried to log in to HashiCorp's internal Vault with it.</li>
+        <li>Aikido and SafeDep: secrets left four repos, and signing credentials went into artifacts in a fifth. HashiCorp, 17 December: no evidence that keys, releases or HCP Terraform itself were compromised. Both can be true.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> a CI pipeline is a machine that holds secrets and runs whatever code it's given. A change to a workflow, or to code that runs on import, is a change to that machine.</li>
+        <li><b>Do (HashiCorp users):</b> check logs for its indicators, pin providers with the dependency lock file, use official channels, pause automatic upgrades. <b>Everyone with CI:</b> keep untrusted work off self-hosted runners; give <code>id-token: write</code> only to jobs that need it; make cloud and Vault roles trust specific repos, branches and workflows.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844" target="_blank" rel="noopener">HashiCorp, HCSEC-2026-64</a> (7–17 Dec) · <a href="https://rosesecurity.dev/2026/12/07/hiding-in-plain-sight.html" target="_blank" rel="noopener">RoseSecurity: Hiding in Plain Sight</a> (7 Dec) · <a href="https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk" target="_blank" rel="noopener">Aikido</a> · <a href="https://safedep.io/blog/hashicorp-ci-bot-secret-theft" target="_blank" rel="noopener">SafeDep</a> · <a href="https://status.hashicorp.com/" target="_blank" rel="noopener">HashiCorp status</a> (14 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~4 min</p><ul><li><b class="say">Say</b><span>One pull request was titled "ci: probe acceptance matrix". It looked like housekeeping. On 17 December HashiCorp said there were two overlapping problems: the CI attack, which exposed internal automation credentials, and "potential malicious use of customer API tokens" at a small subset of customers, whom it told directly. It found no evidence that customer data was accessed through a compromise of HCP Terraform itself. Still unknown as of 31 December: how the automation accounts were taken over, who did it, how attackers got the tokens, and how many customers were affected. HCP Terraform came back on the evening of 14 December with auto-apply switched off everywhere, after HashiCorp rotated credentials, rebuilt the service and removed "all bots from the HashiCorp GitHub organization". Self-managed products aren't affected, HashiCorp says.</span></li><li><b class="tip">Check</b><span>Before presenting: recheck HCSEC-2026-64 and the status page for later updates.</span></li><li><b class="next">Next</b><span>"And GitHub's own workflows."</span></li></ul></div>
+</section>
+
+<section class="slide" id="github" data-part="1" data-num="07">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 05 · <span class="tag tag-y">Developer</span> <span class="tag tag-ok">Security</span></p><h2>GitHub: one editor extension, 4,300 repositories</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>In May: a GitHub CLI token stolen from an employee's laptop through a poisoned Nx Console extension for VS Code.</li>
+        <li>10 December update: the attacker copied "approximately 4,300 internal repositories" and "ran unauthorized GitHub Actions workflows in 11 internal repositories to extract the secrets available to those workflows".</li>
+        <li>GitHub: "No data hosted within customer enterprises, organizations, or repositories was impacted."</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> a workflow can read every secret you hand it, and an editor extension runs with all your access.</li>
+        <li><b>Do:</b> scope secrets to protected environments with reviewers; prefer short-lived OIDC tokens; require review for <code>.github/workflows</code>; keep extensions to a short list.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/" target="_blank" rel="noopener">BleepingComputer</a> · quoting GitHub's CISO</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Same lesson as HashiCorp, from the other side: CI workflows are a secrets vending machine. The TeamPCP gang offered "~4,000 repos of private code" a day before GitHub disclosed; GitHub hasn't attributed it.</span></li><li><b class="tip">Check</b><span>Recheck GitHub's own post for anything new about customer impact.</span></li><li><b class="next">Next</b><span>"Redis next: the same trick, and what stopped part of it."</span></li></ul></div>
+</section>
+
+<section class="slide" id="redis" data-part="1" data-num="08">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 06 · <span class="tag tag-y">Developer</span> <span class="tag tag-ok">Security</span></p><h2>Redis: stolen tokens, and a signing key replaced</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>13 and 14 December: an attacker read stored credentials, then used stolen GitHub tokens to add malicious workflows to Redis's repositories.</li>
+        <li>In internal repositories they ran and exposed credentials. In the public module repositories they never did: "GitHub held them for approval and none were approved." Also taken: backups of 26 entry-level customer databases.</li>
+        <li>After a full review: "The attacker did not modify, replace, or publish any Redis software." Signing keys replaced anyway.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> an approval step stopped part of this attack.</li>
+        <li><b>Do:</b> on <code>packages.redis.io</code>, swap the old signing key for the new one before your next update. On your own repositories, require approval before workflows run, and keep signing keys out of CI.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener">Redis's incident report</a> (to 22 Dec) · <a href="https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/" target="_blank" rel="noopener">BleepingComputer</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Third CI story in a row, and the most hopeful: a boring approval setting did its job. Redis now signs with a cloud key service, so its build system never sees the key.</span></li><li><b class="tip">Check</b><span>Early press advice was to pin versions from before 14 December. Redis finished its review on 17 December and says there is no need. Recheck its report for updates.</span></li><li><b class="next">Next</b><span>"The same week, another build system."</span></li></ul></div>
+</section>
+
+<section class="slide" id="teamcity" data-part="1" data-num="09">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 07 · <span class="tag tag-y">Developer</span> <span class="tag tag-ok">Security</span></p><h2>TeamCity: anyone can be a build agent</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>CVE-2026-136858 (CVSS 9.1), fixed in TeamCity On-Premises on 2 December. Anyone who can reach the server can impersonate an existing build agent, with no account.</li>
+        <li>JetBrains: "An attacker could intercept builds, access build secrets, and tamper with build results and artifacts." Agent IDs usually start at 1, so guessing one is no obstacle.</li>
+        <li>The next day, watchTowr was "already observing attempted in-the-wild exploitation". On 10 December CISA listed it as exploited. TeamCity Cloud is already fixed.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> the build server decides what code ships. Whoever can pretend to be part of it can change what you ship.</li>
+        <li><b>Do:</b> update to 2026.1.7, 2026.2.3 or 2026.3, or install the security patch plugin (2021.2 and later, no restart). Allow <code>/app/agents</code> only from your agents' addresses. Then check <code>teamcity-server.log</code> for agent registrations with a different token; if you find one, rotate those builds' secrets and distrust their artifacts.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/" target="_blank" rel="noopener">JetBrains advisory</a> (2 Dec) · <a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener">BleepingComputer, quoting watchTowr</a> (4 Dec) · <a href="https://research.checkpoint.com/2026/7th-december-threat-intelligence-report/" target="_blank" rel="noopener">Check Point weekly report</a> (7 Dec) · <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a> (10 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Two build-system stories in one week. Same lesson from two directions: HashiCorp's attackers came in through code changes, TeamCity's through the front door.</span></li><li><b class="tip">Check</b><span>CISA listed it as exploited on 10 December (due 13 December); JetBrains wasn't aware of exploitation when it published, and no victim has been named. Recheck for confirmed compromises before presenting.</span></li><li><b class="next">Next</b><span>"Next, a help desk that held everyone's keys."</span></li></ul></div>
+</section>
+
+<section class="slide" id="ivanti" data-part="1" data-num="10">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 08 · <span class="tag tag-ok">Security</span></p><h2>Ivanti: the help desk that held everyone's keys</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>Ivanti's ITSM cloud runs customers' help desks. Suspicious activity from 17 December; the whole service suspended on 21 December, with no return date.</li>
+        <li>A database of credentials customers had shared was accessed. They "should be considered compromised and should be rotated", for all commercial ITSM customers.</li>
+        <li>Ivanti has reports "from hundreds of customers" of attempts to use them. Microsoft (Storm-3429): mailbox searches and lasting access. AI tools including ARTEX; no evidence of a zero-day.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> every service you connect holds a key to you. The attacker signs in as the integration.</li>
+        <li><b>Do (IT):</b> rotate everything Ivanti ITSM held, email and identity first; block its service principals; review sign-ins since 17 December. Everyone: remove connected apps nobody uses.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html" target="_blank" rel="noopener">The Hacker News</a> · <a href="https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3429/" target="_blank" rel="noopener">CyberScoop</a> · <a href="https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/" target="_blank" rel="noopener">BleepingComputer</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Ivanti says only "a handful of customers" may have had data affected inside its service. The bigger problem is outside it, in the customers' own mailboxes.</span></li><li><b class="tip">Check</b><span>Ivanti's own notice needs a login; the quotes come through the press. Recheck whether the service is back and how many customers were affected.</span></li><li><b class="next">Next</b><span>"Same lesson, on Christmas Eve."</span></li></ul></div>
+</section>
+
+<section class="slide" id="citrix" data-part="1" data-num="11">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 09 · <span class="tag tag-ok">Security</span></p><h2>Citrix: the keys to every staff phone</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>24 December: an attacker copied customer data from Citrix's cloud for managing staff phones and laptops.</li>
+        <li>The way in: a known flaw in Apache Axis 1.4, an unmaintained component from 2006. CISA had listed it as exploited five weeks earlier.</li>
+        <li>Citrix treats "every credential and key" stored for affected customers as exposed. No customer count yet.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> whoever manages your devices holds the keys to all of them.</li>
+        <li><b>Do (IT):</b> every cloud customer: replace keys, tokens and certificates, reset directory credentials, change Wi-Fi and VPN passwords, and review activity since 24 December. Running XenMobile Server yourself? Patch it.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://therecord.media/citrix-cyberattack-breach-cloud" target="_blank" rel="noopener">The Record</a> · <a href="https://cyberscoop.com/citrix-endpoint-management-cloud-breach-cve-2026-90436-apache-axis/" target="_blank" rel="noopener">CyberScoop</a> · <a href="https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/" target="_blank" rel="noopener">SecurityWeek</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Staff names, mobile numbers and location histories were in there too. Two device-and-help-desk clouds in two weeks, and both held other people's keys.</span></li><li><b class="tip">Check</b><span>Quotes come through the press: Citrix's own notice blocked us. Recheck the customer count and whether any stolen keys have been used.</span></li><li><b class="next">Next</b><span>"Two more exploited: the boxes that guard networks."</span></li></ul></div>
+</section>
+
+<section class="slide" id="edge" data-part="1" data-num="12">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 10 · <span class="tag tag-ok">Security</span></p><h2>PAN-OS and FortiManager: the boxes that guard networks</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li><b>PAN-OS CVE-2026-0342</b> (9 Dec): a crafted SAML response can make the firewall reboot into maintenance mode, or send requests to internal services. Only if a SAML profile is in use. Exploit attempts seen; on CISA's list 10 Dec, due 24 Dec.</li>
+        <li><b>FortiManager CVE-2026-147577</b> (CVSS 9.6): no login needed to run commands. Exploited in the wild; sign: an admin account named "a". On CISA's list 10 Dec, due 13 Dec.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> a crashed firewall protects nothing, and the console that manages your firewalls holds the keys to all of them.</li>
+        <li><b>Do:</b> PAN-OS: upgrade per Palo Alto's table, or move those logins off SAML. FortiManager: 7.6.9 or 8.0.3; set trusted hosts for <em>every</em> admin. If compromised, rebuild it and change every managed device's credentials.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://security.paloaltonetworks.com/CVE-2026-0342" target="_blank" rel="noopener">Palo Alto advisory</a> · <a href="https://www.fortiguard.com/psirt/FG-IR-26-290" target="_blank" rel="noopener">Fortinet FG-IR-26-290</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a> (10 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Both landed on CISA's list the same day as TeamCity. Palo Alto credits OpenAI among the finders. Fortinet says it hasn't seen managed firewalls compromised through it, but to assume they could be.</span></li><li><b class="tip">Check</b><span>Recheck both advisories for new indicators or fixed versions.</span></li><li><b class="next">Next</b><span>"And the print server."</span></li></ul></div>
+</section>
+
+<section class="slide" id="papercut" data-part="1" data-num="13">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 11 · <span class="tag tag-ok">Security</span></p><h2>PaperCut: get your print server off the internet</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>Attackers broke into a small number of internet-facing PaperCut servers, chaining up to four flaws. PaperCut says the attacks were AI-assisted.</li>
+        <li>Fixed 28 December. CISA listed four of the flaws as exploited on 30 December.</li>
+        <li>PaperCut hasn't confirmed a second wave, but: "We aren't treating that as the end of it."</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> a print server knows every user and sits deep in the network. It rarely needs the internet.</li>
+        <li><b>Do (IT):</b> install 26.0.8, or 25.0.15 on version 25, even after the 10 December update. Version 24 and older get no fix. Block internet access, then check for unknown devices and odd outbound connections.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/" target="_blank" rel="noopener">PaperCut</a> (29 Dec) · <a href="https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/" target="_blank" rel="noopener">SecurityWeek</a> · <a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA</a> (30 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Schools and universities run a lot of these. AI is on both sides here: PaperCut credits Anthropic's threat team, assisted by Claude, with helping work out the attack.</span></li><li><b class="tip">Check</b><span>Recheck for a newer version: PaperCut says more updates are likely. Release stations may stop connecting until they're reconfigured, so read the upgrade checklist.</span></li><li><b class="next">Next</b><span>"Two more to patch, and one is in your pocket."</span></li></ul></div>
+</section>
+
+<section class="slide" id="patch-now" data-part="1" data-num="14">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 12 · <span class="tag tag-c">General</span> <span class="tag tag-ok">Security</span></p><h2>Patch now: Cisco firewalls and your iPhone</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li><b>Cisco ASA and FTD, CVE-2026-131524</b> (CVSS 10): no login needed to "execute arbitrary code as root" through the VPN web server. Cisco has known of attacks since November. "There are no workarounds." CISA's deadline was 19 December.</li>
+        <li><b>iPhone and iPad, CVE-2026-145459:</b> a flaw in backups that "may have been exploited in an extremely sophisticated attack against specific targeted individuals". Fixed in 27.3.1 on 21 December.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> targeted attacks don't stay targeted. Once a fix is out, everyone can see where the hole was.</li>
+        <li><b>Do (IT):</b> use Cisco's Software Checker; the September releases fix this flaw but not the VPN flaws announced with it. If the VPN was exposed, investigate too.</li>
+        <li><b>Do (everyone):</b> Settings, General, Software Update. Now is fine; we'll wait.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV" target="_blank" rel="noopener">Cisco</a> (16 Dec) · <a href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener">Apple</a> (21 Dec) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Two flaws, two audiences. Give people a real minute to check their phones: it's the most useful minute of the talk. The iPhone flaw was reported by OpenAI and The Citizen Lab, which studies spyware.</span></li><li><b class="tip">Check</b><span>Cisco published no signs of compromise to look for. Recheck both, and whether 27.3.1 is still the newest iOS.</span></li><li><b class="next">Next</b><span>"You just updated your phone. Here's why that matters."</span></li></ul></div>
+</section>
+
+<section class="slide" id="iphone-kits" data-part="1" data-num="15">
+  <header class="slide-head"><p class="eyebrow">// THE KEYS TO EVERYTHING 13 · <span class="tag tag-c">General</span> <span class="tag tag-y">Developer</span></p><h2>iPhone hacking kits on ordinary websites</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>ReconX: at least 2,000 websites carried code to hack iPhones, or sent visitors to it. Roll Call's homepage was one, through an ad script. No click needed.</li>
+        <li>The kits, DarkSword and Coruna, work on <b>older</b> versions of iOS.</li>
+        <li>Separately, iVerify saw thousands of infected iPhones in 90+ countries. The malware takes saved passwords and WeChat messages.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> last year's spyware is this year's crime kit. It works on people who haven't updated.</li>
+        <li><b>Do (everyone):</b> iOS 27.3.1, or 18.7.13 if your phone can't run 27. Was it behind? Change important passwords after updating.</li>
+        <li><b>Do (developers):</b> drop outside scripts you don't need; watch the rest for changes.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.nextgov.com/cybersecurity/2026/12/roll-call-and-other-us-websites-infected-code-linked-iphone-hacking-tools-research-says/418019/" target="_blank" rel="noopener">Nextgov/FCW</a> (30 Dec) · <a href="https://www.iverify.com/blog/iphone-stealer-hides-server-list-nike-facebook-telegram-logos" target="_blank" rel="noopener">iVerify</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>The last slide's flaw was used on a few chosen people. These kits hit whoever visits. If anyone skipped the update a minute ago, now's the time.</span></li><li><b class="tip">Check</b><span>These are two firms' own findings. ReconX couldn't tell whether anyone was compromised through Roll Call. Recheck the site count and the newest iOS versions. The oldest supported phones need 16.7.16 or 15.8.8.</span></li><li><b class="next">Next</b><span>"Part 2: your data, everywhere."</span></li></ul></div>
+</section>
+
+<!-- ======================================================================= PART 2 -->
+<section class="slide" id="doordash" data-part="2" data-num="16">
+  <header class="slide-head"><p class="eyebrow">// YOUR DATA, EVERYWHERE 01 · <span class="tag tag-c">General</span></p><h2>DoorDash: 273.9 million email addresses</h2></header>
+  <div class="slide-body stack">
+    <div class="stats stats-3">
+      <div class="stat"><b>3 Dec</b><span>DoorDash: "unauthorized actors used AI tools to gain access to information about our users"</span></div>
+      <div class="stat"><b>273.9M</b><span>email addresses added to Have I Been Pwned on 7 December</span></div>
+      <div class="stat"><b>0</b><span>passwords, payment cards or full bank details accessed, DoorDash says</span></div>
+    </div>
+    <div class="cols-2">
+      <ul class="rules">
+        <li>"The vast majority" was contact information: names, email addresses, phone numbers and delivery addresses. DoorDash hasn't said how many people.</li>
+        <li>A group calling itself The Cabal claimed it and posted a 6.9-million-row sample. Email addresses aren't people: MACCUS reports more than half were already in HIBP, so the number of customers is unknown.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> "just contact details" is a gift to scammers. Your real name, phone and home address make a fake message look real.</li>
+        <li><b>Do:</b> DoorDash's own advice is good: "a clean message isn't proof it's real." It will never ask for your password or a sign-in code. Turn on a passkey or multi-factor sign-in. HIBP's "change your password" box is generic; no passwords were taken.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://help.doordash.com/en-us/consumers/article/november-2026-security-incident" target="_blank" rel="noopener">DoorDash's notice</a> (3 Dec) · <a href="https://haveibeenpwned.com/Breach/DoorDash2026" target="_blank" rel="noopener">Have I Been Pwned</a> (7 Dec) · <a href="https://maccus.fr/en/doordash-data-breach/" target="_blank" rel="noopener">MACCUS</a> · The Cabal's claim as reported by BleepingComputer</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Ask the room: how many of you got a DoorDash email this month? Then: how would you know whether the next one is real? Read DoorDash's line: "AI can make scam messages more polished, so a clean message isn't proof it's real."</span></li><li><b class="tip">Check</b><span>The 56% "already known" figure is MACCUS's, citing HIBP; it isn't on HIBP's page. Say "more than half".</span></li><li><b class="next">Next</b><span>"A loyalty database, then the whole online shop."</span></li></ul></div>
+</section>
+
+<section class="slide" id="woolworths" data-part="2" data-num="17">
+  <header class="slide-head"><p class="eyebrow">// YOUR DATA, EVERYWHERE 02 · <span class="tag tag-c">General</span> <span class="tag tag-ok">Security</span></p><h2>Woolworths: a loyalty database, then the online shop</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>4 December: attackers accessed Woolworths Group's customer database, "approximately 14 million Australian member and customer records": names, birth dates, addresses, emails, phones and Everyday Rewards numbers. No cards, bank details or passwords, it says.</li>
+        <li>Then "a further cyber security attack": Woolworths shut online shopping for its supermarkets in Australia and New Zealand, Big W and Milkrun. Stores stayed open. It's working with the Australian Signals Directorate.</li>
+        <li>A forum seller claims 10.3 million records (second-hand reports); Woolworths: "The data has not been verified." New Zealand customers' data may be exposed too. Online shopping should be back "before the end of January".</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> shutting your own online shop before Christmas is expensive, and sometimes right. Isolating systems is how you stop a second attack spreading.</li>
+        <li><b>Do (customers):</b> watch for messages pretending to be Woolworths or Everyday Rewards; it will "never call or send you a message asking for your password or banking details". Call back on a number you look up yourself.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.woolworthsgroup.com.au/au/en/cyber-incident.html" target="_blank" rel="noopener">Woolworths Group incident page</a> · <a href="https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/" target="_blank" rel="noopener">BleepingComputer</a> (4 Dec) · <a href="https://www.itnews.com.au/news/woolworths-group-customer-database-breached-630876" target="_blank" rel="noopener">iTnews</a> · <a href="https://1news.co.nz/2026/12/18/woolworths-cyber-attack-nz-customer-data-may-have-been-exposed/" target="_blank" rel="noopener">1News</a> (18 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Records, not people: the number of people affected is still "being assessed". Coles, its biggest rival, is also dealing with a cyber incident; no link is known. The seller is "KrimCo", per Cyber Daily and the AFR via iTWire and Mediaweek; we haven't seen the listing. Its 31 December stock exchange notice puts lost sales from 8 to 30 December at about A$1 billion. Distribution centres ran manually and some shelves were low; core systems began coming back at several of them on the weekend of 19 December. Suppliers are hurting too: a strawberry grower told the ABC he'd "cut back half of my production, so it's not worth picking".</span></li><li><b class="tip">Check</b><span>As of 31 December you can browse but not order, and nobody has said whether the second attack was ransomware. Australia's cyber chief blames criminals, not states, for the wave as a whole. Recheck both, and the New Zealand count, before presenting.</span></li><li><b class="next">Next</b><span>"Six months inside, through someone else's login."</span></li></ul></div>
+</section>
+
+<section class="slide" id="avant" data-part="2" data-num="18">
+  <header class="slide-head"><p class="eyebrow">// YOUR DATA, EVERYWHERE 03 · <span class="tag tag-c">General</span> <span class="tag tag-ok">Security</span></p><h2>Avant: a vendor's login, six months unseen</h2></header>
+  <div class="slide-body stack">
+    <div class="stats stats-3">
+      <div class="stat"><b>8 Apr</b><span>the earliest access Avant has found</span></div>
+      <div class="stat"><b>27 Oct</b><span>an alert finally catches it</span></div>
+      <div class="stat"><b>7 Dec</b><span>notice to customers, with 24 months of credit monitoring</span></div>
+    </div>
+    <div class="cols-2">
+      <ul class="rules">
+        <li>The US online lender says an attacker got in "by using the credentials of a third-party vendor".</li>
+        <li>The data varies by person: names with Social Security numbers, birth dates, contact details, government ID, bank account and routing numbers, and some card details. Its Oregon filing says 10,986,148 people; the N0n extortion group claims it.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> six and a half months between getting in and getting caught. A supplier's login is a door into your data and needs the same limits and watching as an employee's.</li>
+        <li><b>Do:</b> customers, enrol in the monitoring and freeze your credit (free). Security teams: one account per vendor, only the access it needs, multi-factor sign-in, and alerts when it acts out of pattern.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://finance.yahoo.com/technology/articles/avant-notifies-individuals-data-security-001300406.html" target="_blank" rel="noopener">Avant's notice, via PR Newswire</a> (7 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Avant removed the vendor's credentials and notified law enforcement. The vendor isn't named.</span></li><li><b class="next">Next</b><span>"A guitar shop, and the key to a decade of orders."</span></li></ul></div>
+</section>
+
+<section class="slide" id="guitarcenter" data-part="2" data-num="19">
+  <header class="slide-head"><p class="eyebrow">// YOUR DATA, EVERYWHERE 04 · <span class="tag tag-c">General</span> <span class="tag tag-y">Developer</span> <span class="tag tag-ok">Security</span></p><h2>Guitar Center: the card numbers, and the key to them</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>Black Friday, 27 November. 4,372,397 people, according to its filing in Oregon.</li>
+        <li>The way in: an API key embedded in an old cloud app, then a flaw in a legacy server.</li>
+        <li>Taken: every online order since 2015, with names, addresses and card numbers. Not the security codes. The card numbers were encrypted; the key was stolen too.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> encryption moves the problem to the key. If one break-in reaches both, it didn't help.</li>
+        <li><b>Do (customers):</b> check statements; replace a card that's still valid.</li>
+        <li><b>Do (developers):</b> keep keys in a key service, away from the data; delete card data after the sale; hunt for API keys in old apps.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener">The Record</a> · <a href="https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/" target="_blank" rel="noopener">SecurityWeek</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Many cards had expired: about 87 percent of affected people in Iowa had only expired cards in the file. Ask the developers in the room where their encryption key lives, and who could read it.</span></li><li><b class="tip">Check</b><span>The cause comes from Guitar Center's notices as reported by The Record. Recheck for a final count.</span></li><li><b class="next">Next</b><span>"Now a leak nobody hacked: banks did it themselves."</span></li></ul></div>
+</section>
+
+<section class="slide" id="banks" data-part="2" data-num="20">
+  <header class="slide-head"><p class="eyebrow">// YOUR DATA, EVERYWHERE 05 · PRIVACY · <span class="tag tag-c">General</span> <span class="tag tag-y">Developer</span></p><h2>Banks sent Social Security numbers to Reddit and X</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>Melurna researchers watched their browsers' traffic while applying for accounts. At eight US banks and credit unions, ad trackers sent applicants' emails, phones, SSNs and some licence and account numbers to tech companies, <b>before they pressed submit</b>.</li>
+        <li>Northwest Bank sent them to Reddit and paused it ("It is not standard bank practice to share this information"). TechCrunch confirmed CIT Bank sent a hashed SSN to X. One of the eight fixed it.</li>
+        <li>Reddit says the data is "hashed". The FTC: "hashes aren't 'anonymous'". An SSN has nine digits: a billion guesses is nothing to a computer.</li>
+        <li><b>Do (developers):</b> no third-party scripts on sensitive forms; check what your tag manager sends; don't call hashed identifiers anonymous.</li>
+      </ul>
+      <div class="frame try-term">
+        <div class="term-bar"><span>ad tracker · made-up numbers only</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <label class="prompt" for="b-in">$ hash --ssn&nbsp;<input id="b-in" value="555-12-3456" spellcheck="false" autocomplete="off" inputmode="numeric" maxlength="11" aria-describedby="b-note"></label>
+        <output class="hashout" id="b-out" for="b-in" aria-live="polite"></output>
+        <div class="try-actions"><button type="button" class="btn btn-sm" id="b-crack">Work it back out</button></div>
+        <p class="comment" id="b-note" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="src">SOURCES <a href="https://techcrunch.com/2026/12/03/us-banks-are-sharing-social-security-numbers-with-advertising-giants-reddit-and-x/" target="_blank" rel="noopener">TechCrunch</a> (3 Dec; the original report) · <a href="https://www.newsnationnow.com/business/your-money/banks-social-security-numbers-reddit-x/" target="_blank" rel="noopener">NewsNation</a> · FTC on hashing, as quoted by TechCrunch · the box runs SHA-256 in your browser; nothing is sent</p>
+  </div>
+  <div class="notes"><p class="time">~4 min</p><ul><li><b class="show">Show</b><span>Type a made-up number, read the 64-character hash aloud ("this is what Reddit got"), then "Work it back out". It pretends to know the first five digits and tries all 10,000 endings, then estimates the whole billion for this one tab. A graphics card builds the full table in about a second.</span></li><li><b class="say">Say</b><span>The idea: hashing protects passwords only because good password hashes are salted and slow, and passwords can be long. A fast, unsalted hash of a short number is a label, not a lock. Same input, same hash: that's what lets a platform match you across sites.</span></li><li><b class="say">Say</b><span>Everyone: you can't see this from outside, but a credit freeze limits what a leaked SSN can do. Point at the Crypto 101 talk's salt slide for more.</span></li><li><b class="tip">Eggs</b><span>Same as the title slide's box: 078-05-1120, 219-09-9999, never-issued numbers.</span></li><li><b class="next">Next</b><span>"A tax agency that knew, and said nothing."</span></li></ul></div>
+</section>
+
+<section class="slide" id="hmrc" data-part="2" data-num="21">
+  <header class="slide-head"><p class="eyebrow">// YOUR DATA, EVERYWHERE 06 · <span class="tag tag-c">General</span> <span class="tag tag-ok">Security</span></p><h2>HMRC: 8.5 million people, and nearly three years' silence</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>A 2023 breach, made public on 18 December 2026: names, addresses and contact dates of 8.5 million people, stolen from the UK tax agency.</li>
+        <li>HMRC learned of the flaw, fixed by Oracle in 2017, in March 2023. It called the risk "acceptable": it was about to leave that data centre. That slipped. Attackers got in that September.</li>
+        <li>It didn't tell them. The regulator says HMRC "reasonably judged" the law didn't require it. HMRC says no tax accounts were accessed.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> "we're replacing it soon" is how old servers stay unpatched.</li>
+        <li><b>Do (UK):</b> distrust calls and texts "from HMRC", even ones that know when you last rang. Go to GOV.UK yourself.</li>
+        <li><b>Do (IT):</b> give every accepted risk an end date, and patch if it slips.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://ico.org.uk/action-weve-taken/enforcement/2026/12/hm-revenue-customs/" target="_blank" rel="noopener">ICO reprimand</a> (18 Dec) · <a href="https://therecord.media/british-tax-agency-hacked-and-never-told-victims" target="_blank" rel="noopener">The Record</a> · <a href="https://www.securityweek.com/british-tax-agency-data-breach-impacts-8-5-million/" target="_blank" rel="noopener">SecurityWeek</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>HMRC didn't spot it: the National Cyber Security Centre told it in January 2024. The regulator noted that people "may therefore have been unable to properly attribute any harm" to the breach.</span></li><li><b class="tip">Check</b><span>We read the whole reprimand. HMRC's own policy gave such fixes 30 days; patching finished on 13 December 2024. If someone asks why there was no fine: the regulator cites the low sensitivity of the data and no evidence of harm.</span></li><li><b class="next">Next</b><span>"A whole country for sale? Probably not."</span></li></ul></div>
+</section>
+
+<section class="slide" id="portugal" data-part="2" data-num="22">
+  <header class="slide-head"><p class="eyebrow">// YOUR DATA, EVERYWHERE 07 · UNVERIFIED CLAIM · <span class="tag tag-c">General</span></p><h2>"All of Portugal" for sale? Reading a breach claim</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>7 December: a brand-new forum account, "GOD", offered "the data of the entire population of Portugal (11m+ records)": names, phones, health and tax numbers, Citizen Card numbers, addresses, even whether someone has died. It used the national cyber centre's logo. (Quotes translated from Portuguese.)</li>
+        <li>The CNCS has found "no signs" of such an exfiltration in incidents reported to it, and says such posts often reuse old leaks or invent data. The Polícia Judiciária is "assessing the situation".</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> a breach claim is not a breach. Who's claiming it? What does the sample prove? What can the organisation, or here the country, confirm? DoorDash's 273.9 million is the same lesson from the other side.</li>
+        <li><b>Do:</b> banks verify callers with exactly this data (name, birth date, address, ID number). If "your bank" calls, hang up and call the number on your card.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://observador.pt/2026/12/09/hacker-diz-ter-acesso-a-dados-de-11-milhoes-de-pessoas-em-portugal-pj-e-centro-de-ciberseguranca-avaliam-a-situacao/" target="_blank" rel="noopener">Observador</a> (9 Dec, in Portuguese, with CNCS's statement) · <a href="https://tek.sapo.pt/noticias/internet/artigos/alegada-fuga-de-dados-com-11-milhoes-de-registos-de-portugueses-esta-a-venda-em-forum-de-cibercrime/" target="_blank" rel="noopener">Tek Notícias</a> (in Portuguese) · unverified claim</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>A forum user told Observador that records for the President and Prime Minister checked out; Observador couldn't confirm that. The same day, Portugal's Ministry of Justice disclosed an attack that defaced one of its websites; nobody has linked the two.</span></li><li><b class="tip">Check</b><span>Recheck CNCS and Observador for a verdict before presenting. If confirmed, retitle; if debunked, say so and keep the "reading a claim" lesson.</span></li><li><b class="next">Next</b><span>"From a forum to YouTube."</span></li></ul></div>
+</section>
+
+<section class="slide" id="roblox" data-part="2" data-num="23">
+  <header class="slide-head"><p class="eyebrow">// YOUR DATA, EVERYWHERE 08 · <span class="tag tag-c">General</span></p><h2>Fake Roblox tools, real stolen logins</h2></header>
+  <div class="slide-body stack">
+    <div class="stats stats-4">
+      <div class="stat"><b>1,075</b><span>YouTube videos advertising Roblox "tools"</span></div>
+      <div class="stat"><b>334</b><span>channels, with 3.57 million views by 23 November</span></div>
+      <div class="stat"><b>392</b><span>videos on hijacked channels: music artists, a car repair shop, a police service</span></div>
+      <div class="stat"><b>35%</b><span>of age-checked Roblox users are under 13, Check Point notes</span></div>
+    </div>
+    <div class="cols-2">
+      <ul class="rules">
+        <li>The videos show how to install: download a file, switch on Developer mode in Chrome, drag it onto the extensions page. That skips the Web Store's review. Some tools really work; they also steal passwords, card details, session tokens for email, Discord and AI services, and screenshots.</li>
+        <li>Channels were stolen with emails offering a paid review, then a fake "sign in with Google" page.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> an extension can see everything on every page you open. "Developer mode" is a switch that turns off a safety check.</li>
+        <li><b>Do (families):</b> extensions only from the official store; a video saying "turn on Developer mode" is the red flag. Separate Windows accounts for children. Never paste a command from a website into PowerShell. <b>Creators:</b> a passkey or security key on the account.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/" target="_blank" rel="noopener">Check Point Research</a> (4 Dec) · <a href="https://research.checkpoint.com/2026/7th-december-threat-intelligence-report/" target="_blank" rel="noopener">Check Point weekly report</a> (7 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~3 min</p><ul><li><b class="say">Say</b><span>A child installing one of these on a shared Windows account can expose their parents' accounts too. Check Point reported every video to Google.</span></li><li><b class="tip">Eggs</b><span>One extension shipped with its authors' AGENTS.md, the notes file for an AI coding assistant, still inside. Check what's in the zip before you ship it. (True, per Check Point's report.)</span></li><li><b class="next">Next</b><span>"Part 3: knocked offline."</span></li></ul></div>
+</section>
+
+<!-- ======================================================================= PART 3 -->
+<section class="slide" id="unemployment" data-part="3" data-num="24">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 01 · DEVELOPING · <span class="tag tag-c">General</span> <span class="tag tag-ok">Security</span></p><h2>Unemployment portals under attack</h2></header>
+  <div class="slide-body stack">
+    <div class="stats stats-3">
+      <div class="stat"><b>17+</b><span>states' systems attacked over six days from 4 December, per one official quoted by the AP</span></div>
+      <div class="stat"><b>4+ states</b><span>still down on 31 December; four states declared emergencies</span></div>
+      <div class="stat"><b>12 Dec</b><span>Social Security cuts its links to state unemployment systems</span></div>
+    </div>
+    <div class="cols-2">
+      <ul class="rules">
+        <li>States saw claims filed in dead people's names and "an unusual number of changes to claimants' email and banking information": the classic way to redirect benefits.</li>
+        <li>AP's one unnamed source called them "artificial intelligence attacks"; Maryland, Kansas and Connecticut now say AI was used. Connecticut says 66,399 people's data was exposed; Kansas confirms data was taken.</li>
+        <li class="unknown"><b>Still unknown:</b> who, how much was paid out, how much data was taken in all, when Social Security reconnects. Each state's portal is separate; the outages may not share a cause.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> benefits fraud rarely needs to break encryption. It needs your identity details and a way to change where the money goes.</li>
+        <li><b>Do (claimants):</b> use only your state's official site, typed in yourself. Check that the email and bank details on your claim are still yours; if not, call your state agency on its published number. Nobody legitimate asks for your password or a code to "fix" a claim.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e" target="_blank" rel="noopener">AP</a> (9 Dec; one unnamed state official) · <a href="https://statescoop.com/at-least-7-state-unemployment-systems-remain-offline-after-cyberattacks-leveraged-by-ai/" target="_blank" rel="noopener">StateScoop</a> (10 Dec) · <a href="https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc" target="_blank" rel="noopener">Maryland governor</a> (11 Dec) · <a href="https://www.pbs.org/newshour/nation/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks" target="_blank" rel="noopener">AP via PBS</a> (12 Dec) · <a href="https://statescoop.com/ai-agents-are-accelerating-cyberattacks-against-states-can-they-keep-up/" target="_blank" rel="noopener">StateScoop</a> (22 Dec) · <a href="https://ctmirror.org/2026/12/17/reemployct-cyberattack-unemployment-ai/" target="_blank" rel="noopener">CT Mirror</a> (17 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~3 min</p><ul><li><b class="say">Say</b><span>For anyone who lost a job this year, this one matters. The AP found portals offline in Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin; StateScoop found seven still down the next day. On 31 December Connecticut, Kansas, Maine and Maryland were still down; we couldn't confirm Texas and Mississippi. Georgia is back, but found claimants' data had been accessed. Maryland, Missouri, Kansas and Wyoming have declared emergencies; Wyoming's is about other state systems. The Wall Street Journal, citing one federal official, puts the number of state systems affected close to 40 (via Reuters). The Labor Department was briefed on 9 December, and its inspector general is involved. States use Social Security's links to check claimants' identities, so new claims may slow down.</span></li><li><b class="tip">Check</b><span>This is the least-confirmed story on the list. Recheck for named attackers, a federal statement, whether Social Security has reconnected, and which portals are back before presenting; Connecticut called off a 22 December relaunch. Keep "per one official" on the slide unless someone on the record confirms it.</span></li><li><b class="next">Next</b><span>"Same week, same kind of target: health insurance."</span></li></ul></div>
+</section>
+
+<section class="slide" id="exchanges" data-part="3" data-num="25">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 02 · <span class="tag tag-c">General</span></p><h2>Health-insurance marketplaces, down in enrollment season</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>10 December: at least nine states' marketplaces went offline or showed "emergency" maintenance, NBC reported: New Jersey, Oregon, Illinois, Minnesota, Georgia, Virginia and more.</li>
+        <li>The shared vendor is Vimo, formerly GetInsured. It says a "limited subset of consumer data" was exposed: 63,126 people in Illinois, about 41,000 in Nevada.</li>
+        <li>Pennsylvania's Pennie: down 10 to 13 December, and every change made on 10 December lost.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> one supplier for many states means one incident takes them all down, in the busiest week.</li>
+        <li><b>Do:</b> if you enrolled or changed plans around 10 December, log in and check it saved. In Illinois or Nevada, watch for a letter. Illinois's deadline moved to 31 Dec. Ignore calls offering to "fix" your enrollment.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.nbcnews.com/tech/security/unusual-cyber-activity-causes-states-take-health-insurance-marketplace-rcna614175" target="_blank" rel="noopener">NBC News</a> (11 Dec) · <a href="https://abc7news.com/story/customer-data-2-state-health-exchanges-was-exposed-cyberattack-hit-tech-vendor/20178806" target="_blank" rel="noopener">AP via ABC7</a> (18 Dec) · <a href="https://pennie.com/learn/pennie-system-outage/" target="_blank" rel="noopener">Pennie</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>New Mexico took its site down "proactively out of an abundance of caution" though it believes it wasn't hit. That's the shared-supplier problem in one sentence. The federal exchange "remains operational", said CMS. Neither Illinois nor Nevada has said what kind of data was exposed; Vimo says it's "confident" about the other seven states but is still checking.</span></li><li><b class="tip">Check</b><span>Recheck the counts, the types of data, and whether any other state reports exposure. Don't use the vendor notice on Pennie's homepage for this story: it's about its auditor, a separate incident from January.</span></li><li><b class="next">Next</b><span>"And a supplier that runs states' payrolls."</span></li></ul></div>
+</section>
+
+<section class="slide" id="cgi" data-part="3" data-num="26">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 03 · <span class="tag tag-c">General</span> <span class="tag tag-ok">Security</span></p><h2>CGI Advantage: state payrolls on hold</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>8 December: CGI saw "an unauthorized actor" try to reach the databases on a CGI Advantage server in Phoenix, and took every hosted environment offline.</li>
+        <li>Down: Illinois's state accounting system, Colorado's CORE, Arizona's payroll; Massachusetts's accounts; delays in Maine and Iowa. Illinois was back on 11 December.</li>
+        <li>Illinois: "no evidence of data leak or compromise"; at worst "less than 7,500 state employee checks will be late by no more than one business day".</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> pulling the plug on every customer at once is a hard call, and may be why no leak has been found.</li>
+        <li><b>Do (IT):</b> list who runs your payroll and payments, and how you'd pay people for a week without them.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.govtech.com/security/five-states-facing-payment-services-outage-after-cyber-incident" target="_blank" rel="noopener">GovTech</a> (10 Dec) · Illinois Comptroller's update · <a href="https://www.nprillinois.org/government-politics/2026-12-11/illinois-payment-system-restored-after-cyber-threat-on-3rd-party-software" target="_blank" rel="noopener">NPR Illinois</a> (11 Dec) · <a href="https://www.boston25news.com/news/local/cybersecurity-incident-knocks-massachusetts-financial-system-offline-days/AP57FWAA6ZEWDGHLZQ6SLOVIQQ/" target="_blank" rel="noopener">Boston 25</a> (14 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Colorado again: CORE is the state's financial system. Illinois also listed Utah, Wyoming and Michigan as affected. GovTech says this looks separate from the unemployment attacks, despite landing the same week.</span></li><li><b class="tip">Check</b><span>Illinois, Massachusetts, Maine and Nevada are confirmed back as of 31 December. Recheck the other states and whether CGI has said more.</span></li><li><b class="next">Next</b><span>"Closer to home: Colorado's app."</span></li></ul></div>
+</section>
+
+<section class="slide" id="mycolorado" data-part="3" data-num="27">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 04 · <span class="tag tag-c">General</span> <span class="tag tag-ok">Security</span></p><h2>myColorado: partly back, after a November breach</h2></header>
+  <div class="slide-body stack">
+    <div class="stats stats-4">
+      <div class="stat"><b>18 Nov</b><span>"unusual usage patterns" trip automated detection; the state shuts the app down</span></div>
+      <div class="stat"><b>~100,000</b><span>people's uploaded documents accessed, of about 2.1 million users</span></div>
+      <div class="stat"><b>3 Dec</b><span>Digital ID restored after two weeks offline</span></div>
+      <div class="stat"><b>Unknown</b><span>how the attacker got in</span></div>
+    </div>
+    <div class="cols-2">
+      <ul class="rules">
+        <li>What was taken: PDFs and photos people uploaded to "myCards and Documents", such as passports, vehicle registrations and insurance cards. No payment data.</li>
+        <li>Letters naming each person's affected documents, with credit monitoring, went out around the start of December. Still off on 18 December: the mobile driver's licence, new accounts and account changes. Carry your physical licence.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> defenders: cloud alerts caught it the same night, and the state chose to take everything down rather than guess. Everyone: a photo of your passport in an app is only as safe as that app.</li>
+        <li><b>Do:</b> the state's advice works for any breach: change matching passwords, prefer an authenticator app or passkey to texts, freeze your credit at all four US bureaus (free), and call your bank on the number on your card.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://oit.colorado.gov/press-releases/office-of-information-technology-oit-provides-status-update-on-mycolorado" target="_blank" rel="noopener">Colorado OIT status update</a> (25 Nov) · <a href="https://oit.colorado.gov/press-releases/mycolorado-update-colorado-digital-id-restored-office-of-information-technology" target="_blank" rel="noopener">Colorado OIT: Digital ID restored</a> (3 Dec) · <a href="https://coloradosun.com/2026/12/03/mycolorado-digital-id-cyberattack-hack/" target="_blank" rel="noopener">The Colorado Sun</a> (3 Dec) · <a href="https://mycolorado.state.co.us/" target="_blank" rel="noopener">myColorado</a> (18 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>This is a November breach; it's here because the app came back in December and the letters went out this month. Say the 18 November date plainly so nobody hears it as a new incident.</span></li><li><b class="tip">Check</b><span>The state's last update was 18 December. Recheck whether new accounts and the remaining features are back, and whether the state has said how the attacker got in.</span></li><li><b class="next">Next</b><span>"The FBI, and a patch that un-happened."</span></li></ul></div>
+</section>
+
+<section class="slide" id="fbi" data-part="3" data-num="28">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 05 · <span class="tag tag-ok">Security</span> <span class="tag tag-c">General</span></p><h2>The FBI: a patch undone, and a crime database breached</h2></header>
+  <div class="slide-body stack">
+    <div class="stats stats-3">
+      <div class="stat"><b>June</b><span>Oracle patches the PeopleSoft flaw; CISA gives agencies three days</span></div>
+      <div class="stat"><b>+1 month</b><span>the systems go back online "running a different version" without the patch</span></div>
+      <div class="stat"><b>September</b><span>ShinyHunters breach FBIJobs.gov, more than two months later</span></div>
+    </div>
+    <div class="cols-2">
+      <ul class="rules">
+        <li>Per Rep. Raskin's letter of 9 December, the FBI told Congress at least 100,000 people's data was compromised, "will likely be significantly higher", including clearance material on White House staff, federal judges and congressional staff.</li>
+        <li>A second breach, in November, hit the National Crime Information Center, the database police and courts use daily. Its scope hasn't been disclosed. Raskin alleges Patel told staff to put nothing in writing about that investigation. The FBI says it told Congress early: "This FBI did not hide ANYTHING."</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> a rebuild, restore or rollback can quietly put an old, unpatched version back. "We patched it" is only true of what's actually running.</li>
+        <li><b>Do (IT):</b> after any rebuild or restore, re-check the version against the advisory; scan what's running, not what the ticket says. Write incidents down. <b>Everyone affected:</b> expect phishing that uses background-check details.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-12-09-raskin-to-patel-fbi-re-cyber-breaches.pdf" target="_blank" rel="noopener">Raskin's letter to Patel</a> (9 Dec; the FBI's figures as quoted there) · <a href="https://apnews.com/article/fbi-patel-raskin-hacks-judges-white-house-31d4928946ef330d921821cd1aee542a" target="_blank" rel="noopener">AP</a> (10 Dec) · <a href="https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches" target="_blank" rel="noopener">The Record</a> (10 Dec, FBI reply) · the cover-up claim is Raskin's allegation</p>
+  </div>
+  <div class="notes"><p class="time">~3 min</p><ul><li><b class="say">Say</b><span>This is the month's best patching lesson, and it isn't about speed: they patched, then a rebuild undid it. We mentioned the FBIJobs.gov breach last month; the letter is the first account of how it happened.</span></li><li><b class="tip">Check</b><span>The "put nothing in writing" allegation belongs to the November NCIC breach, per the letter; UPI attached it to the September hack. Cite the letter. The FBI replied on X ("This FBI did not hide ANYTHING"), and Raskin wants Patel to testify before year's end. As of 31 December we've found no sign he has. Charges unsealed on 21 December against two alleged ShinyHunters members aren't about this breach: both have been in French custody since 2025. Recheck for more before presenting; it's political, so keep to what the letter says and label it.</span></li><li><b class="next">Next</b><span>"The Justice Department, and NemesIIS everywhere."</span></li></ul></div>
+</section>
+
+<section class="slide" id="doj" data-part="3" data-num="29">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 06 · <span class="tag tag-ok">Security</span></p><h2>The Justice Department, and NemesIIS everywhere</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>DOJ, 16 December: "The incident that occurred impacted a legacy system that was being decommissioned. It has been taken offline."</li>
+        <li>Reported (Gambit Security, via Forbes, Reuters, CNBC, SecurityWeek): DOJ's emergency-alert system on GovCloud; NemesIIS; backups of eight databases copied 10 Dec, believed to hold staff phone numbers and texts.</li>
+        <li>Reuters: about 80 government bodies among NemesIIS victims, including NASA, Energy and the Patent Office, from attackers' own exposed data.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> "being decommissioned" isn't switched off. It still has its data, its cloud permissions and an unpatched server.</li>
+        <li><b>Do (IT):</b> retire systems on a date, not "soon"; until then, patch them like everything else. For NemesIIS, see our article's checks.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.cnbc.com/2026/12/16/justice-department-breached-as-part-of-ai-powered-hacking-wave.html" target="_blank" rel="noopener">CNBC</a> · <a href="https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/" target="_blank" rel="noopener">SecurityWeek</a> · <a href="https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/" target="_blank" rel="noopener">Reuters</a> (14 Dec) · <a href="../../2026-12-nemesiis/" target="_blank" rel="noopener">Our NemesIIS article</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>We only know the scale because the attackers left their logs exposed. The Patent Office confirmed a "deliberate intrusion" with "very limited" impact; Kentucky isolated a server. Luxembourg's social security inspectorate was hit too. The National Park Service ordered a reset of every staff password on 11 December; one unnamed source ties that to a recent Microsoft flaw.</span></li><li><b class="tip">Check</b><span>As of 31 December DOJ hasn't confirmed the flaw or data theft. Recheck before presenting.</span></li><li><b class="next">Next</b><span>"And inside the Pentagon."</span></li></ul></div>
+</section>
+
+<section class="slide" id="cybercom" data-part="3" data-num="30">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 07 · <span class="tag tag-y">Developer</span> <span class="tag tag-ok">Security</span></p><h2>Cyber Command breached, Pentagon software factories offline</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>All reported; the Pentagon confirms nothing. NBC, 10 Dec: a foreign adversary got into two internal Cyber Command networks. A source told Nextgov/FCW: China-linked, possibly using ARTEX.</li>
+        <li>4 Dec: DoD took several software factories offline after a supplier warned its source code may have been tampered with.</li>
+        <li>Reuters: 22 Iron Bank container images relied on code from Alibaba, Tencent, Huawei and Baidu. Pentagon: "planned, highly coordinated upgrades".</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> a "hardened" image is only as trustworthy as everything inside it, including code nobody chose.</li>
+        <li><b>Do (developers):</b> keep a bill of materials for your images, check where dependencies come from, and pin and verify what you pull.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://thenextweb.com/news/cyber-command-hacked-pentagon-software-factories-offline" target="_blank" rel="noopener">The Next Web</a> (11 Dec) · <a href="https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/" target="_blank" rel="noopener">BleepingComputer</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Cyber Command is the unit that defends the rest of the Pentagon's networks, which is why it's a prize. The software-factory story is the developer lesson here.</span></li><li><b class="tip">Check</b><span>Recheck for any Pentagon confirmation, and whether NBC's and Reuters' stories have been linked.</span></li><li><b class="next">Next</b><span>"And the system embassies use to pay people."</span></li></ul></div>
+</section>
+
+<section class="slide" id="shifts" data-part="3" data-num="31">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 08 · <span class="tag tag-ok">Security</span></p><h2>The State Department's payment system, shut down</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>NBC News reported on 7 December, citing two people familiar with it, that SHIFTS, which US embassies use to pay for diplomats' housing, transport, schools and payroll, was breached about two weeks earlier and shut down.</li>
+        <li>It also pays CIA, FBI and Defense staff abroad; a list of US accounts could expose intelligence fronts, one source said.</li>
+        <li>A State Department official: the department "immediately took all necessary steps to protect sensitive information, including patching the vulnerability". Who did it, and what was taken, is unknown.</li>
+        <li>17 December, per a memo seen by Reuters: more systems offline after a "potential security incident". No breach confirmed.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> an "unclassified" system can still reveal a lot: who gets paid, where, and through which accounts.</li>
+        <li><b>Do (IT):</b> know which of your systems have no fallback, and plan how you'd pay people or run the business while one is down.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.nbcnews.com/politics/national-security/state-department-payment-tool-shuts-hack-sources-say-rcna613305" target="_blank" rel="noopener">NBC News</a> (7 Dec; the original report, two unnamed sources) · <a href="https://thenextweb.com/news/state-department-shifts-payment-system-hack" target="_blank" rel="noopener">The Next Web</a> (8 Dec) · <a href="https://www.timeslive.co.za/news/sci-tech/2026-12-18-us-state-department-takes-some-systems-offline-after-potential-security-incident-memo/" target="_blank" rel="noopener">Reuters via TimesLIVE</a> (18 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>SHIFTS is the Secure HTTP Internet File Transfer System. It isn't classified, which is exactly the point. State says it has "identified a workaround to allow processing to continue at the requisite speed". On the second incident, an official told ABC News it appears no data was improperly accessed, and State says it was "extremely aggressive in patching" NemesIIS.</span></li><li><b class="tip">Check</b><span>As of 31 December we've seen no report that SHIFTS is back or that anyone has been named. Recheck both, and the 17 December incident.</span></li><li><b class="next">Next</b><span>"And the post."</span></li></ul></div>
+</section>
+
+<section class="slide" id="usps" data-part="3" data-num="32">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 09 · <span class="tag tag-c">General</span></p><h2>The Postal Service: an attack confirmed, a theft claimed</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li><b>Confirmed:</b> an attack on the US Postal Service. "The incident has been contained," with "no indication of a widespread attack". Mail kept moving.</li>
+        <li><b>Claimed:</b> The Cabal, which also claimed DoorDash, says it has customer records, staff directories, payment records and about 5,700 plain-text passwords. USPS hasn't said whether data was stolen.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> confirmed attack, unconfirmed theft. Keep the two apart; the gang has every reason to exaggerate.</li>
+        <li><b>Do:</b> expect "your parcel is held" messages. Don't tap: type usps.com yourself. Change a USPS.com password you've reused.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/" target="_blank" rel="noopener">BleepingComputer</a> · <a href="https://cyberscoop.com/usps-confirms-cyberattack-the-cabal-extortion-group-data-theft/" target="_blank" rel="noopener">CyberScoop</a></p>
+  </div>
+  <div class="notes"><p class="time">~1 min</p><ul><li><b class="say">Say</b><span>Good moment to ask who has had a parcel text this week. Usually most of the room.</span></li><li><b class="tip">Check</b><span>Recheck whether USPS has confirmed any stolen data.</span></li><li><b class="next">Next</b><span>"Companies went dark too: a battery maker."</span></li></ul></div>
+</section>
+
+<section class="slide" id="lges" data-part="3" data-num="33">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 10 · <span class="tag tag-c">General</span> <span class="tag tag-ok">Security</span></p><h2>LG Energy Solution: every factory stopped</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>6 December: the EV battery maker detected an attack and shut its networks worldwide, stopping all 15 factories (US, Korea, China, Poland, Canada, Indonesia).</li>
+        <li>They restarted after security checks: 10 by the next evening, all 15 by 9 December, after about 87 hours. The malware "had not been activated", it told Yonhap.</li>
+        <li>Korean media suspect ransomware; unconfirmed. LG CNS found suspicious activity in remote desktops it runs for LG companies; any link unknown.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> switching everything off is expensive, and it's how you stop malware before it runs. Easier if rehearsed.</li>
+        <li><b>Do (IT):</b> decide in advance who can order a shutdown, and how sites restart one at a time after checks.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://therecord.media/lg-energy-cyberattack-factories" target="_blank" rel="noopener">The Record</a> · <a href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" target="_blank" rel="noopener">BleepingComputer</a> · <a href="https://koreatimes.co.kr/southkorea/20261210/lg-energys-battery-plants-all-back-online-after-cyberattack" target="_blank" rel="noopener">The Korea Times</a> (10 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>A good-news story, mostly: they pulled the plug fast enough that the malware never ran. Akira hit one of their overseas plants in November 2025.</span></li><li><b class="tip">Check</b><span>All 15 plants were running again by 9 December, though output was still ramping up. Recheck whether ransomware was confirmed (the company declined to on 9 December).</span></li><li><b class="next">Next</b><span>"And an insurer that blames AI."</span></li></ul></div>
+</section>
+
+<section class="slide" id="allstate" data-part="3" data-num="34">
+  <header class="slide-head"><p class="eyebrow">// KNOCKED OFFLINE 11 · <span class="tag tag-c">General</span></p><h2>Allstate: weeks of outages, blamed on AI-driven attacks</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>Before Thanksgiving, customers lost the app, website, payments and quoting tools.</li>
+        <li>15 December SEC filing: "periods of suspicious activity" from 18 November, believed to be "artificial intelligence-driven cyberattacks". Claims and roadside kept running.</li>
+        <li>Allstate: "the full scope, nature and impact of the incident are not yet known". Not said: whether customer data was taken.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> "AI-driven" is becoming the explanation companies give. Customers still need to know what was taken.</li>
+        <li><b>Do (customers):</b> check your policy is active and payments went through; call back on the number on your documents. Allstate says no one loses coverage or pays late fees.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://www.helpnetsecurity.com/2026/12/16/allstate-ai-driven-cyberattacks-outage/" target="_blank" rel="noopener">Help Net Security</a> · <a href="https://www.sec.gov/Archives/edgar/data/0000899051/000089905126000166/all-20261215.htm" target="_blank" rel="noopener">Allstate 8-K</a> (15 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~1 min</p><ul><li><b class="say">Say</b><span>One of several insurers this month: MetLife, Principal and Liberty Mutual too. Allstate's chief executive told customers it "has been attacked almost continuously by artificial intelligence tools".</span></li><li><b class="tip">Check</b><span>As of 31 December Allstate hasn't said whether customer data was taken. Recheck.</span></li><li><b class="next">Next</b><span>"Part 4: machines in the attack chain."</span></li></ul></div>
+</section>
+
+<!-- ======================================================================= PART 4 -->
+<section class="slide" id="ai-agents" data-part="4" data-num="35">
+  <header class="slide-head"><p class="eyebrow">// MACHINES IN THE ATTACK CHAIN 01 · <span class="tag tag-ok">Security</span> <span class="tag tag-y">Developer</span></p><h2>AI agents run intrusions: three case files</h2></header>
+  <div class="slide-body stack">
+    <div class="cards-3">
+      <div class="card"><b>Perplexity: 48,000 requests in 13 minutes</b><span>An agent built on the open-source Cairn harness cycled through 40+ throwaway accounts and ~290 proxies, tried SSRF to cloud metadata and guessed files like <code>.env.production</code>, hunting cloud keys for AI models. It got nothing: "the attacker accessed no internal services, private customer data, or platform secrets". Its own open server exposed two other victims.</span></div>
+      <div class="card"><b>A ransomware affiliate's AI assistant</b><span>CloudSEK found a Rhysida affiliate's server: OpenCode sessions with "REENTRY PROMPT" handover notes. "Every confirmed foothold came from leaked credentials, default passwords or an unpatched application." At one school, cloud backups under compliance retention survived untouched.</span></div>
+      <div class="card"><b>An ISP's subscriber records, 7 minutes in</b><span>Microsoft tied an ISP intrusion to a CyberStrikeAI console: subscriber records in about seven minutes, web shells on three more servers within 13. AI "assisted portions of the operation", but "the evidence does not establish complete autonomy". "What changed was the tempo."</span></div>
+    </div>
+    <div class="cols-2">
+      <p class="callout"><b>THE IDEA</b> AI agents make attacks faster and more persistent, not magic. Every success in these reports came through an ordinary gap: a leaked credential, a default password, an unpatched app, a secret in a config file.</p>
+      <p class="callout"><b>DO</b> Scan git history and packages for secrets; block server-side requests to metadata and private addresses; rate-limit sign-ups; keep backups immutable; alert on bursts, not just single events; treat AI coding agents on admin machines as privileged software.</p>
+    </div>
+    <p class="src">SOURCES <a href="https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker" target="_blank" rel="noopener">Perplexity</a> (2 Dec) · <a href="https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks" target="_blank" rel="noopener">CloudSEK</a> (29 Nov) · <a href="https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/" target="_blank" rel="noopener">Microsoft Threat Intelligence</a> (1 Dec) · <a href="https://research.checkpoint.com/2026/7th-december-threat-intelligence-report/" target="_blank" rel="noopener">Check Point weekly report</a> (7 Dec)</p>
+  </div>
+  <div class="notes"><p class="time">~5 min</p><ul><li><b class="say">Say</b><span>Last month the FBI warned about ARTEX; on 5 December it followed up: these attacks "rapidly chain together multiple low-level misconfigurations", so fix exposures on paths to critical systems first, and automate containment. This month three detailed reports show AI-run attacks from the inside, and what stopped them. The Perplexity agent's goal, in the operator's own prompt, was cloud keys that could run frontier AI models on Amazon Bedrock. Perplexity's own agent platform flagged it and grouped the throwaway accounts.</span></li><li><b class="say">Say</b><span>At one of the other companies, the agent found a live customer credential "in deleted git history". That comes from the attacking agent's own notes, which Perplexity says may overstate things.</span></li><li><b class="tip">Tip</b><span>Microsoft saw seven more intrusions with the same patterns. Its line: "The techniques were largely familiar… What changed was the tempo."</span></li><li><b class="next">Next</b><span>"And the machines themselves get stolen."</span></li></ul></div>
+</section>
+
+<section class="slide" id="gemini" data-part="4" data-num="36">
+  <header class="slide-head"><p class="eyebrow">// MACHINES IN THE ATTACK CHAIN 02 · <span class="tag tag-c">General</span> <span class="tag tag-y">Developer</span> <span class="tag tag-ok">Security</span></p><h2>Google: a hacker copied Gemini code on Christmas Day</h2></header>
+  <div class="slide-body stack">
+    <div class="cols-2">
+      <ul class="rules">
+        <li>24 and 25 December: an attacker used "a vulnerability involving an employee credential" to get into a testing environment.</li>
+        <li>Taken: "copies of code" from Gemini 4 Hydrogen and Gemini 4 Carbon. Google sees no sign that customer data or unreleased models were reached.</li>
+        <li><b>Not answered:</b> whether the models' weights went too. With those, someone could run their own copy without the safety limits.</li>
+      </ul>
+      <ul class="rules">
+        <li><b>The idea:</b> the test environment is part of the product. It holds the same valuables, with fewer people watching.</li>
+        <li><b>Do (IT):</b> give test systems production's login rules, monitoring and expiry dates.</li>
+        <li><b>Do (everyone):</b> don't download a "leaked Gemini". It's a perfect lure for malware.</li>
+      </ul>
+    </div>
+    <p class="src">SOURCES <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener">Google</a> (29 Dec) · <a href="https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html" target="_blank" rel="noopener">CNBC</a> (30 Dec) · <a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach" target="_blank" rel="noopener">The Next Web</a> · <a href="https://cyberscoop.com/google-sec-disclosure-gemini-4-carbon-hydrogen-code-theft-breach/" target="_blank" rel="noopener">CyberScoop</a></p>
+  </div>
+  <div class="notes"><p class="time">~2 min</p><ul><li><b class="say">Say</b><span>Alphabet reported this to investors as a material incident, but didn't say why it's material. The word to listen for is "weights": the numbers a model learns in training. Google says "code" and stops there.</span></li><li><b class="tip">Check</b><span>Recheck whether Google has said anything about weights. Posts claiming they're circulating were unconfirmed on 31 December.</span></li><li><b class="next">Next</b><span>"So what should you do?"</span></li></ul></div>
+</section>
+
+<!-- ======================================================================= PART 5 -->
+<section class="slide" id="what-to-do" data-part="5" data-num="37">
+  <header class="slide-head"><p class="eyebrow">// WRAP-UP 01</p><h2>What should you do?</h2></header>
+  <div class="slide-body">
+    <div class="take-grid">
+      <div><b>General</b><span>Update your iPhone. Expect convincing scams that use your real name and address; a clean message isn't proof. Call back on a number you look up yourself. Freeze your credit; it's free. Claiming unemployment? Check the email and bank details on your claim. Install extensions only from the official store. Think twice before uploading ID scans to apps. Use passkeys or an authenticator app.</span></div>
+      <div><b>Developer</b><span>Review workflow files and code that runs on import like production changes. Give <code>id-token: write</code> only to jobs that need it, and narrow what your cloud roles trust. Pin dependencies with lock files. Keep encryption keys away from the data. Keep third-party scripts off sensitive forms and check what trackers send. Don't call a hash of a short identifier anonymous. Scan git history for secrets.</span></div>
+      <div><b>Security</b><span>Patch NemesIIS (.NET Framework update, then restart), TeamCity and your firewalls now, then hunt. After a rebuild or restore, re-check what's actually running. Keep untrusted work off self-hosted runners. Give vendors their own limited, monitored accounts. Alert on bursts. List where you use elliptic curves and RSA; turn on hybrid post-quantum key exchange. Keep backups immutable.</span></div>
+    </div>
+  </div>
+  <div class="notes"><p class="time">~3 min</p><ul><li><b class="say">Say</b><span>One column each. The common thread: most of December's damage came from secrets that were easier to reach than anyone thought. Put fewer secrets where things can read them, and watch the places that can.</span></li><li><b class="next">Next</b><span>"Questions."</span></li></ul></div>
+</section>
+
+<section class="slide slide-end" id="questions" data-part="5" data-num="38">
+  <header class="slide-head"><p class="eyebrow">// QUESTIONS</p><h2>Questions and discussion</h2></header>
+  <div class="slide-body cols-2">
+    <div class="stack">
+      <p class="glitch big-q" data-text="Questions?">Questions?</p>
+      <p class="lede">Anything from this month's news, or a story we missed.</p>
+      <div class="qr-pair">
+        <figure><img src="qr.svg" alt="QR code linking to this month's round-up at zevaryx.github.io/cybersec-hub" width="150" height="150"><figcaption><b>Keep the round-up</b>Every story keeps its sources.<br><a href="https://zevaryx.github.io/cybersec-hub/">zevaryx.github.io/cybersec-hub</a></figcaption></figure>
+        <figure class="ask"><img src="qr-discussions.svg" alt="QR code linking to the cybersec-hub GitHub Discussions page" width="150" height="150"><figcaption><b>Questions or corrections?</b>Ask in the open on GitHub.<br><a href="https://github.com/zevaryx/cybersec-hub/discussions" target="_blank" rel="noopener">github.com/zevaryx/cybersec-hub/discussions</a></figcaption></figure>
+      </div>
+      <p class="contact">Or email <a href="mailto:zevaryx@protonmail.com">zevaryx@protonmail.com</a></p>
+    </div>
+    <div class="stack">
+      <h3>Keep going</h3>
+      <ul class="links">
+        <li><a href="../../2026-11-the-day-the-air-stood-still/">The Day the Air Stood Still</a><span>Last month: freezers, Optimizely, ARTEX and the RSA rumour.</span></li>
+        <li><a href="../../2026-12-nsa-elliptic-curve-warning/">The NSA's elliptic-curve warning</a><span>What we know, and what we don't.</span></li>
+        <li><a href="../../2026-12-nemesiis/">NemesIIS</a><span>Patches, indicators and hunting queries.</span></li>
+        <li><a href="../../../talks/dependencies-and-ci/">Securing Dependencies and CI/CD</a><span>The defences against this month's build-system attacks.</span></li>
+      </ul>
+      <p class="credit-big">Made by <a href="https://github.com/zevaryx" target="_blank" rel="noopener">zevaryx</a>. Free to reuse for your own talk: <a href="https://github.com/zevaryx/cybersec-hub" target="_blank" rel="noopener">github.com/zevaryx/cybersec-hub</a> (MIT licence).</p>
+      <p class="fine">Educational only. News is summarised from the sources on each slide, as of 31 December 2026; details may have changed since.</p>
+    </div>
+  </div>
+  <div class="notes"><p class="time">~3 min</p><ul><li><b class="say">Say</b><span>Open the floor. Happy holidays; patch before you log off.</span></li></ul></div>
+</section>
+
+</div>
+</main>
+
+<div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+<nav class="deck-ui" aria-label="Slide controls">
+  <button type="button" id="ui-prev" aria-label="Previous slide">‹</button>
+  <span id="ui-count" aria-live="polite">1 / 1</span>
+  <button type="button" id="ui-next" aria-label="Next slide">›</button>
+  <span class="sep"></span>
+  <button type="button" id="ui-overview" title="All slides (O)">Slides</button>
+  <button type="button" id="ui-notes" title="Speaker notes (N)">Notes</button>
+  <button type="button" id="ui-presenter" title="Presenter window (P)">Presenter</button>
+  <button type="button" id="ui-full" title="Full screen (F)">Full screen</button>
+  <button type="button" id="ui-print" title="Print or save as PDF, one slide per page">PDF</button>
+  <button type="button" data-mode="scroll" title="Read as one long page">Scroll view</button>
+  <a href="../../../" class="hub-link" title="All talks on the hub">All talks</a>
+</nav>
+<aside class="notes-panel" id="notes-panel" hidden aria-label="Speaker notes"><b id="notes-title"></b><div id="notes-text" class="cue"></div></aside>
+<div class="overview" id="overview" hidden role="dialog" aria-label="All slides"><div class="overview-in"><header><b>All slides</b><button type="button" id="overview-close" class="btn btn-ghost btn-sm">Close</button></header><ol id="overview-list"></ol></div></div>
+<div class="presenter" id="presenter" hidden></div>
+
+<script src="app.js?v=2026-12-31"></script>
+<script src="../../../shared/deck.js"></script>
+</body>
+</html>

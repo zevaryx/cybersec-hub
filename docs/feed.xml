@@ -6,8 +6,24 @@
   <atom:link href="https://zevaryx.github.io/cybersec-hub/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Breaking security news, the monthly Cyber in the News episodes, and talks on cryptography and cybersecurity by zevaryx.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 22:57:00 -0700</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 00:45:00 -0700</lastBuildDate>
   <generator>cybersec-hub scripts/make-feed.py</generator>
+  <item>
+    <title>The US names the algorithms: P-256 and Ed25519 have a year left</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/2026-12-nist-names-the-algorithms/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/2026-12-nist-names-the-algorithms/</guid>
+    <pubDate>Thu, 31 Dec 2026 00:45:00 -0700</pubDate>
+    <category>News</category>
+    <description>On 30 December five US agencies named the cryptography at risk, and NIST deprecated the curves behind most websites and passkeys, with a cut-off at the end of 2027. What to replace first, NIST's new dates, a checker for your own algorithms, and what we still don't know.</description>
+  </item>
+  <item>
+    <title>Cyber in the News: 'Twas the Breach Before Christmas: December 2026 in security news</title>
+    <link>https://zevaryx.github.io/cybersec-hub/news/2026-12-twas-the-breach-before-christmas/</link>
+    <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/2026-12-twas-the-breach-before-christmas/</guid>
+    <pubDate>Thu, 31 Dec 2026 00:44:00 -0700</pubDate>
+    <category>News</category>
+    <description>The month's 37 biggest security stories in plain language: the US naming the algorithms to replace, NemesIIS, state services knocked offline, Woolworths, the Justice Department, AI agents running break-ins, and Gemini code stolen from Google. Each one has what to do about it.</description>
+  </item>
   <item>
     <title>UPDATE · ARCHIVED: NemesIIS: how one request took over thousands of IIS servers, and how to check yours</title>
     <link>https://zevaryx.github.io/cybersec-hub/news/breaking/nemesiis/#u-2026-12-14-2257</link>
@@ -310,7 +326,7 @@
     <guid isPermaLink="true">https://zevaryx.github.io/cybersec-hub/news/breaking/ecc-break/#u-2026-12-02-1911</guid>
     <pubDate>Wed, 02 Dec 2026 19:11:00 -0700</pubDate>
     <category>Breaking</category>
-    <description>First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named. Archived live coverage from 2 to 10 December. The full story: AI labs found weaknesses in some of the internet's cryptography, the NSA says move to post-quantum now, and the curves are still officially unnamed.</description>
+    <description>First published. Based on NSA's press release, the ONCD/NSA/CISA joint statement, NSA's advisory PP-26-4956 and NSA's CNSA 2.0 FAQ (version 2.2), all read in full, plus Executive Order 14412, RFC 10024, OpenSSH's release notes and manual pages, and Filippo Valsorda's analysis. No company or algorithm has been officially named. Archived live coverage from 2 to 10 December. The full story: AI labs found weaknesses in some of the internet's cryptography, the NSA says move to post-quantum now, and on 30 December the US named the curves.</description>
   </item>
   <item>
     <title>Anthropic's lattice papers: a galactic quantum attack, not a practical break</title>

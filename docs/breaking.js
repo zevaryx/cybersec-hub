@@ -37,7 +37,7 @@ const BREAKING = /*DATA*/[
     "title": "The NSA's elliptic-curve warning: what we know, and what we don't",
     "url": "news/breaking/ecc-break/",
     "updated": "2026-12-13 00:51 MST",
-    "summary": "Archived live coverage from 2 to 10 December. The full story: AI labs found weaknesses in some of the internet's cryptography, the NSA says move to post-quantum now, and the curves are still officially unnamed."
+    "summary": "Archived live coverage from 2 to 10 December. The full story: AI labs found weaknesses in some of the internet's cryptography, the NSA says move to post-quantum now, and on 30 December the US named the curves."
   },
   {
     "id": "pqc-break",
